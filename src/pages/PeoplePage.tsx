@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import { Award, BookOpen, ExternalLink, GraduationCap, Mail, MapPin, Phone, User } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { advisorData } from '../data/advisor';
-import { membersData, MemberRole } from '../data/members';
+import { membersData, Member, MemberRole } from '../data/members';
 
 export const PeoplePage: React.FC = () => {
   const { lang, t } = useApp();
   const [roleFilter, setRoleFilter] = useState<'all' | MemberRole>('all');
+  const [hoveredMember, setHoveredMember] = useState<string | null>(null);
 
   const roleLabels: Record<MemberRole, { zh: string; en: string }> = {
     postdoc: { zh: '博士后 / 助理研究员', en: 'Postdocs & Fellows' },
@@ -199,79 +200,164 @@ export const PeoplePage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((m) => (
-            <div
-              key={m.id}
-              className="rounded-2xl glass-panel p-5 hover:border-cyan-500/40 transition flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center gap-4">
-                  {m.photo ? (
-                    <img
-                      src={m.photo}
-                      alt={m.nameEn}
-                      className="h-14 w-14 rounded-xl object-cover border border-cyan-500/30"
-                    />
-                  ) : (
+          {filtered.map((m: Member) => {
+            const isHoverOpen = hoveredMember === m.id;
+            return (
+              <div
+                key={m.id}
+                className="relative rounded-2xl glass-panel p-5 hover:border-cyan-500/40 transition flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center gap-4">
+                    {/* Avatar with Hover Popover (Large Photo + Full Bio) */}
                     <div
-                      className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${m.accentColor} text-white font-bold text-lg shadow-md`}
+                      className="relative shrink-0"
+                      onMouseEnter={() => setHoveredMember(m.id)}
+                      onMouseLeave={() => setHoveredMember((cur) => (cur === m.id ? null : cur))}
                     >
-                      {m.nameZh.slice(0, 2)}
+                      {m.photo ? (
+                        <img
+                          src={m.photo}
+                          alt={m.nameEn}
+                          className="h-14 w-14 rounded-xl object-cover border-2 border-cyan-500/30 cursor-pointer hover:scale-105 hover:border-cyan-500 transition-transform shadow-sm"
+                        />
+                      ) : (
+                        <div
+                          className={`flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br ${m.accentColor} text-white font-bold text-lg shadow-md cursor-pointer hover:scale-105 transition-transform`}
+                        >
+                          {m.nameZh.slice(0, 2)}
+                        </div>
+                      )}
+
+                      {/* Hover Large Avatar & Extended Bio Card */}
+                      {isHoverOpen && (
+                        <div className="absolute left-0 top-16 z-40 w-80 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-cyan-500/35 shadow-2xl shadow-slate-900/25 p-4 animate-in fade-in zoom-in-95 duration-150">
+                          <div className="flex flex-col gap-3">
+                            {m.photo ? (
+                              <div className="w-full h-56 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                                <img
+                                  src={m.photo}
+                                  alt={m.nameEn}
+                                  className="w-full h-full object-cover object-center"
+                                />
+                              </div>
+                            ) : (
+                              <div
+                                className={`w-full h-32 rounded-xl bg-gradient-to-br ${m.accentColor} flex flex-col items-center justify-center text-white shadow-inner`}
+                              >
+                                <span className="text-3xl font-bold tracking-wider">{m.nameZh}</span>
+                                <span className="mt-1 text-xs font-mono opacity-85">{m.nameEn}</span>
+                              </div>
+                            )}
+
+                            <div className="space-y-1.5">
+                              <div className="flex items-center justify-between gap-2">
+                                <div>
+                                  <span className="font-bold text-base text-slate-900 dark:text-white">
+                                    {lang === 'zh' ? m.nameZh : m.nameEn}
+                                  </span>
+                                  <span className="ml-2 text-xs font-mono text-slate-400">
+                                    {lang === 'zh' ? m.nameEn : m.nameZh}
+                                  </span>
+                                </div>
+                                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-700 dark:text-cyan-300">
+                                  {lang === 'zh' ? roleLabels[m.role].zh : roleLabels[m.role].en}
+                                </span>
+                              </div>
+
+                              <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                                {lang === 'zh' ? m.focusZh : m.focusEn}
+                              </p>
+
+                              {m.currentPositionZh && (
+                                <div className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">
+                                  {lang === 'zh' ? m.currentPositionZh : m.currentPositionEn}
+                                </div>
+                              )}
+
+                              <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 dark:border-slate-800">
+                                <div className="flex flex-wrap gap-1">
+                                  {m.tags.map((tg) => (
+                                    <span
+                                      key={tg}
+                                      className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-mono text-slate-600 dark:text-slate-300"
+                                    >
+                                      {tg}
+                                    </span>
+                                  ))}
+                                </div>
+                                {m.homepage && (
+                                  <a
+                                    href={m.homepage}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1 rounded-md bg-cyan-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-cyan-500 transition"
+                                  >
+                                    <span>{t('个人主页', 'Homepage')}</span>
+                                    <ExternalLink className="h-3 w-3" />
+                                  </a>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <h3 className="font-bold text-slate-900 dark:text-white truncate">
+                          {lang === 'zh' ? m.nameZh : m.nameEn}
+                        </h3>
+                        <span className="text-[11px] font-mono text-slate-400">
+                          {lang === 'zh' ? m.nameEn : m.nameZh}
+                        </span>
+                      </div>
+                      <div className="mt-0.5 text-xs text-cyan-600 dark:text-cyan-400">
+                        {lang === 'zh' ? roleLabels[m.role].zh : roleLabels[m.role].en}
+                        {m.year ? ` · ${m.year}` : ''}
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="mt-3.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-3">
+                    {lang === 'zh' ? m.focusZh : m.focusEn}
+                  </p>
+
+                  {m.currentPositionZh && (
+                    <div className="mt-2.5 flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400">
+                      <User className="h-3.5 w-3.5" />
+                      <span>{lang === 'zh' ? m.currentPositionZh : m.currentPositionEn}</span>
                     </div>
                   )}
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <h3 className="font-bold text-slate-900 dark:text-white truncate">
-                        {lang === 'zh' ? m.nameZh : m.nameEn}
-                      </h3>
-                      <span className="text-[11px] font-mono text-slate-400">
-                        {lang === 'zh' ? m.nameEn : m.nameZh}
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap gap-1.5">
+                    {m.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 text-[10px] font-mono text-slate-600 dark:text-slate-300"
+                      >
+                        {tag}
                       </span>
-                    </div>
-                    <div className="mt-0.5 text-xs text-cyan-600 dark:text-cyan-400">
-                      {lang === 'zh' ? roleLabels[m.role].zh : roleLabels[m.role].en}
-                      {m.year ? ` · ${m.year}` : ''}
-                    </div>
+                    ))}
                   </div>
-                </div>
-
-                <p className="mt-3.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  {lang === 'zh' ? m.focusZh : m.focusEn}
-                </p>
-
-                {m.currentPositionZh && (
-                  <div className="mt-2.5 flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400">
-                    <User className="h-3.5 w-3.5" />
-                    <span>{lang === 'zh' ? m.currentPositionZh : m.currentPositionEn}</span>
-                  </div>
-                )}
-              </div>
-
-              <div className="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
-                <div className="flex flex-wrap gap-1.5">
-                  {m.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 text-[10px] font-mono text-slate-600 dark:text-slate-300"
+                  {m.homepage && (
+                    <a
+                      href={m.homepage}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:underline shrink-0"
                     >
-                      {tag}
-                    </span>
-                  ))}
+                      <span>Web</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
                 </div>
-                {m.homepage && (
-                  <a
-                    href={m.homepage}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:underline shrink-0"
-                  >
-                    <span>Web</span>
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                )}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
     </div>
