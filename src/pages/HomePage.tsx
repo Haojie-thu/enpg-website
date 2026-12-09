@@ -246,13 +246,11 @@ export const HomePage: React.FC = () => {
         <div className="rounded-3xl glass-panel p-6 sm:p-8 shadow-lg border border-purple-500/15">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-center">
             <div className="lg:col-span-3 flex flex-col items-center text-center">
-              <div className="h-36 w-36 rounded-2xl bg-gradient-to-br from-[#660874] via-indigo-600 to-cyan-500 p-1 shadow-lg">
-                <img
-                  src="./photos/xiao-zhigang.jpg"
-                  alt="肖志刚教授 / Prof. Zhigang Xiao"
-                  className="h-full w-full rounded-xl object-cover object-top bg-slate-900"
-                />
-              </div>
+              <img
+                src="./photos/xiao-zhigang.jpg"
+                alt="肖志刚教授 / Prof. Zhigang Xiao"
+                className="h-36 w-36 rounded-2xl object-cover object-top shadow-md ring-1 ring-slate-200/70 dark:ring-slate-700/50"
+              />
               <h2 className="mt-3 text-xl font-bold text-slate-900 dark:text-white">
                 {lang === 'zh' ? advisorData.nameZh : advisorData.nameEn}
               </h2>
