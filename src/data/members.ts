@@ -75,10 +75,9 @@ export const membersData: Member[] = [
     nameZh: '张皓杰',
     nameEn: 'Haojie Zhang',
     role: 'phd',
-    focusZh: 'CSHINE 2024/2027 nn/pp 关联函数、SiPM 多重度/中子标定、π-π 关联中子皮（PRC 2026）及 CEE-MWDC 准直',
-    focusEn: 'CSHINE nn/pp femtoscopy, SiPM multiplicity & CSNS Back-n calibration, π-π HBT (PRC 2026) & CEE-MWDC alignment',
-    tags: ['CSHINE', 'CEE-MWDC', 'Back-n'],
-    homepage: 'https://haojie-thu.github.io/',
+    focusZh: 'π-π 关联中子皮（PRC 2026）',
+    focusEn: 'Probing neutron skin via π-π correlations (PRC 2026)',
+    tags: ['CSHINE', 'CEE-MWDC', 'Femtoscopy'],
     accentColor: 'from-sky-500 to-indigo-600',
   },
   {
@@ -113,7 +112,7 @@ export const membersData: Member[] = [
   },
   {
     id: 'zhou-yan',
-    nameZh: '周妍',
+    nameZh: '周研',
     nameEn: 'Yan Zhou',
     role: 'phd',
     focusZh: '深海反中微子及太阳中微子切伦科夫方向性探测模拟研究（NST / 物理学报 2026）',

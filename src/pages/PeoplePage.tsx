@@ -174,7 +174,7 @@ export const PeoplePage: React.FC = () => {
       <section className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-            {t('课题组成员（初版名单，照片可在 public/photos/ 替换）', 'Group Members')}
+            {t('课题组成员', 'Group Members')}
           </h2>
 
           <div className="flex flex-wrap gap-2">
