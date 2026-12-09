@@ -2,6 +2,7 @@ import React from 'react';
 import { Waves, Compass, FileText, Sparkles, ExternalLink } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { publicationsData } from '../data/publications';
+import { NeutrinoCherenkovCanvas } from '../components/NeutrinoCherenkovCanvas';
 
 export const NeutrinoPage: React.FC = () => {
   const { t } = useApp();
@@ -24,6 +25,9 @@ export const NeutrinoPage: React.FC = () => {
           )}
         </p>
       </div>
+
+      {/* Interactive Sci-Fi Cherenkov Animation */}
+      <NeutrinoCherenkovCanvas />
 
       {/* Minimalist Concept Card + TRIDENT Official Visual */}
       <div className="rounded-3xl glass-panel overflow-hidden border border-teal-500/20 shadow-lg">
