@@ -161,6 +161,26 @@ export const membersData: Member[] = [
     tags: ['ENPG', 'Detector'],
     accentColor: 'from-emerald-500 to-cyan-600',
   },
+  {
+    id: 'yang-haoran',
+    nameZh: '杨浩然',
+    nameEn: 'Haoran Yang',
+    role: 'phd',
+    focusZh: 'CEE 谱仪探测器研发、径迹重建与重离子物理分析',
+    focusEn: 'CEE spectrometer detector R&D, track reconstruction & heavy-ion physics',
+    tags: ['CEE', 'Detector'],
+    accentColor: 'from-blue-500 to-indigo-600',
+  },
+  {
+    id: 'yao-ruijian',
+    nameZh: '姚睿坚',
+    nameEn: 'Ruijian Yao',
+    role: 'phd',
+    focusZh: '实验核物理重离子核反应动力学与数据分析',
+    focusEn: 'Experimental nuclear physics heavy-ion reaction dynamics & data analysis',
+    tags: ['ENPG', 'Experiment'],
+    accentColor: 'from-fuchsia-500 to-purple-600',
+  },
   // Alumni
   {
     id: 'qin-yuhao',

@@ -43,11 +43,12 @@ export const PeoplePage: React.FC = () => {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left Profile Column */}
           <div className="lg:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-left space-y-4">
-            <div className="relative h-40 w-40 rounded-2xl bg-gradient-to-br from-cyan-500 via-indigo-600 to-purple-700 p-1 shadow-lg shadow-cyan-500/20">
-              <div className="flex h-full w-full flex-col items-center justify-center rounded-xl bg-slate-950 text-white">
-                <span className="text-4xl font-bold tracking-wider">肖志刚</span>
-                <span className="mt-1 text-[11px] font-mono text-cyan-300">Prof. Z. G. Xiao</span>
-              </div>
+            <div className="relative h-44 w-44 rounded-2xl bg-gradient-to-br from-cyan-500 via-indigo-600 to-purple-700 p-1 shadow-lg shadow-cyan-500/20">
+              <img
+                src="./photos/xiao-zhigang.jpg"
+                alt="肖志刚教授 / Prof. Zhigang Xiao"
+                className="h-full w-full rounded-xl object-cover object-top bg-slate-900"
+              />
             </div>
             <div>
               <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
