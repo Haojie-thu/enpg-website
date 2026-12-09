@@ -25,13 +25,13 @@ export const NeutrinoPage: React.FC = () => {
         </p>
       </div>
 
-      {/* Minimalist Concept Card + HD Visual */}
+      {/* Minimalist Concept Card + TRIDENT Official Visual */}
       <div className="rounded-3xl glass-panel overflow-hidden border border-teal-500/20 shadow-lg">
-        <div className="w-full bg-slate-950">
+        <div className="w-full bg-slate-950 flex justify-center">
           <img
-            src="./gallery/gallery-neutrino-hd.jpg"
-            alt="Deep-Sea Cherenkov Neutrino Detector Array"
-            className="w-full max-h-[420px] object-cover"
+            src="./gallery/trident-official-2.png"
+            alt="海铃计划（TRIDENT）深海中微子望远镜阵列概念图"
+            className="w-full max-h-[520px] object-contain"
           />
         </div>
         <div className="p-6 sm:p-8 relative overflow-hidden">

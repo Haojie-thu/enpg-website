@@ -1,11 +1,92 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ExternalLink, Mail, MapPin } from 'lucide-react';
+import { ExternalLink, Eye, GitPullRequest, Heart, Mail, MapPin } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { EnpgLogo } from './EnpgLogo';
 
 export const Footer: React.FC = () => {
   const { t } = useApp();
+  const [views, setViews] = useState<number>(() => {
+    const local = Number(localStorage.getItem('enpg-local-views') || '128');
+    return local;
+  });
+  const [likes, setLikes] = useState<number>(() => {
+    const local = Number(localStorage.getItem('enpg-local-likes') || '42');
+    return local;
+  });
+  const [liked, setLiked] = useState<boolean>(() => localStorage.getItem('enpg-user-liked') === '1');
+
+  useEffect(() => {
+    let active = true;
+    // Increment & fetch public view counter (graceful fallback if offline)
+    const hitViews = async () => {
+      try {
+        const res = await fetch('https://api.counterapi.dev/v1/enpg-tsinghua/views/up');
+        if (res.ok) {
+          const data = await res.json();
+          if (active && typeof data.count === 'number') {
+            setViews(data.count);
+            localStorage.setItem('enpg-local-views', String(data.count));
+            return;
+          }
+        }
+      } catch {
+        // Fallback: increment local counter once per session
+      }
+      if (!sessionStorage.getItem('enpg-viewed-session')) {
+        sessionStorage.setItem('enpg-viewed-session', '1');
+        setViews((prev) => {
+          const next = prev + 1;
+          localStorage.setItem('enpg-local-views', String(next));
+          return next;
+        });
+      }
+    };
+
+    const fetchLikes = async () => {
+      try {
+        const res = await fetch('https://api.counterapi.dev/v1/enpg-tsinghua/likes');
+        if (res.ok) {
+          const data = await res.json();
+          if (active && typeof data.count === 'number') {
+            setLikes(data.count);
+            localStorage.setItem('enpg-local-likes', String(data.count));
+          }
+        }
+      } catch {
+        // Keep local fallback
+      }
+    };
+
+    hitViews();
+    fetchLikes();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleLike = async () => {
+    if (liked) return;
+    setLiked(true);
+    localStorage.setItem('enpg-user-liked', '1');
+    setLikes((prev) => {
+      const next = prev + 1;
+      localStorage.setItem('enpg-local-likes', String(next));
+      return next;
+    });
+    try {
+      const res = await fetch('https://api.counterapi.dev/v1/enpg-tsinghua/likes/up');
+      if (res.ok) {
+        const data = await res.json();
+        if (typeof data.count === 'number') {
+          setLikes(data.count);
+          localStorage.setItem('enpg-local-likes', String(data.count));
+        }
+      }
+    } catch {
+      // Local increment already applied
+    }
+  };
 
   return (
     <footer className="mt-20 border-t border-slate-200/80 dark:border-cyan-500/15 bg-slate-50/80 dark:bg-[#040812]/90">
@@ -45,7 +126,7 @@ export const Footer: React.FC = () => {
 
           <div>
             <h3 className="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-3">
-              {t('联系我们', 'Contact')}
+              {t('联系与协作', 'Contact & Collaborate')}
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
               <li className="flex items-start gap-2">
@@ -69,13 +150,49 @@ export const Footer: React.FC = () => {
                   {t('清华大学物理系导师主页', 'Tsinghua Physics Faculty Page')}
                 </a>
               </li>
+              <li className="flex items-center gap-2">
+                <GitPullRequest className="h-4 w-4 text-purple-500 shrink-0" />
+                <a
+                  href="https://github.com/Haojie-thu/enpg-website/pulls"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-purple-500 transition"
+                >
+                  {t('GitHub 共同维护 / 提交 Pull Request', 'Collaborate on GitHub (PR)')}
+                </a>
+              </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-10 border-t border-slate-200/70 dark:border-slate-800/80 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-500">
+        {/* Bottom Bar: Copyright + Views & Like Counter */}
+        <div className="mt-10 border-t border-slate-200/70 dark:border-slate-800/80 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
           <div>© {new Date().getFullYear()} ENPG · Experimental Nuclear Physics Group, Tsinghua University.</div>
-          <div className="font-mono">Built for GitHub Pages &amp; Tsinghua Domain Migration</div>
+
+          <div className="flex items-center gap-3">
+            <div
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-mono text-xs text-slate-700 dark:text-slate-300 shadow-xs"
+              title={t('网站累计浏览量', 'Total Page Views')}
+            >
+              <Eye className="h-3.5 w-3.5 text-cyan-500" />
+              <span>{t('浏览', 'Views')}</span>
+              <span className="font-bold text-slate-900 dark:text-white">{views.toLocaleString()}</span>
+            </div>
+
+            <button
+              onClick={handleLike}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-mono text-xs transition shadow-xs ${
+                liked
+                  ? 'border-rose-400/60 bg-rose-500/15 text-rose-600 dark:text-rose-300 cursor-default'
+                  : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-rose-400 hover:text-rose-500 cursor-pointer'
+              }`}
+              title={liked ? t('感谢点赞！', 'Thanks for liking!') : t('为 ENPG 主页点赞', 'Like ENPG Homepage')}
+            >
+              <Heart className={`h-3.5 w-3.5 ${liked ? 'fill-rose-500 text-rose-500' : 'text-rose-500'}`} />
+              <span>{liked ? t('已点赞', 'Liked') : t('点赞', 'Like')}</span>
+              <span className="font-bold">{likes.toLocaleString()}</span>
+            </button>
+          </div>
         </div>
       </div>
     </footer>
