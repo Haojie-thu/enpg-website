@@ -84,7 +84,6 @@ export const publicationsData: Publication[] = [
     category: 'CSHINE',
     highlight: true,
     badge: 'PRC',
-    doi: '10.1103/jw1p-36pb',
   },
   {
     id: 71,
