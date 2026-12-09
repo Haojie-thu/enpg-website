@@ -64,7 +64,7 @@ export const galleryData: GalleryItem[] = [
   },
   {
     id: 'neutrino-deepsea',
-    src: './gallery/gallery-neutrino.svg',
+    src: './gallery/gallery-neutrino-hd.jpg',
     category: 'Neutrino',
     titleZh: '深海切伦科夫中微子探测阵列概念图',
     titleEn: 'Deep-Sea Cherenkov Neutrino Detector Array Concept',

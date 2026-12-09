@@ -1,5 +1,5 @@
 import React from 'react';
-import { Globe2, FileText, Sparkles } from 'lucide-react';
+import { Globe2, FileText, Sparkles, ExternalLink } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { publicationsData } from '../data/publications';
 
@@ -61,7 +61,20 @@ export const CollaborationsPage: React.FC = () => {
             <div key={p.id} className="rounded-xl bg-slate-100/70 dark:bg-slate-900/70 p-4 border border-slate-200/70 dark:border-slate-800">
               <div className="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">{p.title}</div>
               <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">{p.authors}</div>
-              <div className="mt-1 text-xs font-mono text-rose-600 dark:text-rose-400">{p.journal}</div>
+              <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-rose-600 dark:text-rose-400">
+                <span>{p.journal}</span>
+                {p.doi && (
+                  <a
+                    href={`https://doi.org/${p.doi}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[11px] hover:bg-rose-500/20 transition"
+                  >
+                    <span>DOI: {p.doi}</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
+              </div>
             </div>
           ))}
         </div>
@@ -93,7 +106,20 @@ export const CollaborationsPage: React.FC = () => {
             <div key={p.id} className="rounded-xl bg-slate-100/70 dark:bg-slate-900/70 p-4 border border-slate-200/70 dark:border-slate-800">
               <div className="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">{p.title}</div>
               <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">{p.authors}</div>
-              <div className="mt-1 text-xs font-mono text-amber-600 dark:text-amber-400">{p.journal}</div>
+              <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-amber-600 dark:text-amber-400">
+                <span>{p.journal}</span>
+                {p.doi && (
+                  <a
+                    href={`https://doi.org/${p.doi}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] hover:bg-amber-500/20 transition"
+                  >
+                    <span>DOI: {p.doi}</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
+              </div>
             </div>
           ))}
         </div>

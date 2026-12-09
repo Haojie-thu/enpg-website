@@ -1,5 +1,5 @@
 import React from 'react';
-import { Waves, Compass, FileText, Sparkles } from 'lucide-react';
+import { Waves, Compass, FileText, Sparkles, ExternalLink } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { publicationsData } from '../data/publications';
 
@@ -25,13 +25,13 @@ export const NeutrinoPage: React.FC = () => {
         </p>
       </div>
 
-      {/* Minimalist Concept Card + Visual */}
-      <div className="rounded-3xl glass-panel overflow-hidden border border-teal-500/20">
+      {/* Minimalist Concept Card + HD Visual */}
+      <div className="rounded-3xl glass-panel overflow-hidden border border-teal-500/20 shadow-lg">
         <div className="w-full bg-slate-950">
           <img
-            src="./gallery/gallery-neutrino.svg"
+            src="./gallery/gallery-neutrino-hd.jpg"
             alt="Deep-Sea Cherenkov Neutrino Detector Array"
-            className="w-full max-h-[380px] object-cover"
+            className="w-full max-h-[420px] object-cover"
           />
         </div>
         <div className="p-6 sm:p-8 relative overflow-hidden">
@@ -80,7 +80,20 @@ export const NeutrinoPage: React.FC = () => {
               <div key={pub.id} className="rounded-xl glass-panel p-4">
                 <div className="font-semibold text-slate-900 dark:text-white text-sm sm:text-base">{pub.title}</div>
                 <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">{pub.authors}</div>
-                <div className="mt-1 text-xs font-mono text-teal-600 dark:text-teal-400">{pub.journal}</div>
+                <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-teal-600 dark:text-teal-400">
+                  <span>{pub.journal}</span>
+                  {pub.doi && (
+                    <a
+                      href={`https://doi.org/${pub.doi}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-md border border-teal-500/30 bg-teal-500/10 px-2 py-0.5 text-[11px] hover:bg-teal-500/20 transition"
+                    >
+                      <span>DOI: {pub.doi}</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
+                </div>
               </div>
             ))}
           </div>

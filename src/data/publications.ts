@@ -9,6 +9,7 @@ export interface Publication {
   category: PubCategory;
   highlight?: boolean;
   badge?: string;
+  doi?: string;
 }
 
 export const publicationsData: Publication[] = [
@@ -20,7 +21,8 @@ export const publicationsData: Publication[] = [
     authors: 'ZHOU Yan*, SI Dawei, XU Junhuai, CHEN Xin, XIAO Zhigang*',
     journal: 'Acta Physica Sinica 75, 130102 (2026)',
     category: 'Neutrino',
-  },
+    doi: '10.7498/aps.75.20260136',
+},
   {
     id: 78,
     year: 2026,
@@ -29,7 +31,8 @@ export const publicationsData: Publication[] = [
     journal: 'Physical Review C 114, 014003 (2026)',
     category: 'Theory',
     badge: 'PRC',
-  },
+    doi: '10.1103/kxrh-dmyy',
+},
   {
     id: 76,
     year: 2026,
@@ -39,6 +42,7 @@ export const publicationsData: Publication[] = [
     category: 'STAR',
     highlight: true,
     badge: 'PRL',
+    doi: '10.1103/3m26-5y83',
   },
   {
     id: 75,
@@ -48,7 +52,8 @@ export const publicationsData: Publication[] = [
     journal: 'Physics Letters B 879, 140633 (2026)',
     category: 'Theory',
     badge: 'PLB',
-  },
+    doi: '10.1016/j.physletb.2026.140633',
+},
   {
     id: 74,
     year: 2026,
@@ -58,7 +63,8 @@ export const publicationsData: Publication[] = [
     category: 'CEE',
     highlight: true,
     badge: 'EPJC',
-  },
+    doi: '10.1140/epjc/s10052-026-15627-x',
+},
   {
     id: 73,
     year: 2026,
@@ -67,7 +73,8 @@ export const publicationsData: Publication[] = [
     journal: 'Nuclear Science and Techniques 37, 121 (2026)',
     category: 'Neutrino',
     badge: 'NST',
-  },
+    doi: '10.1007/s41365-026-01930-5',
+},
   {
     id: 72,
     year: 2026,
@@ -77,6 +84,7 @@ export const publicationsData: Publication[] = [
     category: 'CSHINE',
     highlight: true,
     badge: 'PRC',
+    doi: '10.1103/jw1p-36pb',
   },
   {
     id: 71,
@@ -85,9 +93,9 @@ export const publicationsData: Publication[] = [
     authors: 'Haojie Zhang*, Junhuai Xu, Pengcheng Li, Zhi Qin, Dawei Si, Yijie Wang, Yongjia Wang, Qingfeng Li* and Zhigang Xiao*',
     journal: 'Physical Review C 113, 034904 (2026)',
     category: 'CSHINE',
-    highlight: true,
     badge: 'PRC',
-  },
+    doi: '10.1103/jdsn-p3v4',
+},
   {
     id: 70,
     year: 2026,
@@ -96,7 +104,8 @@ export const publicationsData: Publication[] = [
     journal: 'Nuclear Science and Techniques 37, 82 (2026)',
     category: 'CEE',
     badge: 'NST',
-  },
+    doi: '10.1007/s41365-026-01890-w',
+},
   {
     id: 69,
     year: 2026,
@@ -105,7 +114,8 @@ export const publicationsData: Publication[] = [
     journal: 'Radiation Detection Technology and Methods 10, 432 (2026)',
     category: 'SAMURAI',
     badge: 'RDTM',
-  },
+    doi: '10.1007/s41605-025-00608-7',
+},
   // 2025
   {
     id: 68,
@@ -116,7 +126,8 @@ export const publicationsData: Publication[] = [
     category: 'CSHINE',
     highlight: true,
     badge: 'PRR',
-  },
+    doi: '10.1103/jw1p-36pb',
+},
   {
     id: 67,
     year: 2025,
@@ -125,7 +136,8 @@ export const publicationsData: Publication[] = [
     journal: 'Nuclear Science and Techniques 36, 67 (2025)',
     category: 'CEE',
     badge: 'NST',
-  },
+    doi: '10.1007/s41365-024-01628-6',
+},
   {
     id: 66,
     year: 2025,
@@ -135,7 +147,8 @@ export const publicationsData: Publication[] = [
     category: 'SAMURAI',
     highlight: true,
     badge: 'PLB',
-  },
+    doi: '10.1016/j.physletb.2025.139963',
+},
   {
     id: 65,
     year: 2025,
@@ -144,7 +157,8 @@ export const publicationsData: Publication[] = [
     journal: 'Nuclear Instruments and Methods A 1080, 170787 (2025)',
     category: 'CSHINE',
     badge: 'NIMA',
-  },
+    doi: '10.1016/j.nima.2025.170787',
+},
   {
     id: 64,
     year: 2025,
@@ -153,7 +167,8 @@ export const publicationsData: Publication[] = [
     journal: 'Nuclear Science and Techniques 36, 155 (2025)',
     category: 'CSHINE',
     badge: 'NST',
-  },
+    doi: '10.1007/s41365-025-01742-z',
+},
   {
     id: 63,
     year: 2025,
@@ -163,7 +178,8 @@ export const publicationsData: Publication[] = [
     category: 'CSHINE',
     highlight: true,
     badge: 'PRL',
-  },
+    doi: '10.1103/physrevlett.134.222301',
+},
   {
     id: 62,
     year: 2025,
@@ -172,7 +188,8 @@ export const publicationsData: Publication[] = [
     journal: 'Nuclear Science and Techniques 36, 132 (2025)',
     category: 'CSHINE',
     badge: 'NST',
-  },
+    doi: '10.1007/s41365-025-01743-y',
+},
   {
     id: 59,
     year: 2025,
@@ -181,7 +198,8 @@ export const publicationsData: Publication[] = [
     journal: 'Chinese Physics Letters (Express Letter) 42, 031401 (2025)',
     category: 'STAR',
     badge: 'CPL Express',
-  },
+    doi: '10.1088/0256-307x/42/3/031401',
+},
   {
     id: 57,
     year: 2025,
@@ -190,7 +208,8 @@ export const publicationsData: Publication[] = [
     journal: 'Nuclear Instruments and Methods A 1070, 170055 (2025)',
     category: 'CSHINE',
     badge: 'NIMA',
-  },
+    doi: '10.1016/j.nima.2024.170055',
+},
   // 2024
   {
     id: 56,
@@ -200,7 +219,8 @@ export const publicationsData: Publication[] = [
     journal: 'Physics Letters B 857, 139009 (2024)',
     category: 'CSHINE',
     badge: 'PLB',
-  },
+    doi: '10.1016/j.physletb.2024.139009',
+},
   {
     id: 54,
     year: 2024,
@@ -209,7 +229,8 @@ export const publicationsData: Publication[] = [
     journal: 'Physics Letters B 853, 138661 (2024)',
     category: 'SAMURAI',
     badge: 'PLB',
-  },
+    doi: '10.1016/j.physletb.2024.138661',
+},
   {
     id: 53,
     year: 2024,
@@ -219,7 +240,8 @@ export const publicationsData: Publication[] = [
     category: 'CSHINE',
     highlight: true,
     badge: 'PLB',
-  },
+    doi: '10.1016/j.physletb.2024.138514',
+},
   {
     id: 52,
     year: 2024,
@@ -228,7 +250,8 @@ export const publicationsData: Publication[] = [
     journal: 'European Physical Journal A 60, 36 (2024)',
     category: 'CEE',
     badge: 'EPJA',
-  },
+    doi: '10.1140/epja/s10050-024-01245-2',
+},
   {
     id: 51,
     year: 2024,
@@ -237,7 +260,8 @@ export const publicationsData: Publication[] = [
     journal: 'Journal of Instrumentation 19, T02018 (2024)',
     category: 'CEE',
     badge: 'JINST',
-  },
+    doi: '10.1088/1748-0221/19/02/t02018',
+},
   {
     id: 50,
     year: 2024,
@@ -246,7 +270,8 @@ export const publicationsData: Publication[] = [
     journal: 'Nuclear Science and Techniques 35, 24 (2024)',
     category: 'CSHINE',
     badge: 'NST',
-  },
+    doi: '10.1007/s41365-024-01368-7',
+},
   // 2023
   {
     id: 49,
@@ -256,7 +281,8 @@ export const publicationsData: Publication[] = [
     journal: 'Nuclear Instruments and Methods A 1053, 168330 (2023)',
     category: 'CSHINE',
     badge: 'NIMA',
-  },
+    doi: '10.1016/j.nima.2023.168330',
+},
   {
     id: 47,
     year: 2023,
@@ -266,7 +292,8 @@ export const publicationsData: Publication[] = [
     category: 'CSHINE',
     highlight: true,
     badge: 'PRC Letter',
-  },
+    doi: '10.1103/physrevc.107.l041601',
+},
   // 2022
   {
     id: 42,
@@ -276,7 +303,8 @@ export const publicationsData: Publication[] = [
     journal: 'Nuclear Science and Techniques 33, 162 (2022)',
     category: 'CSHINE',
     badge: 'NST',
-  },
+    doi: '10.1007/s41365-022-01149-0',
+},
   {
     id: 41,
     year: 2022,
@@ -285,7 +313,8 @@ export const publicationsData: Publication[] = [
     journal: 'Nuclear Science and Techniques 33, 40 (2022)',
     category: 'CSHINE',
     badge: 'NST',
-  },
+    doi: '10.1007/s41365-022-01024-y',
+},
   {
     id: 40,
     year: 2022,
@@ -294,7 +323,8 @@ export const publicationsData: Publication[] = [
     journal: 'Nuclear Instruments and Methods A 1029, 166461 (2022)',
     category: 'CSHINE',
     badge: 'NIMA',
-  },
+    doi: '10.1016/j.nima.2022.166461',
+},
   {
     id: 39,
     year: 2022,
@@ -303,7 +333,8 @@ export const publicationsData: Publication[] = [
     journal: 'Physics Letters B 825, 136856 (2022)',
     category: 'CSHINE',
     badge: 'PLB',
-  },
+    doi: '10.1016/j.physletb.2021.136856',
+},
   // 2021
   {
     id: 38,
@@ -313,7 +344,8 @@ export const publicationsData: Publication[] = [
     journal: 'Physics Letters B 822, 136681 (2021)',
     category: 'SAMURAI',
     badge: 'PLB',
-  },
+    doi: '10.1016/j.physletb.2021.136681',
+},
   {
     id: 36,
     year: 2021,
@@ -323,7 +355,8 @@ export const publicationsData: Publication[] = [
     category: 'SAMURAI',
     highlight: true,
     badge: 'PRL',
-  },
+    doi: '10.1103/physrevlett.126.162701',
+},
   {
     id: 34,
     year: 2021,
@@ -332,7 +365,8 @@ export const publicationsData: Publication[] = [
     journal: 'Nuclear Instruments and Methods A 1011, 165592 (2021)',
     category: 'CSHINE',
     badge: 'NIMA',
-  },
+    doi: '10.1016/j.nima.2021.165592',
+},
   {
     id: 32,
     year: 2021,
@@ -341,7 +375,8 @@ export const publicationsData: Publication[] = [
     journal: 'Nuclear Science and Techniques 32, 4 (2021)',
     category: 'CSHINE',
     badge: 'NST',
-  },
+    doi: '10.1007/s41365-020-00842-2',
+},
   // Earlier Landmarks (STAR Nature, CEE Design, CSHINE precursor)
   {
     id: 24,
@@ -352,7 +387,8 @@ export const publicationsData: Publication[] = [
     category: 'STAR',
     highlight: true,
     badge: 'Nature',
-  },
+    doi: '10.1038/nature23004',
+},
   {
     id: 23,
     year: 2017,
@@ -361,7 +397,8 @@ export const publicationsData: Publication[] = [
     journal: 'Physical Review C (Rapid Comm.) 95, 041602(R) (2017)',
     category: 'CSHINE',
     badge: 'PRC Rapid',
-  },
+    doi: '10.1103/physrevc.95.041602',
+},
   {
     id: 470,
     year: 2017,
@@ -370,7 +407,8 @@ export const publicationsData: Publication[] = [
     journal: 'Science China Physics, Mechanics & Astronomy 60, 012021 (2017)',
     category: 'CEE',
     badge: 'SCPMA',
-  },
+    doi: '10.1007/s11433-016-0342-x',
+},
   {
     id: 18,
     year: 2015,
@@ -380,5 +418,6 @@ export const publicationsData: Publication[] = [
     category: 'STAR',
     highlight: true,
     badge: 'Nature',
-  },
+    doi: '10.1038/nature15724',
+},
 ];

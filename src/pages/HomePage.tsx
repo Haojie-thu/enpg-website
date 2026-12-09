@@ -14,6 +14,7 @@ import {
   Waves,
   FileText,
   Camera,
+  ExternalLink,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { publicationsData } from '../data/publications';
@@ -364,8 +365,19 @@ export const HomePage: React.FC = () => {
                   <div className="mt-1 text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
                     {pub.authors}
                   </div>
-                  <div className="mt-1 text-xs font-mono text-indigo-600 dark:text-indigo-400">
-                    {pub.journal}
+                  <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-indigo-600 dark:text-indigo-400">
+                    <span>{pub.journal}</span>
+                    {pub.doi && (
+                      <a
+                        href={`https://doi.org/${pub.doi}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded border border-cyan-500/30 bg-cyan-500/10 px-1.5 py-0.5 text-[11px] text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 transition"
+                      >
+                        <span>DOI</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
                   </div>
                 </div>
               ))}

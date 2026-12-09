@@ -121,9 +121,22 @@ export const PublicationsPage: React.FC = () => {
             <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
               {pub.authors}
             </p>
-            <div className="mt-2.5 flex items-center gap-2 text-xs font-mono text-cyan-700 dark:text-cyan-400">
-              <FileText className="h-3.5 w-3.5 shrink-0" />
-              <span>{pub.journal}</span>
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-cyan-700 dark:text-cyan-400">
+              <div className="flex items-center gap-2">
+                <FileText className="h-3.5 w-3.5 shrink-0" />
+                <span>{pub.journal}</span>
+              </div>
+              {pub.doi && (
+                <a
+                  href={`https://doi.org/${pub.doi}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-[11px] text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 transition"
+                >
+                  <span>DOI: {pub.doi}</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              )}
             </div>
           </article>
         ))}
