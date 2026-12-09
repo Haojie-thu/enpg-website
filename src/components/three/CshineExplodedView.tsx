@@ -698,9 +698,18 @@ export const CshineExplodedView: React.FC = () => {
 
     let explodeFactor = 0;
     let animId = 0;
+    let isVisible = true;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+      },
+      { rootMargin: '120px' }
+    );
+    observer.observe(mount);
 
     const animate = () => {
       animId = requestAnimationFrame(animate);
+      if (!isVisible) return;
       const targetFactor = explodedRef.current ? 1 : 0;
       explodeFactor += (targetFactor - explodeFactor) * 0.08;
 
@@ -731,6 +740,7 @@ export const CshineExplodedView: React.FC = () => {
     window.addEventListener('resize', onResize);
 
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', onResize);
       renderer.domElement.removeEventListener('pointermove', onPointerMove);

@@ -84,6 +84,8 @@ export const GalleryPage: React.FC = () => {
               <img
                 src={item.src}
                 alt={lang === 'zh' ? item.titleZh : item.titleEn}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-3">

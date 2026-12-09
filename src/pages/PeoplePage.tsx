@@ -1,13 +1,32 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Award, BookOpen, ExternalLink, GraduationCap, Mail, MapPin, Phone, User } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { advisorData } from '../data/advisor';
 import { membersData, Member, MemberRole } from '../data/members';
+import { FireworksEasterEgg } from '../components/FireworksEasterEgg';
 
 export const PeoplePage: React.FC = () => {
   const { lang, t } = useApp();
   const [roleFilter, setRoleFilter] = useState<'all' | MemberRole>('all');
   const [hoveredMember, setHoveredMember] = useState<string | null>(null);
+  const [showEasterEgg, setShowEasterEgg] = useState(false);
+  const xuClicksRef = useRef<{ count: number; lastTs: number }>({ count: 0, lastTs: 0 });
+
+  const handleAvatarClick = (memberId: string) => {
+    if (memberId !== 'xu-junhuai') return;
+    const now = Date.now();
+    if (now - xuClicksRef.current.lastTs > 3500) {
+      xuClicksRef.current.count = 1;
+    } else {
+      xuClicksRef.current.count += 1;
+    }
+    xuClicksRef.current.lastTs = now;
+    if (xuClicksRef.current.count >= 5) {
+      xuClicksRef.current.count = 0;
+      setHoveredMember(null);
+      setShowEasterEgg(true);
+    }
+  };
 
   const roleLabels: Record<MemberRole, { zh: string; en: string }> = {
     postdoc: { zh: '博士后 / 助理研究员', en: 'Postdocs & Fellows' },
@@ -217,7 +236,10 @@ export const PeoplePage: React.FC = () => {
                         <img
                           src={m.photo}
                           alt={m.nameEn}
-                          className="h-14 w-14 rounded-xl object-cover border-2 border-cyan-500/30 cursor-pointer hover:scale-105 hover:border-cyan-500 transition-transform shadow-sm"
+                          loading="lazy"
+                          decoding="async"
+                          onClick={() => handleAvatarClick(m.id)}
+                          className="h-14 w-14 rounded-xl object-cover border-2 border-cyan-500/30 cursor-pointer hover:scale-105 hover:border-cyan-500 transition-transform shadow-sm select-none"
                         />
                       ) : (
                         <div
@@ -358,6 +380,8 @@ export const PeoplePage: React.FC = () => {
           })}
         </div>
       </section>
+
+      <FireworksEasterEgg open={showEasterEgg} onClose={() => setShowEasterEgg(false)} />
     </div>
   );
 };

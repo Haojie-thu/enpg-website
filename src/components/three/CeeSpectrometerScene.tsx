@@ -501,11 +501,20 @@ export const CeeSpectrometerScene: React.FC = () => {
 
     let animId = 0;
     let lastTime = performance.now();
+    let isVisible = true;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+      },
+      { rootMargin: '120px' }
+    );
+    observer.observe(mount);
 
     const animate = (now: number) => {
       animId = requestAnimationFrame(animate);
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
+      if (!isVisible) return;
 
       // Smoothly highlight hovered/selected subsystem and dim all others
       const sel = activeSubRef.current;
@@ -578,6 +587,7 @@ export const CeeSpectrometerScene: React.FC = () => {
     window.addEventListener('resize', onResize);
 
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', onResize);
       controls.dispose();

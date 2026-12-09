@@ -342,9 +342,18 @@ export const Mwdc3DModel: React.FC = () => {
 
     let factor = 1;
     let animId = 0;
+    let isVisible = true;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+      },
+      { rootMargin: '120px' }
+    );
+    observer.observe(mount);
 
     const animate = () => {
       animId = requestAnimationFrame(animate);
+      if (!isVisible) return;
       const target = explodedRef.current ? 1 : 0;
       factor += (target - factor) * 0.08;
 
@@ -371,6 +380,7 @@ export const Mwdc3DModel: React.FC = () => {
     window.addEventListener('resize', onResize);
 
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', onResize);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
