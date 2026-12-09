@@ -26,6 +26,15 @@ export const CollaborationsPage: React.FC = () => {
         </p>
       </div>
 
+      {/* Overview Schematic */}
+      <div className="rounded-3xl glass-panel overflow-hidden shadow-md">
+        <img
+          src="./gallery/gallery-collab.svg"
+          alt="RIKEN SAMURAI & RHIC-STAR Collaborations Schematic"
+          className="w-full h-auto object-cover"
+        />
+      </div>
+
       {/* SAMURAI SECTION */}
       <section id="samurai" className="rounded-3xl glass-panel p-6 sm:p-8 space-y-6 border-l-4 border-l-rose-500">
         <div className="space-y-2">

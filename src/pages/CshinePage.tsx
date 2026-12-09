@@ -1,7 +1,8 @@
 import React from 'react';
-import { Atom, CalendarClock, CheckCircle2, Clock, Sparkles, Layers } from 'lucide-react';
+import { Atom, CalendarClock, CheckCircle2, Clock, Sparkles, Layers, Camera } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { cshineTimeline } from '../data/timeline';
+import { galleryData } from '../data/gallery';
 import { CshineDynamicScene } from '../components/three/CshineDynamicScene';
 import { CshineExplodedView } from '../components/three/CshineExplodedView';
 
@@ -114,6 +115,35 @@ export const CshinePage: React.FC = () => {
           )}
         </p>
         <CshineExplodedView />
+      </section>
+
+      {/* 4. CSHINE FIELD & SUBSYSTEM GALLERY */}
+      <section className="space-y-4">
+        <div className="flex items-center gap-2">
+          <Camera className="h-5 w-5 text-cyan-500" />
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+            {t('CSHINE 实验现场与升级子系统图集', 'CSHINE Experimental & Subsystem Gallery')}
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {galleryData
+            .filter((g) => g.category === 'CSHINE')
+            .map((g) => (
+              <figure key={g.id} className="rounded-2xl glass-panel overflow-hidden flex flex-col">
+                <div className="aspect-[16/10] bg-slate-100 dark:bg-slate-900 overflow-hidden">
+                  <img src={g.src} alt={g.titleEn} className="h-full w-full object-cover" />
+                </div>
+                <figcaption className="p-4 space-y-1">
+                  <div className="font-bold text-sm text-slate-900 dark:text-white">
+                    {lang === 'zh' ? g.titleZh : g.titleEn}
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {lang === 'zh' ? g.captionZh : g.captionEn}
+                  </p>
+                </figcaption>
+              </figure>
+            ))}
+        </div>
       </section>
     </div>
   );

@@ -13,9 +13,11 @@ import {
   Users,
   Waves,
   FileText,
+  Camera,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { publicationsData } from '../data/publications';
+import { galleryData } from '../data/gallery';
 
 export const HomePage: React.FC = () => {
   const { lang, t } = useApp();
@@ -422,6 +424,49 @@ export const HomePage: React.FC = () => {
               </div>
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* PHOTO GALLERY PREVIEW */}
+      <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between mb-5">
+          <div className="flex items-center gap-2">
+            <Camera className="h-5 w-5 text-cyan-500" />
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+              {t('课题组科研照片墙', 'Research Photo Gallery')}
+            </h2>
+          </div>
+          <Link
+            to="/gallery"
+            className="inline-flex items-center gap-1 text-sm font-medium text-cyan-600 dark:text-cyan-400 hover:underline"
+          >
+            <span>{t('进入完整照片墙', 'View Full Gallery')}</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[galleryData[0], galleryData[3], galleryData[5], galleryData[7]].map((item) => (
+            <Link
+              key={item.id}
+              to="/gallery"
+              className="group rounded-2xl glass-panel overflow-hidden hover:border-cyan-500/50 transition shadow-sm hover:shadow-lg"
+            >
+              <div className="aspect-[16/10] bg-slate-100 dark:bg-slate-900 overflow-hidden">
+                <img
+                  src={item.src}
+                  alt={item.titleEn}
+                  className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-3">
+                <div className="text-[10px] font-mono text-cyan-600 dark:text-cyan-400">{item.category}</div>
+                <div className="mt-0.5 text-xs font-bold text-slate-900 dark:text-white line-clamp-1">
+                  {lang === 'zh' ? item.titleZh : item.titleEn}
+                </div>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
     </div>

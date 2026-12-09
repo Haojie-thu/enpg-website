@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <defs>
+    <linearGradient id="bgLight" x1="0" y1="0" x2="960" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="samuraiGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+    <linearGradient id="starGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="600" fill="url(#bgLight)"/>
+  <!-- Subtle grid -->
+  <g stroke="#94a3b8" stroke-opacity="0.16" stroke-width="1">
+    <line x1="480" y1="40" x2="480" y2="560" stroke-dasharray="6 6"/>
+  </g>
+
+  <!-- Left Panel: RIKEN SAMURAI + SπRIT TPC -->
+  <rect x="36" y="42" width="424" height="516" rx="20" fill="#ffffff" stroke="#fda4af" stroke-width="1.5"/>
+  <rect x="60" y="66" width="175" height="28" rx="14" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="76" y="84" fill="#e11d48" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600">RIKEN RIBF · JAPAN</text>
+  <text x="60" y="128" fill="#0f172a" font-family="'Inter', sans-serif" font-size="22" font-weight="800">SAMURAI &amp; SπRIT TPC</text>
+  <text x="60" y="152" fill="#475569" font-family="'Inter', sans-serif" font-size="13">Superconducting Dipole (3 T) · Sn+Sn @ 270 MeV/u</text>
+
+  <!-- Stylized SAMURAI Schematic -->
+  <g transform="translate(60, 185)">
+    <rect width="376" height="230" rx="14" fill="#0f172a"/>
+    <!-- Beamline -->
+    <line x1="18" y1="115" x2="115" y2="115" stroke="#f43f5e" stroke-width="3"/>
+    <circle cx="118" cy="115" r="7" fill="#fef08a"/>
+    <!-- Superconducting Magnet Ring -->
+    <circle cx="185" cy="115" r="76" stroke="url(#samuraiGrad)" stroke-width="12" fill="#1e293b" fill-opacity="0.7"/>
+    <!-- SπRIT TPC box inside -->
+    <rect x="132" y="82" width="106" height="66" rx="6" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-width="2"/>
+    <text x="155" y="119" fill="#bae6fd" font-family="'JetBrains Mono', monospace" font-size="11">SπRIT TPC</text>
+    <!-- Curved pion/fragment tracks -->
+    <path d="M 118 115 Q 190 112 290 52" stroke="#f472b6" stroke-width="2.5" fill="none"/>
+    <path d="M 118 115 Q 190 118 290 176" stroke="#38bdf8" stroke-width="2.5" fill="none"/>
+    <path d="M 118 115 L 348 115" stroke="#34d399" stroke-width="2" stroke-dasharray="5 4"/>
+    <!-- NEBULA Neutron Wall -->
+    <rect x="334" y="60" width="22" height="110" rx="4" fill="#10b981" fill-opacity="0.8"/>
+    <text x="275" y="210" fill="#94a3b8" font-family="'JetBrains Mono', monospace" font-size="11">NEBULA / HODOSCOPE</text>
+  </g>
+  <text x="60" y="452" fill="#334155" font-family="'Inter', sans-serif" font-size="13">• Spectral π⁻/π⁺ Ratio &amp; Symmetry Energy (PRL 2021)</text>
+  <text x="60" y="478" fill="#334155" font-family="'Inter', sans-serif" font-size="13">• Two-Pion HBT &amp; Neutron Skin Probe (PLB 2025)</text>
+  <text x="60" y="504" fill="#334155" font-family="'Inter', sans-serif" font-size="13">• Deuteron Isovector Reorientation (RDTM 2026)</text>
+
+  <!-- Right Panel: BNL RHIC-STAR -->
+  <rect x="500" y="42" width="424" height="516" rx="20" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+  <rect x="524" y="66" width="165" height="28" rx="14" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="540" y="84" fill="#d97706" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600">BNL RHIC · USA</text>
+  <text x="524" y="128" fill="#0f172a" font-family="'Inter', sans-serif" font-size="22" font-weight="800">RHIC-STAR Detector</text>
+  <text x="524" y="152" fill="#475569" font-family="'Inter', sans-serif" font-size="13">Relativistic Heavy-Ion Collider · Solenoidal Tracker</text>
+
+  <!-- Stylized STAR Barrel End-View -->
+  <g transform="translate(524, 185)">
+    <rect width="376" height="230" rx="14" fill="#0f172a"/>
+    <circle cx="188" cy="115" r="88" stroke="url(#starGrad)" stroke-width="10" fill="none"/>
+    <circle cx="188" cy="115" r="64" stroke="#38bdf8" stroke-width="3" stroke-dasharray="10 5" fill="#1e293b" fill-opacity="0.5"/>
+    <circle cx="188" cy="115" r="24" stroke="#a855f7" stroke-width="2" fill="none"/>
+    <!-- Relativistic Collision Spray -->
+    <g stroke-width="2" fill="none">
+      <path d="M188 115 Q 230 90 270 50" stroke="#38bdf8"/>
+      <path d="M188 115 Q 240 120 272 155" stroke="#f472b6"/>
+      <path d="M188 115 Q 145 145 110 175" stroke="#34d399"/>
+      <path d="M188 115 Q 150 85 116 55" stroke="#fbbf24"/>
+      <path d="M188 115 Q 200 65 186 28" stroke="#c084fc"/>
+      <path d="M188 115 Q 182 165 196 200" stroke="#60a5fa"/>
+    </g>
+    <circle cx="188" cy="115" r="8" fill="#fef08a"/>
+    <text x="20" y="210" fill="#94a3b8" font-family="'JetBrains Mono', monospace" font-size="11">STAR TPC + TOF + BEMC</text>
+  </g>
+  <text x="524" y="452" fill="#334155" font-family="'Inter', sans-serif" font-size="13">• First Observation of d-Λ Correlations (PRL 2026)</text>
+  <text x="524" y="478" fill="#334155" font-family="'Inter', sans-serif" font-size="13">• Global Λ Hyperon Polarization (Nature 2017)</text>
+  <text x="524" y="504" fill="#334155" font-family="'Inter', sans-serif" font-size="13">• Antiproton Interaction Measurement (Nature 2015)</text>
+</svg>

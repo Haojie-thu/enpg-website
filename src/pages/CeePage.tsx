@@ -1,11 +1,12 @@
 import React from 'react';
-import { ExternalLink, Layers, Sparkles, GitBranch } from 'lucide-react';
+import { ExternalLink, Layers, Sparkles, GitBranch, Camera } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { galleryData } from '../data/gallery';
 import { CeeSpectrometerScene } from '../components/three/CeeSpectrometerScene';
 import { Mwdc3DModel } from '../components/three/Mwdc3DModel';
 
 export const CeePage: React.FC = () => {
-  const { t } = useApp();
+  const { lang, t } = useApp();
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-14">
@@ -71,6 +72,35 @@ export const CeePage: React.FC = () => {
           )}
         </p>
         <Mwdc3DModel />
+      </section>
+
+      {/* 3. CEE-MWDC Calibration & Alignment Figures */}
+      <section className="space-y-4">
+        <div className="flex items-center gap-2">
+          <Camera className="h-5 w-5 text-indigo-500" />
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+            {t('CEE-MWDC 激光测试与径迹准直图集', 'CEE-MWDC Laser Calibration & Alignment Gallery')}
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          {galleryData
+            .filter((g) => g.category === 'CEE')
+            .map((g) => (
+              <figure key={g.id} className="rounded-2xl glass-panel overflow-hidden flex flex-col">
+                <div className="aspect-[16/10] bg-slate-100 dark:bg-slate-900 overflow-hidden">
+                  <img src={g.src} alt={g.titleEn} className="h-full w-full object-cover" />
+                </div>
+                <figcaption className="p-4 space-y-1">
+                  <div className="font-bold text-sm text-slate-900 dark:text-white">
+                    {lang === 'zh' ? g.titleZh : g.titleEn}
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {lang === 'zh' ? g.captionZh : g.captionEn}
+                  </p>
+                </figcaption>
+              </figure>
+            ))}
+        </div>
       </section>
     </div>
   );

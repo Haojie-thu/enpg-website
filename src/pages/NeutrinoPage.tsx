@@ -25,10 +25,17 @@ export const NeutrinoPage: React.FC = () => {
         </p>
       </div>
 
-      {/* Minimalist Concept Card */}
-      <div className="rounded-3xl glass-panel p-8 border border-teal-500/20 relative overflow-hidden">
-        <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-teal-500/10 blur-3xl" />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative">
+      {/* Minimalist Concept Card + Visual */}
+      <div className="rounded-3xl glass-panel overflow-hidden border border-teal-500/20">
+        <div className="w-full bg-slate-950">
+          <img
+            src="./gallery/gallery-neutrino.svg"
+            alt="Deep-Sea Cherenkov Neutrino Detector Array"
+            className="w-full max-h-[380px] object-cover"
+          />
+        </div>
+        <div className="p-6 sm:p-8 relative overflow-hidden">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative">
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-teal-600 dark:text-teal-400 font-mono text-xs uppercase">
               <Compass className="h-4 w-4" />
@@ -57,6 +64,7 @@ export const NeutrinoPage: React.FC = () => {
               )}
             </p>
           </div>
+        </div>
         </div>
       </div>
 

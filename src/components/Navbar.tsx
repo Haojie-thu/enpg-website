@@ -17,6 +17,7 @@ export const Navbar: React.FC = () => {
     { path: '/collaborations', zh: '国际合作', en: 'SAMURAI & STAR' },
     { path: '/people', zh: '团队成员', en: 'People' },
     { path: '/publications', zh: '发表论文', en: 'Publications' },
+    { path: '/gallery', zh: '照片墙', en: 'Gallery' },
     { path: '/knowledge', zh: '知识库', en: 'Knowledge' },
   ];
 

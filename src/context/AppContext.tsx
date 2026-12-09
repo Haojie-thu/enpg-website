@@ -22,8 +22,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
 
   const [theme, setTheme] = useState<Theme>(() => {
-    const saved = localStorage.getItem('enpg-theme');
-    return saved === 'light' ? 'light' : 'dark';
+    const saved = localStorage.getItem('enpg-theme-v2');
+    return saved === 'dark' ? 'dark' : 'light';
   });
 
   useEffect(() => {
@@ -32,7 +32,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [lang]);
 
   useEffect(() => {
-    localStorage.setItem('enpg-theme', theme);
+    localStorage.setItem('enpg-theme-v2', theme);
     const root = document.documentElement;
     if (theme === 'dark') {
       root.classList.add('dark');

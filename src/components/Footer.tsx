@@ -38,6 +38,7 @@ export const Footer: React.FC = () => {
               <li><Link to="/cee" className="hover:text-cyan-500 transition">HIRFL-CSR CEE &amp; MWDC</Link></li>
               <li><Link to="/neutrino" className="hover:text-cyan-500 transition">{t('深海海洋中微子探测', 'Deep-Sea Neutrino Detection')}</Link></li>
               <li><Link to="/collaborations" className="hover:text-cyan-500 transition">RIKEN SAMURAI &amp; RHIC STAR</Link></li>
+              <li><Link to="/gallery" className="hover:text-cyan-500 transition">{t('课题组照片墙', 'Research Photo Gallery')}</Link></li>
               <li><Link to="/knowledge" className="hover:text-cyan-500 transition">{t('核物理知识库', 'Nuclear Physics Knowledge Base')}</Link></li>
             </ul>
           </div>
