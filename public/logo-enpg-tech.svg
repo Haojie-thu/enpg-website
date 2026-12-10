@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" fill="none">
+  <defs>
+    <!-- Electric Cobalt -> Cyan -> Tsinghua Violet Metallic Gradient -->
+    <linearGradient id="enpgBlue" x1="30" y1="30" x2="580" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="45%" stop-color="#2563eb"/>
+      <stop offset="85%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#9333ea"/>
+    </linearGradient>
+
+    <linearGradient id="gSweep" x1="390" y1="20" x2="590" y2="365" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="42%" stop-color="#2563eb"/>
+      <stop offset="78%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+
+    <linearGradient id="beamGrad" x1="15" y1="248" x2="575" y2="248" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+
+    <radialGradient id="greenNucleus" cx="38%" cy="34%" r="65%">
+      <stop offset="0%" stop-color="#86efac"/>
+      <stop offset="40%" stop-color="#10b981"/>
+      <stop offset="85%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </radialGradient>
+
+    <radialGradient id="magentaNucleus" cx="62%" cy="34%" r="65%">
+      <stop offset="0%" stop-color="#f5d0fe"/>
+      <stop offset="40%" stop-color="#d946ef"/>
+      <stop offset="85%" stop-color="#a21caf"/>
+      <stop offset="100%" stop-color="#581c87"/>
+    </radialGradient>
+
+    <radialGradient id="targetCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="45%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </radialGradient>
+
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="targetGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Subtle tech orbit ring behind collision -->
+  <ellipse cx="166" cy="316" rx="112" ry="18" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="4 5"/>
+
+  <!-- Far-left vertical THU-PHY -->
+  <g transform="translate(36, 178) rotate(-90)">
+    <text x="0" y="0" text-anchor="middle"
+      font-family="'JetBrains Mono', 'Inter', sans-serif"
+      font-size="22" font-weight="700" letter-spacing="3.2"
+      fill="url(#enpgBlue)" filter="url(#softGlow)">THU-PHY</text>
+  </g>
+
+  <!-- Double-lined hollow precision geometric ENP -->
+  <g stroke="url(#enpgBlue)" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#softGlow)">
+    <!-- Letter E (double-stroke blackboard style) -->
+    <path d="M 64 128 L 146 128 M 64 128 L 64 222 L 148 222 M 76 128 L 76 222 M 76 174 L 132 174" stroke-width="5.2"/>
+    <path d="M 55 128 L 76 128 M 55 222 L 76 222 M 146 128 L 146 142 M 148 222 L 148 206 M 132 164 L 132 184" stroke-width="3.6"/>
+
+    <!-- Letter N (double-stroke diagonal) -->
+    <path d="M 176 222 L 176 128 L 260 222 L 260 128" stroke-width="5.2"/>
+    <path d="M 188 128 L 272 222" stroke-width="4.4"/>
+    <path d="M 166 128 L 194 128 M 166 222 L 188 222 M 248 128 L 272 128" stroke-width="3.4"/>
+
+    <!-- Letter P (double-stroke stem + refined bowl) -->
+    <path d="M 304 222 L 304 128 L 352 128 C 384 128 394 148 394 166 C 394 185 382 199 352 199 L 316 199" stroke-width="5.2"/>
+    <path d="M 316 128 L 316 222" stroke-width="4.4"/>
+    <path d="M 294 128 L 318 128 M 294 222 L 328 222" stroke-width="3.4"/>
+  </g>
+
+  <!-- Large sweeping futuristic calligraphic G on the right -->
+  <path
+    d="M 550 164 C 588 124 614 68 602 44 C 586 14 522 46 462 124 C 400 206 364 308 404 348 C 442 384 528 332 568 250 L 538 250"
+    stroke="url(#gSweep)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" fill="none"
+    filter="url(#softGlow)"/>
+  <!-- Inner specular highlight along G -->
+  <path
+    d="M 550 164 C 588 124 614 68 602 44 C 586 14 522 46 462 124 C 400 206 364 308 404 348 C 442 384 528 332 568 250"
+    stroke="#bae6fd" stroke-opacity="0.45" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Horizontal Beam Line -->
+  <line x1="16" y1="248" x2="328" y2="248" stroke="url(#beamGrad)" stroke-width="7.5" stroke-linecap="round"/>
+  <line x1="16" y1="248" x2="328" y2="248" stroke="#e0f2fe" stroke-opacity="0.65" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="364" y1="248" x2="564" y2="248" stroke="url(#beamGrad)" stroke-width="7.5" stroke-linecap="round"/>
+
+  <!-- Glowing Red Target Interaction Point -->
+  <circle cx="346" cy="248" r="10.5" fill="url(#targetCore)" filter="url(#targetGlow)"/>
+  <circle cx="346" cy="248" r="16" stroke="#f87171" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- Segmented Detector Array intersecting the G (Magenta / Red / Emerald) -->
+  <g filter="url(#softGlow)">
+    <!-- Left magenta bar -->
+    <rect x="386" y="230" width="17" height="36" rx="3" fill="#e879f9" stroke="#f5d0fe" stroke-width="1"/>
+    <!-- Left thin red bar -->
+    <rect x="406" y="230" width="9" height="36" rx="2" fill="#ef4444" stroke="#fecaca" stroke-width="0.8"/>
+    <!-- Left emerald bar -->
+    <rect x="418" y="230" width="18" height="36" rx="3" fill="#10b981" stroke="#a7f3d0" stroke-width="1"/>
+    <!-- Center wide magenta block -->
+    <rect x="440" y="230" width="54" height="36" rx="4" fill="#d946ef" stroke="#f5d0fe" stroke-width="1.2"/>
+    <!-- Right emerald bar -->
+    <rect x="498" y="230" width="18" height="36" rx="3" fill="#10b981" stroke="#a7f3d0" stroke-width="1"/>
+    <!-- Right thin red bar -->
+    <rect x="519" y="230" width="9" height="36" rx="2" fill="#ef4444" stroke="#fecaca" stroke-width="0.8"/>
+    <!-- Right magenta bar -->
+    <rect x="531" y="230" width="17" height="36" rx="3" fill="#e879f9" stroke="#f5d0fe" stroke-width="1"/>
+  </g>
+
+  <!-- Colliding Nuclei + Opposing Sleek Arrows (Bottom Left) -->
+  <g>
+    <!-- Left Green Arrow -->
+    <path d="M 22 316 L 86 316" stroke="#10b981" stroke-width="10" stroke-linecap="round" filter="url(#softGlow)"/>
+    <path d="M 70 296 L 100 316 L 70 336 L 78 316 Z" fill="#34d399" filter="url(#softGlow)"/>
+
+    <!-- Right Magenta Arrow -->
+    <path d="M 314 316 L 250 316" stroke="#d946ef" stroke-width="10" stroke-linecap="round" filter="url(#softGlow)"/>
+    <path d="M 266 296 L 236 316 L 266 336 L 258 316 Z" fill="#e879f9" filter="url(#softGlow)"/>
+
+    <!-- Magenta-Violet Nucleus (slightly behind) -->
+    <circle cx="195" cy="316" r="41" fill="url(#magentaNucleus)" filter="url(#softGlow)"/>
+    <ellipse cx="208" cy="300" rx="14" ry="8" transform="rotate(24 208 300)" fill="#ffffff" fill-opacity="0.28"/>
+
+    <!-- Emerald Green Nucleus (front overlapping) -->
+    <circle cx="139" cy="316" r="41" fill="url(#greenNucleus)" filter="url(#softGlow)"/>
+    <ellipse cx="126" cy="300" rx="14" ry="8" transform="rotate(-24 126 300)" fill="#ffffff" fill-opacity="0.32"/>
+
+    <!-- Collision Spark Ring -->
+    <ellipse cx="167" cy="316" rx="4.5" ry="26" fill="#fef08a" fill-opacity="0.65" filter="url(#targetGlow)"/>
+  </g>
+</svg>
