@@ -7,6 +7,9 @@ import { HomePage } from './pages/HomePage';
 
 // Route-level code splitting: keeps initial bundle lightweight without removing any 3D/dynamic features
 const CshinePage = lazy(() => import('./pages/CshinePage').then((m) => ({ default: m.CshinePage })));
+const CshineRootPage = lazy(() =>
+  import('./pages/CshineRootPage').then((m) => ({ default: m.CshineRootPage }))
+);
 const CeePage = lazy(() => import('./pages/CeePage').then((m) => ({ default: m.CeePage })));
 const NeutrinoPage = lazy(() => import('./pages/NeutrinoPage').then((m) => ({ default: m.NeutrinoPage })));
 const CollaborationsPage = lazy(() =>
@@ -48,6 +51,7 @@ export const App: React.FC = () => {
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/cshine" element={<CshinePage />} />
+                <Route path="/cshine/cshineroot" element={<CshineRootPage />} />
                 <Route path="/cee" element={<CeePage />} />
                 <Route path="/neutrino" element={<NeutrinoPage />} />
                 <Route path="/collaborations" element={<CollaborationsPage />} />

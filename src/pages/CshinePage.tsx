@@ -1,5 +1,6 @@
 import React from 'react';
-import { Atom, CalendarClock, CheckCircle2, Clock, Sparkles, Layers, Camera } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Atom, CalendarClock, CheckCircle2, Clock, Sparkles, Layers, Camera, Terminal, ArrowRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { cshineTimeline } from '../data/timeline';
 import { galleryData } from '../data/gallery';
@@ -27,6 +28,36 @@ export const CshinePage: React.FC = () => {
           )}
         </p>
       </div>
+
+      {/* 0. CSHINEROOT SOFTWARE & INSTALLATION SUB-MODULE */}
+      <section>
+        <Link
+          to="/cshine/cshineroot"
+          className="group block rounded-2xl glass-panel p-6 border border-cyan-500/30 hover:border-cyan-400/70 transition-all shadow-lg shadow-cyan-500/5 hover:shadow-cyan-500/15"
+        >
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-2 rounded-full bg-cyan-500/10 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-cyan-600 dark:text-cyan-400">
+                <Terminal className="h-3.5 w-3.5" />
+                <span>CSHINEROOT · FairRoot + Geant4 + VME Unpacker</span>
+              </div>
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                {t('CSHINEROOT 软件框架与安装测试教程', 'CSHINEROOT Framework: Installation & Quickstart Guide')}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
+                {t(
+                  '基于 FairRoot 构建的 CSHINE/CSHINE+ 统一模拟与解包框架：集成 CSHINE+ 全阵列 Geant4 模拟、参数化数字化、ImQMD+GEMINI 发生器、2024 VME 二进制解包及 VSCode 可视化测试接口。',
+                  'Unified FairRoot-based simulation & unpacking framework for CSHINE/CSHINE+: full Geant4 detector modeling, parameterized digitization, ImQMD+GEMINI generator, 2024 VME binary unpacker, and VSCode visualization tools.'
+                )}
+              </p>
+            </div>
+            <div className="inline-flex items-center gap-2 self-start md:self-center shrink-0 rounded-xl bg-cyan-600 hover:bg-cyan-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors">
+              <span>{t('进入安装教程', 'Open Tutorial')}</span>
+              <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
+            </div>
+          </div>
+        </Link>
+      </section>
 
       {/* 1. DETECTOR TIMELINE */}
       <section className="space-y-6">
