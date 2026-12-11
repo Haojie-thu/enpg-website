@@ -45,10 +45,184 @@ export const PeoplePage: React.FC = () => {
     alumni: { zh: '毕业校友', en: 'Alumni' },
   };
 
-  const filtered =
+  const activeMembers = membersData.filter((m) => m.role !== 'alumni');
+  const alumniMembers = membersData.filter((m) => m.role === 'alumni');
+
+  const visibleActiveMembers =
     roleFilter === 'all'
-      ? membersData
-      : membersData.filter((m) => m.role === roleFilter);
+      ? activeMembers
+      : roleFilter === 'alumni'
+      ? []
+      : activeMembers.filter((m) => m.role === roleFilter);
+
+  const visibleAlumniMembers =
+    roleFilter === 'all' || roleFilter === 'alumni' ? alumniMembers : [];
+
+  const renderMemberCard = (m: Member) => {
+    const isHoverOpen = hoveredMember === m.id;
+    return (
+      <div
+        key={m.id}
+        className="relative rounded-2xl glass-panel p-5 hover:border-slate-400 dark:hover:border-slate-600 transition flex flex-col justify-between"
+      >
+        <div>
+          <div className="flex items-center gap-4">
+            {/* Avatar with Hover Popover (Large Photo + Full Bio) */}
+            <div
+              className="relative shrink-0"
+              onMouseEnter={() => setHoveredMember(m.id)}
+              onMouseLeave={() => setHoveredMember((cur) => (cur === m.id ? null : cur))}
+            >
+              {m.photo ? (
+                <img
+                  src={m.photo}
+                  alt={m.nameEn}
+                  loading="lazy"
+                  decoding="async"
+                  onClick={() => handleAvatarClick(m)}
+                  className="h-14 w-14 rounded-xl object-cover border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-[#660874] transition-colors select-none"
+                />
+              ) : (
+                <div
+                  onClick={() => handleAvatarClick(m)}
+                  className={`flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br ${m.accentColor} text-white font-bold text-lg cursor-pointer select-none`}
+                >
+                  {m.nameZh.slice(0, 2)}
+                </div>
+              )}
+
+              {/* Hover Large Avatar & Extended Bio Card (Desktop) */}
+              {isHoverOpen && (
+                <div className="hidden md:block absolute left-0 top-16 z-40 w-80 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-lg p-4">
+                  <div className="flex flex-col gap-3">
+                    {m.photo ? (
+                      <div className="w-full h-56 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                        <img
+                          src={m.photo}
+                          alt={m.nameEn}
+                          className="w-full h-full object-cover object-center"
+                        />
+                      </div>
+                    ) : (
+                      <div
+                        className={`w-full h-32 rounded-xl bg-gradient-to-br ${m.accentColor} flex flex-col items-center justify-center text-white`}
+                      >
+                        <span className="text-3xl font-bold tracking-wider">{m.nameZh}</span>
+                        <span className="mt-1 text-xs font-mono opacity-85">{m.nameEn}</span>
+                      </div>
+                    )}
+
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <div>
+                          <span className="font-bold text-base text-slate-900 dark:text-white">
+                            {lang === 'zh' ? m.nameZh : m.nameEn}
+                          </span>
+                          <span className="ml-2 text-xs font-mono text-slate-400">
+                            {lang === 'zh' ? m.nameEn : m.nameZh}
+                          </span>
+                        </div>
+                        <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                          {lang === 'zh' ? roleLabels[m.role].zh : roleLabels[m.role].en}
+                        </span>
+                      </div>
+
+                      <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                        {lang === 'zh' ? m.focusZh : m.focusEn}
+                      </p>
+
+                      {m.currentPositionZh && (
+                        <div className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">
+                          {lang === 'zh' ? m.currentPositionZh : m.currentPositionEn}
+                        </div>
+                      )}
+
+                      <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 dark:border-slate-800">
+                        <div className="flex flex-wrap gap-1">
+                          {m.tags.map((tg) => (
+                            <span
+                              key={tg}
+                              className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-mono text-slate-600 dark:text-slate-300"
+                            >
+                              {tg}
+                            </span>
+                          ))}
+                        </div>
+                        {m.homepage && (
+                          <a
+                            href={m.homepage}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 rounded-md bg-[#660874] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#52065e] transition"
+                          >
+                            <span>{t('个人主页', 'Homepage')}</span>
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <h3 className="font-bold text-slate-900 dark:text-white truncate">
+                  {lang === 'zh' ? m.nameZh : m.nameEn}
+                </h3>
+                <span className="text-[11px] font-mono text-slate-400">
+                  {lang === 'zh' ? m.nameEn : m.nameZh}
+                </span>
+              </div>
+              <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                {lang === 'zh'
+                  ? m.role === 'phd' && m.year
+                    ? m.year
+                    : `${roleLabels[m.role].zh}${m.year ? ` · ${m.year}` : ''}`
+                  : `${roleLabels[m.role].en}${m.year ? ` · ${m.year}` : ''}`}
+              </div>
+            </div>
+          </div>
+
+          <p className="mt-3.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-3">
+            {lang === 'zh' ? m.focusZh : m.focusEn}
+          </p>
+
+          {m.currentPositionZh && (
+            <div className="mt-2.5 flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400">
+              <User className="h-3.5 w-3.5" />
+              <span>{lang === 'zh' ? m.currentPositionZh : m.currentPositionEn}</span>
+            </div>
+          )}
+        </div>
+
+        <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-1.5">
+            {m.tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[10px] font-mono text-slate-600 dark:text-slate-300"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+          {m.homepage && (
+            <a
+              href={m.homepage}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-mono text-[#660874] dark:text-purple-300 hover:underline shrink-0"
+            >
+              <span>Web</span>
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          )}
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-14">
@@ -214,8 +388,8 @@ export const PeoplePage: React.FC = () => {
         <ResearchGalaxyMap />
       </section>
 
-      {/* TEAM MEMBERS GRID */}
-      <section className="space-y-6">
+      {/* TEAM MEMBERS GRID (Current Members + Dedicated Alumni Section) */}
+      <section className="space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
             {t('课题组成员', 'Group Members')}
@@ -228,8 +402,8 @@ export const PeoplePage: React.FC = () => {
                 onClick={() => setRoleFilter(r)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                   roleFilter === r
-                    ? 'bg-cyan-600 text-white shadow-sm'
-                    : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                    ? 'bg-[#660874] text-white'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
                 {r === 'all'
@@ -242,173 +416,45 @@ export const PeoplePage: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((m: Member) => {
-            const isHoverOpen = hoveredMember === m.id;
-            return (
-              <div
-                key={m.id}
-                className="relative rounded-2xl glass-panel p-5 hover:border-cyan-500/40 transition flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center gap-4">
-                    {/* Avatar with Hover Popover (Large Photo + Full Bio) */}
-                    <div
-                      className="relative shrink-0"
-                      onMouseEnter={() => setHoveredMember(m.id)}
-                      onMouseLeave={() => setHoveredMember((cur) => (cur === m.id ? null : cur))}
-                    >
-                      {m.photo ? (
-                        <img
-                          src={m.photo}
-                          alt={m.nameEn}
-                          loading="lazy"
-                          decoding="async"
-                          onClick={() => handleAvatarClick(m)}
-                          className="h-14 w-14 rounded-xl object-cover border-2 border-cyan-500/30 cursor-pointer hover:scale-105 hover:border-cyan-500 transition-transform shadow-sm select-none"
-                        />
-                      ) : (
-                        <div
-                          onClick={() => handleAvatarClick(m)}
-                          className={`flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br ${m.accentColor} text-white font-bold text-lg shadow-md cursor-pointer hover:scale-105 transition-transform select-none`}
-                        >
-                          {m.nameZh.slice(0, 2)}
-                        </div>
-                      )}
+        {/* Active Members (Postdocs & Current Graduate Students) */}
+        {visibleActiveMembers.length > 0 && (
+          <div className="space-y-4">
+            {roleFilter === 'all' && (
+              <h3 className="text-base font-semibold text-slate-800 dark:text-slate-200">
+                {t('博士后与在读研究生', 'Postdocs & Graduate Students')}
+                <span className="ml-2 text-xs font-mono font-normal text-slate-400">
+                  ({visibleActiveMembers.length})
+                </span>
+              </h3>
+            )}
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {visibleActiveMembers.map(renderMemberCard)}
+            </div>
+          </div>
+        )}
 
-                      {/* Hover Large Avatar & Extended Bio Card (Desktop) */}
-                      {isHoverOpen && (
-                        <div className="hidden md:block absolute left-0 top-16 z-40 w-80 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-cyan-500/35 shadow-2xl shadow-slate-900/25 p-4 animate-in fade-in zoom-in-95 duration-150">
-                          <div className="flex flex-col gap-3">
-                            {m.photo ? (
-                              <div className="w-full h-56 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                                <img
-                                  src={m.photo}
-                                  alt={m.nameEn}
-                                  className="w-full h-full object-cover object-center"
-                                />
-                              </div>
-                            ) : (
-                              <div
-                                className={`w-full h-32 rounded-xl bg-gradient-to-br ${m.accentColor} flex flex-col items-center justify-center text-white shadow-inner`}
-                              >
-                                <span className="text-3xl font-bold tracking-wider">{m.nameZh}</span>
-                                <span className="mt-1 text-xs font-mono opacity-85">{m.nameEn}</span>
-                              </div>
-                            )}
-
-                            <div className="space-y-1.5">
-                              <div className="flex items-center justify-between gap-2">
-                                <div>
-                                  <span className="font-bold text-base text-slate-900 dark:text-white">
-                                    {lang === 'zh' ? m.nameZh : m.nameEn}
-                                  </span>
-                                  <span className="ml-2 text-xs font-mono text-slate-400">
-                                    {lang === 'zh' ? m.nameEn : m.nameZh}
-                                  </span>
-                                </div>
-                                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-700 dark:text-cyan-300">
-                                  {lang === 'zh' ? roleLabels[m.role].zh : roleLabels[m.role].en}
-                                </span>
-                              </div>
-
-                              <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                                {lang === 'zh' ? m.focusZh : m.focusEn}
-                              </p>
-
-                              {m.currentPositionZh && (
-                                <div className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">
-                                  {lang === 'zh' ? m.currentPositionZh : m.currentPositionEn}
-                                </div>
-                              )}
-
-                              <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 dark:border-slate-800">
-                                <div className="flex flex-wrap gap-1">
-                                  {m.tags.map((tg) => (
-                                    <span
-                                      key={tg}
-                                      className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-mono text-slate-600 dark:text-slate-300"
-                                    >
-                                      {tg}
-                                    </span>
-                                  ))}
-                                </div>
-                                {m.homepage && (
-                                  <a
-                                    href={m.homepage}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 rounded-md bg-cyan-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-cyan-500 transition"
-                                  >
-                                    <span>{t('个人主页', 'Homepage')}</span>
-                                    <ExternalLink className="h-3 w-3" />
-                                  </a>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <h3 className="font-bold text-slate-900 dark:text-white truncate">
-                          {lang === 'zh' ? m.nameZh : m.nameEn}
-                        </h3>
-                        <span className="text-[11px] font-mono text-slate-400">
-                          {lang === 'zh' ? m.nameEn : m.nameZh}
-                        </span>
-                      </div>
-                      <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                        {lang === 'zh'
-                          ? m.role === 'phd' && m.year
-                            ? m.year
-                            : `${roleLabels[m.role].zh}${m.year ? ` · ${m.year}` : ''}`
-                          : `${roleLabels[m.role].en}${m.year ? ` · ${m.year}` : ''}`}
-                      </div>
-                    </div>
-                  </div>
-
-                  <p className="mt-3.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-3">
-                    {lang === 'zh' ? m.focusZh : m.focusEn}
-                  </p>
-
-                  {m.currentPositionZh && (
-                    <div className="mt-2.5 flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400">
-                      <User className="h-3.5 w-3.5" />
-                      <span>{lang === 'zh' ? m.currentPositionZh : m.currentPositionEn}</span>
-                    </div>
-                  )}
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
-                  <div className="flex flex-wrap gap-1.5">
-                    {m.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 text-[10px] font-mono text-slate-600 dark:text-slate-300"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  {m.homepage && (
-                    <a
-                      href={m.homepage}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:underline shrink-0"
-                    >
-                      <span>Web</span>
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        {/* Dedicated Alumni Section below */}
+        {visibleAlumniMembers.length > 0 && (
+          <div
+            className={`space-y-4 ${
+              visibleActiveMembers.length > 0
+                ? 'pt-8 border-t border-slate-200 dark:border-slate-800'
+                : ''
+            }`}
+          >
+            <div className="flex items-baseline justify-between gap-2">
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                {t('已毕业校友', 'Alumni')}
+                <span className="ml-2 text-xs font-mono font-normal text-slate-400">
+                  ({visibleAlumniMembers.length})
+                </span>
+              </h3>
+            </div>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {visibleAlumniMembers.map(renderMemberCard)}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* JOIN US / POSTDOC RECRUITMENT SECTION (Single-layer, 1px dividers, no nested cards) */}

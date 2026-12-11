@@ -261,7 +261,7 @@ export const membersData: Member[] = [
     accentColor: 'from-emerald-500 to-cyan-600',
   },
 
-  // Alumni (Connected as smaller planets to their research stars)
+  // Alumni (Vibrant avatar colors & dedicated section on People page)
   {
     id: 'wang-yijie',
     nameZh: '王轶杰',
@@ -274,7 +274,7 @@ export const membersData: Member[] = [
     projects: ['CSHINE', 'SAMURAI'],
     currentPositionZh: '北京师范大学副教授',
     currentPositionEn: 'Associate Professor, Beijing Normal University (BNU)',
-    accentColor: 'from-slate-500 to-slate-600',
+    accentColor: 'from-amber-500 to-orange-600',
   },
   {
     id: 'si-dawei',
@@ -288,7 +288,7 @@ export const membersData: Member[] = [
     projects: ['CSHINE', 'Neutrino'],
     currentPositionZh: '已毕业博士',
     currentPositionEn: 'Ph.D. Alumni',
-    accentColor: 'from-slate-500 to-slate-600',
+    accentColor: 'from-sky-500 to-blue-600',
   },
   {
     id: 'zhang-boyuan',
@@ -302,7 +302,7 @@ export const membersData: Member[] = [
     projects: ['CSHINE', 'SAMURAI'],
     currentPositionZh: '已毕业硕士',
     currentPositionEn: 'M.S. Alumni',
-    accentColor: 'from-slate-500 to-slate-600',
+    accentColor: 'from-violet-500 to-purple-600',
   },
   {
     id: 'zheng-kun',
@@ -316,7 +316,7 @@ export const membersData: Member[] = [
     projects: ['CEE'],
     currentPositionZh: '已毕业硕士',
     currentPositionEn: 'M.S. Alumni',
-    accentColor: 'from-slate-500 to-slate-600',
+    accentColor: 'from-teal-500 to-emerald-600',
   },
   {
     id: 'cheng-wenjing',
@@ -330,7 +330,7 @@ export const membersData: Member[] = [
     projects: ['CEE'],
     currentPositionZh: '长江存储（已毕业硕士）',
     currentPositionEn: 'YMTC (M.S. Alumni)',
-    accentColor: 'from-slate-500 to-slate-600',
+    accentColor: 'from-rose-500 to-pink-600',
   },
   {
     id: 'qin-yuhao',
@@ -344,7 +344,7 @@ export const membersData: Member[] = [
     projects: ['CSHINE'],
     currentPositionZh: '已毕业博士',
     currentPositionEn: 'Ph.D. Alumni',
-    accentColor: 'from-slate-500 to-slate-600',
+    accentColor: 'from-indigo-500 to-blue-600',
   },
   {
     id: 'guo-dong',
@@ -358,7 +358,7 @@ export const membersData: Member[] = [
     projects: ['CSHINE', 'CEE'],
     currentPositionZh: '已毕业博士',
     currentPositionEn: 'Ph.D. Alumni',
-    accentColor: 'from-slate-500 to-slate-600',
+    accentColor: 'from-cyan-500 to-teal-600',
   },
   {
     id: 'diao-xinyue',
@@ -372,7 +372,7 @@ export const membersData: Member[] = [
     projects: ['CSHINE'],
     currentPositionZh: '已毕业博士',
     currentPositionEn: 'Ph.D. Alumni',
-    accentColor: 'from-slate-500 to-slate-600',
+    accentColor: 'from-fuchsia-500 to-purple-600',
   },
   {
     id: 'guan-fenhai',
@@ -386,7 +386,7 @@ export const membersData: Member[] = [
     projects: ['CSHINE'],
     currentPositionZh: '已毕业博士',
     currentPositionEn: 'Ph.D. Alumni',
-    accentColor: 'from-slate-500 to-slate-600',
+    accentColor: 'from-emerald-500 to-green-600',
   },
   {
     id: 'wu-qianghua',
@@ -400,7 +400,7 @@ export const membersData: Member[] = [
     projects: ['CSHINE'],
     currentPositionZh: '已毕业博士',
     currentPositionEn: 'Ph.D. Alumni',
-    accentColor: 'from-slate-500 to-slate-600',
+    accentColor: 'from-blue-500 to-indigo-600',
   },
   {
     id: 'zhang-yan',
@@ -414,7 +414,7 @@ export const membersData: Member[] = [
     projects: ['CSHINE'],
     currentPositionZh: '南京师范大学',
     currentPositionEn: 'Nanjing Normal University',
-    accentColor: 'from-slate-500 to-slate-600',
+    accentColor: 'from-pink-500 to-rose-600',
   },
   {
     id: 'lv-liming',
@@ -428,7 +428,7 @@ export const membersData: Member[] = [
     projects: ['CEE'],
     currentPositionZh: '中海油服（COSL）',
     currentPositionEn: 'China Oilfield Services Limited (COSL)',
-    accentColor: 'from-slate-500 to-slate-600',
+    accentColor: 'from-sky-500 to-cyan-600',
   },
   {
     id: 'yi-han',
@@ -442,7 +442,7 @@ export const membersData: Member[] = [
     projects: [],
     currentPositionZh: '中国散裂中子源（CSNS）',
     currentPositionEn: 'China Spallation Neutron Source (CSNS)',
-    accentColor: 'from-slate-500 to-slate-600',
+    accentColor: 'from-orange-500 to-amber-600',
   },
   {
     id: 'wang-rensheng',
@@ -456,7 +456,7 @@ export const membersData: Member[] = [
     projects: [],
     currentPositionZh: '苏州大学',
     currentPositionEn: 'Soochow University',
-    accentColor: 'from-slate-500 to-slate-600',
+    accentColor: 'from-purple-500 to-indigo-600',
   },
   {
     id: 'yan-weihua',
@@ -470,7 +470,7 @@ export const membersData: Member[] = [
     projects: ['STAR'],
     currentPositionZh: '中国工程物理研究院（九所）',
     currentPositionEn: 'CAEP',
-    accentColor: 'from-slate-500 to-slate-600',
+    accentColor: 'from-teal-500 to-cyan-600',
   },
   {
     id: 'zhang-ming',
@@ -484,6 +484,6 @@ export const membersData: Member[] = [
     projects: [],
     currentPositionZh: '中国计量科学研究院',
     currentPositionEn: 'National Institute of Metrology, China',
-    accentColor: 'from-slate-500 to-slate-600',
+    accentColor: 'from-indigo-500 to-violet-600',
   },
 ];
