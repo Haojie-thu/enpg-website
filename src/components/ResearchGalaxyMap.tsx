@@ -106,6 +106,64 @@ function createGlowSpriteTexture(innerHex: string, midHex: string, outerHex: str
   return tex;
 }
 
+/** Procedural deep-space Milky Way & multi-hue nebula skybox dome texture */
+function createCosmicBackdropTexture(): THREE.CanvasTexture {
+  const w = 1024;
+  const h = 512;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d')!;
+
+  // Rich cosmic deep-indigo gradient base
+  const base = ctx.createLinearGradient(0, 0, 0, h);
+  base.addColorStop(0, '#02040e');
+  base.addColorStop(0.5, '#060c1f');
+  base.addColorStop(1, '#02040c');
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle multi-hue Milky Way nebula clouds (never overpowering foreground stars)
+  const clouds = [
+    { x: 0.22, y: 0.42, rx: 0.28, c1: 'rgba(37, 99, 235, 0.20)', c2: 'rgba(15, 23, 42, 0)' },
+    { x: 0.48, y: 0.52, rx: 0.34, c1: 'rgba(109, 40, 217, 0.18)', c2: 'rgba(15, 23, 42, 0)' },
+    { x: 0.74, y: 0.44, rx: 0.28, c1: 'rgba(14, 165, 233, 0.16)', c2: 'rgba(15, 23, 42, 0)' },
+    { x: 0.36, y: 0.62, rx: 0.24, c1: 'rgba(219, 39, 119, 0.13)', c2: 'rgba(15, 23, 42, 0)' },
+    { x: 0.64, y: 0.36, rx: 0.22, c1: 'rgba(217, 119, 6, 0.11)', c2: 'rgba(15, 23, 42, 0)' },
+    { x: 0.88, y: 0.58, rx: 0.24, c1: 'rgba(99, 102, 241, 0.16)', c2: 'rgba(15, 23, 42, 0)' },
+  ];
+  for (const cl of clouds) {
+    const cx = cl.x * w;
+    const cy = cl.y * h;
+    const r = cl.rx * w;
+    const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, r);
+    grad.addColorStop(0, cl.c1);
+    grad.addColorStop(1, cl.c2);
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Fine distant Milky Way star dust band
+  for (let i = 0; i < 1600; i++) {
+    const x = Math.random() * w;
+    const bandCenter = h * (0.48 + 0.14 * Math.sin((x / w) * Math.PI * 2));
+    const spread = (Math.random() - 0.5) * (Math.random() < 0.7 ? h * 0.24 : h * 0.85);
+    const y = Math.max(0, Math.min(h - 1, bandCenter + spread));
+    const r = Math.random() * 1.05;
+    const alpha = 0.14 + Math.random() * 0.42;
+    ctx.fillStyle = `rgba(226, 238, 255, ${alpha.toFixed(2)})`;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 /** Crisp 4-point optical diffraction flare texture for White Dwarfs */
 function createFlareTexture(tint: string): THREE.CanvasTexture {
   const size = 256;
@@ -660,6 +718,8 @@ const ALUMNI_BODY_MAP: Record<string, AlumniBodyKind> = {
   'wang-yijie': 'whiteDwarf',
   'si-dawei': 'pulsar',
   'zhang-boyuan': 'nebula',
+  'zheng-kun': 'station',
+  'cheng-wenjing': 'whiteDwarf',
   'qin-yuhao': 'station',
   'guo-dong': 'starship',
   'diao-xinyue': 'nebula',
@@ -1030,6 +1090,18 @@ export const ResearchGalaxyMap: React.FC = () => {
     const softDotTex = createGlowSpriteTexture('#ffffff', 'rgba(255,255,255,0.6)', 'rgba(255,255,255,0)');
     const flareTex = createFlareTexture('rgba(186, 230, 253, 0.8)');
 
+    // 0. Deep-Space Milky Way Nebula Skybox Dome (subtle cosmic backdrop)
+    const skyTex = createCosmicBackdropTexture();
+    const skyDome = new THREE.Mesh(
+      new THREE.SphereGeometry(280, 32, 24),
+      new THREE.MeshBasicMaterial({
+        map: skyTex,
+        side: THREE.BackSide,
+        depthWrite: false,
+      })
+    );
+    scene.add(skyDome);
+
     // 1. Subtle, non-distracting Deep-Space Background Starfield (2600 fine stars)
     const starCount = 2600;
     const starPositions = new Float32Array(starCount * 3);
@@ -1069,47 +1141,66 @@ export const ResearchGalaxyMap: React.FC = () => {
     const bgStarfield = new THREE.Points(bgGeo, bgMat);
     scene.add(bgStarfield);
 
-    // 1b. Occasional Subtle Deep-Space Shooting Stars (Meteors)
+    // 1b. Occasional Visible & Graceful Deep-Space Shooting Stars (Meteors)
     interface Meteor {
-      line: THREE.Line;
-      mat: THREE.LineBasicMaterial;
+      group: THREE.Group;
+      tailMat: THREE.MeshBasicMaterial;
+      headMat: THREE.SpriteMaterial;
       head: THREE.Vector3;
       vel: THREE.Vector3;
-      tailLen: number;
       age: number;
       life: number;
     }
     const meteors: Meteor[] = [];
-    let nextMeteorAt = 3.0 + Math.random() * 4.5;
+    let nextMeteorAt = 2.2 + Math.random() * 3.0;
+    const meteorGlowTex = createGlowSpriteTexture('#ffffff', 'rgba(186, 230, 253, 0.9)', 'rgba(56, 189, 248, 0)');
 
     const spawnMeteor = () => {
+      const side = Math.random() > 0.5 ? 1 : -1;
       const start = new THREE.Vector3(
-        (Math.random() - 0.5) * 140,
-        18 + Math.random() * 35,
-        -60 - Math.random() * 75
+        side * (45 + Math.random() * 40),
+        18 + Math.random() * 26,
+        -35 - Math.random() * 50
       );
       const dir = new THREE.Vector3(
-        (Math.random() > 0.5 ? 1 : -1) * (0.65 + Math.random() * 0.45),
-        -0.35 - Math.random() * 0.35,
-        0.15 + Math.random() * 0.25
+        -side * (0.78 + Math.random() * 0.35),
+        -0.32 - Math.random() * 0.25,
+        0.1 + Math.random() * 0.25
       ).normalize();
-      const speed = 42 + Math.random() * 28;
-      const vel = dir.multiplyScalar(speed);
-      const tailLen = 8 + Math.random() * 7;
+      const speed = 52 + Math.random() * 26;
+      const vel = dir.clone().multiplyScalar(speed);
+      const tailLen = 11 + Math.random() * 7;
 
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
-      const colors = new Float32Array([1, 1, 1, 0.25, 0.55, 0.9]);
-      geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-      const mat = new THREE.LineBasicMaterial({
-        vertexColors: true,
+      const group = new THREE.Group();
+      group.position.copy(start);
+
+      const headMat = new THREE.SpriteMaterial({
+        map: meteorGlowTex,
         transparent: true,
-        opacity: 0.72,
+        opacity: 0.95,
+        depthWrite: false,
         blending: THREE.AdditiveBlending,
       });
-      const line = new THREE.Line(geo, mat);
-      scene.add(line);
-      meteors.push({ line, mat, head: start, vel, tailLen, age: 0, life: 0.9 + Math.random() * 0.55 });
+      const headSprite = new THREE.Sprite(headMat);
+      headSprite.scale.set(2.2, 2.2, 1);
+      group.add(headSprite);
+
+      // Tapered luminous plasma tail pointing opposite to velocity
+      const tailMat = new THREE.MeshBasicMaterial({
+        color: 0xbae6fd,
+        transparent: true,
+        opacity: 0.78,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      });
+      const tailMesh = new THREE.Mesh(new THREE.ConeGeometry(0.16, tailLen, 8, 1, true), tailMat);
+      tailMesh.rotation.x = Math.PI / 2;
+      tailMesh.position.z = -tailLen / 2;
+      group.add(tailMesh);
+
+      group.lookAt(start.clone().add(vel));
+      scene.add(group);
+      meteors.push({ group, tailMat, headMat, head: start, vel, age: 0, life: 1.0 + Math.random() * 0.55 });
     };
 
     // 2. Central 3D Spiral Galaxy: Prof. Zhigang Xiao (4600 luminous particles + enlarged bulge)
@@ -1723,27 +1814,23 @@ export const ResearchGalaxyMap: React.FC = () => {
       nextMeteorAt -= dt;
       if (nextMeteorAt <= 0 && meteors.length < 2) {
         spawnMeteor();
-        nextMeteorAt = 4.5 + Math.random() * 5.0;
+        nextMeteorAt = 3.5 + Math.random() * 4.5;
       }
       for (let i = meteors.length - 1; i >= 0; i--) {
         const m = meteors[i];
         m.age += dt;
         if (m.age >= m.life) {
-          scene.remove(m.line);
-          m.line.geometry.dispose();
-          m.mat.dispose();
+          scene.remove(m.group);
+          m.tailMat.dispose();
+          m.headMat.dispose();
           meteors.splice(i, 1);
           continue;
         }
         m.head.addScaledVector(m.vel, dt);
-        const dirNorm = m.vel.clone().normalize();
-        const tail = m.head.clone().addScaledVector(dirNorm, -m.tailLen);
-        const pAttr = m.line.geometry.attributes.position as THREE.BufferAttribute;
-        pAttr.setXYZ(0, m.head.x, m.head.y, m.head.z);
-        pAttr.setXYZ(1, tail.x, tail.y, tail.z);
-        pAttr.needsUpdate = true;
+        m.group.position.copy(m.head);
         const fade = Math.sin((m.age / m.life) * Math.PI);
-        m.mat.opacity = fade * 0.65;
+        m.tailMat.opacity = fade * 0.72;
+        m.headMat.opacity = fade * 0.95;
       }
 
       // Highlight sets
