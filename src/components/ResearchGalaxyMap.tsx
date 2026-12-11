@@ -519,16 +519,16 @@ interface PlanetVisualCfg {
 
 /** Strictly separated non-overlapping concentric orbital radii per star */
 const PLANET_VISUALS: Record<string, PlanetVisualCfg> = {
-  // Around CSHINE: 4 single-star members at r = 5.4, 7.6, 9.8, 12.0 (spaced 2.2 apart, zero overlap)
+  // Around CSHINE: 5 single-star members at r = 5.0, 6.8, 8.6, 10.4, 12.2 (spaced 1.8 apart, zero overlap)
   'wei-xiaobao': {
     kind: 'gas',
     palette: ['#042f2e', '#0f766e', '#5eead4', '#ccfbf1'],
     atmoColor: '#5eead4',
     ringColor: '#99f6e4',
     seed: 101,
-    orbitR: 5.4,
+    orbitR: 5.0,
     orbitSpeed: 0.048,
-    initAngle: 0.4,
+    initAngle: 0.3,
     tilt: 0.12,
   },
   'gao-zhaoji': {
@@ -536,9 +536,9 @@ const PLANET_VISUALS: Record<string, PlanetVisualCfg> = {
     palette: ['#0c4a6e', '#0e7490', '#67e8f9', '#ecfeff'],
     atmoColor: '#38bdf8',
     seed: 131,
-    orbitR: 7.6,
-    orbitSpeed: 0.042,
-    initAngle: 2.1,
+    orbitR: 6.8,
+    orbitSpeed: 0.043,
+    initAngle: 1.55,
     tilt: -0.1,
   },
   'xiao-sheng': {
@@ -546,10 +546,20 @@ const PLANET_VISUALS: Record<string, PlanetVisualCfg> = {
     palette: ['#1e1b4b', '#5b21b6', '#a78bfa', '#ede9fe'],
     atmoColor: '#c4b5fd',
     seed: 127,
-    orbitR: 9.8,
-    orbitSpeed: 0.036,
-    initAngle: 3.7,
+    orbitR: 8.6,
+    orbitSpeed: 0.038,
+    initAngle: 2.8,
     tilt: 0.14,
+  },
+  'luo-zichen': {
+    kind: 'terrestrial',
+    palette: ['#083344', '#0284c7', '#22d3ee', '#cffafe'],
+    atmoColor: '#22d3ee',
+    seed: 199,
+    orbitR: 10.4,
+    orbitSpeed: 0.035,
+    initAngle: 4.05,
+    tilt: -0.12,
   },
   'zhang-haojie': {
     kind: 'gas',
@@ -557,10 +567,10 @@ const PLANET_VISUALS: Record<string, PlanetVisualCfg> = {
     atmoColor: '#60a5fa',
     ringColor: '#93c5fd',
     seed: 211,
-    orbitR: 12.0,
-    orbitSpeed: 0.032,
-    initAngle: 5.2,
-    tilt: -0.14,
+    orbitR: 12.2,
+    orbitSpeed: 0.031,
+    initAngle: 5.3,
+    tilt: 0.14,
   },
 
   // Around CEE: Yang Haoran (single star)
