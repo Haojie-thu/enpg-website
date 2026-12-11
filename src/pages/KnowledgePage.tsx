@@ -8,11 +8,11 @@ export const KnowledgePage: React.FC = () => {
   const [filter, setFilter] = useState<'all' | ResourceType>('all');
   const [search, setSearch] = useState('');
 
-  const typeMeta: Record<ResourceType, { zh: string; en: string; icon: React.ElementType; color: string }> = {
-    textbook: { zh: '经典教材', en: 'Textbooks', icon: BookOpen, color: 'text-cyan-500' },
-    lecture: { zh: '导师课件', en: 'Lectures', icon: BookMarked, color: 'text-purple-500' },
-    seminar: { zh: '组会与报告', en: 'Seminars & Reports', icon: Presentation, color: 'text-emerald-500' },
-    software: { zh: '模拟与分析工具', en: 'Software & Frameworks', icon: Code2, color: 'text-amber-500' },
+  const typeMeta: Record<ResourceType, { zh: string; en: string; icon: React.ElementType }> = {
+    textbook: { zh: '经典教材', en: 'Textbooks', icon: BookOpen },
+    lecture: { zh: '导师课件', en: 'Lectures', icon: BookMarked },
+    seminar: { zh: '组会与报告', en: 'Seminars & Reports', icon: Presentation },
+    software: { zh: '模拟与分析工具', en: 'Software & Frameworks', icon: Code2 },
   };
 
   const items = knowledgeData.filter((item) => {
@@ -31,10 +31,7 @@ export const KnowledgePage: React.FC = () => {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
       <div className="space-y-2">
-        <div className="text-xs font-mono uppercase tracking-widest text-purple-600 dark:text-purple-400">
-          ENPG · KNOWLEDGE BASE
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           {t('核物理知识库与学习资源', 'Nuclear Physics Knowledge Base')}
         </h1>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-3xl">
@@ -52,8 +49,8 @@ export const KnowledgePage: React.FC = () => {
             onClick={() => setFilter('all')}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
               filter === 'all'
-                ? 'bg-purple-600 text-white shadow'
-                : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300'
+                ? 'bg-[#660874] text-white'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
             }`}
           >
             {t('全部资源', 'All Resources')}
@@ -66,8 +63,8 @@ export const KnowledgePage: React.FC = () => {
                 onClick={() => setFilter(k)}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                   filter === k
-                    ? 'bg-purple-600 text-white shadow'
-                    : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                    ? 'bg-[#660874] text-white'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -84,7 +81,7 @@ export const KnowledgePage: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t('检索教材、课件、标签...', 'Search resources...')}
-            className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 pl-9 pr-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:border-purple-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 pl-9 pr-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:border-[#660874] dark:focus:border-purple-400 focus:outline-none"
           />
         </div>
       </div>
@@ -97,11 +94,11 @@ export const KnowledgePage: React.FC = () => {
           return (
             <div
               key={item.id}
-              className="rounded-2xl glass-panel p-6 hover:border-purple-500/40 transition flex flex-col justify-between"
+              className="rounded-2xl glass-panel p-6 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className={`inline-flex items-center gap-1.5 text-xs font-mono font-semibold ${meta.color}`}>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-slate-500 dark:text-slate-400">
                     <Icon className="h-4 w-4" />
                     <span>{lang === 'zh' ? meta.zh : meta.en}</span>
                   </span>
@@ -121,12 +118,12 @@ export const KnowledgePage: React.FC = () => {
                 </p>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
+              <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
                 <div className="flex flex-wrap gap-1.5">
                   {item.tags.map((tg) => (
                     <span
                       key={tg}
-                      className="rounded bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 text-[11px] font-mono text-slate-600 dark:text-slate-300"
+                      className="rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-mono text-slate-600 dark:text-slate-300"
                     >
                       {tg}
                     </span>
@@ -137,7 +134,7 @@ export const KnowledgePage: React.FC = () => {
                     href={item.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-cyan-600 dark:text-cyan-400 hover:underline shrink-0"
+                    className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-[#660874] dark:text-purple-300 hover:underline shrink-0"
                   >
                     <span>{t('访问链接', 'Open')}</span>
                     <ExternalLink className="h-3.5 w-3.5" />

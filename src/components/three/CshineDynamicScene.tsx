@@ -618,24 +618,24 @@ export const CshineDynamicScene: React.FC = () => {
   }, []);
 
   return (
-    <div ref={containerRef} className="rounded-2xl glass-panel overflow-hidden shadow-xl bg-white dark:bg-[#070d1b] flex flex-col">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 dark:border-slate-800 px-4 py-3 bg-slate-50/70 dark:bg-slate-900/60">
-        <div className="flex items-center gap-2 text-xs font-mono text-cyan-700 dark:text-cyan-300">
-          <Sparkles className="h-4 w-4" />
+    <div ref={containerRef} className="rounded-2xl glass-panel overflow-hidden bg-white dark:bg-[#070d1b] flex flex-col">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-4 py-3 bg-slate-50 dark:bg-slate-900">
+        <div className="flex items-center gap-2 text-xs font-mono text-slate-700 dark:text-slate-300">
+          <Sparkles className="h-4 w-4 text-slate-500 dark:text-slate-400" />
           <span>{readout}</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => controlsApiRef.current?.fireEvent()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#660874] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#52065e] transition"
           >
             <Sparkles className="h-3.5 w-3.5" />
             <span>{t('发射打靶事件', 'Fire Collision')}</span>
           </button>
           <button
             onClick={() => controlsApiRef.current?.togglePause()}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 transition"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-500 transition"
           >
             {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
             <span>{paused ? t('继续', 'Resume') : t('暂停', 'Pause')}</span>
@@ -644,7 +644,7 @@ export const CshineDynamicScene: React.FC = () => {
             onClick={() => controlsApiRef.current?.setChamber(!showChamber)}
             className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
               showChamber
-                ? 'border-cyan-500 bg-cyan-500/15 text-cyan-600 dark:text-cyan-300'
+                ? 'border-[#660874] bg-[#660874]/10 text-[#660874] dark:text-purple-300 dark:border-purple-400'
                 : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200'
             }`}
           >
@@ -653,14 +653,14 @@ export const CshineDynamicScene: React.FC = () => {
           </button>
           <button
             onClick={() => controlsApiRef.current?.topView()}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 transition"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-500 transition"
           >
             <Compass className="h-3.5 w-3.5" />
             <span>{t('俯视', 'Top')}</span>
           </button>
           <button
             onClick={() => controlsApiRef.current?.resetView()}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 transition"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-500 transition"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>{t('重置', 'Reset')}</span>

@@ -9,7 +9,7 @@ import {
   Database,
   Check,
   Copy,
-  Sparkles,
+  Activity,
   FolderGit2,
   Play,
   ExternalLink,
@@ -66,7 +66,7 @@ export const CshineRootPage: React.FC = () => {
       ),
     },
     {
-      icon: Sparkles,
+      icon: Activity,
       title: t('ImQMD + GEMINI 物理发生器集成', 'ImQMD + GEMINI Generator Integration'),
       desc: t(
         '打包课题组 ImQMD + GEMINI 混合模拟代码，并通过 CshineImqmdGenerator 直接将重离子碰撞末态核子/碎片注入 Geant4。',
@@ -136,7 +136,7 @@ root -l -b -q 'macro/run_unpack_2024.C("build/sample_2024.vme", "par/mapping_202
       {/* Header */}
       <header className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-mono text-cyan-700 dark:text-cyan-300">
+          <div className="inline-flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
             <FolderGit2 className="h-3.5 w-3.5" />
             <span>FairRoot v18.0.6 · Geant4 10.4.1 (QGSP_BIC_HP)</span>
           </div>
@@ -144,13 +144,13 @@ root -l -b -q 'macro/run_unpack_2024.C("build/sample_2024.vme", "par/mapping_202
             href="https://github.com/Haojie-thu/CSHINEROOT"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 px-3 py-1.5 text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-500 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-500 transition-colors"
           >
             <span>GitHub: Haojie-thu/CSHINEROOT</span>
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           {t('CSHINEROOT 简介与安装测试教程', 'CSHINEROOT Overview, Installation & Quickstart')}
         </h1>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -164,14 +164,14 @@ root -l -b -q 'macro/run_unpack_2024.C("build/sample_2024.vme", "par/mapping_202
       {/* Core Capabilities */}
       <section className="space-y-4">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <Terminal className="h-5 w-5 text-cyan-500" />
+          <Terminal className="h-5 w-5 text-slate-500 dark:text-slate-400" />
           <span>{t('核心架构与模块特性', 'Core Architecture & Features')}</span>
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {modules.map((m) => (
             <div key={m.title} className="rounded-2xl glass-panel p-5 space-y-2">
-              <div className="flex items-center gap-2.5 text-cyan-600 dark:text-cyan-400 font-bold text-sm">
-                <m.icon className="h-4 w-4 shrink-0" />
+              <div className="flex items-center gap-2.5 text-slate-900 dark:text-white font-bold text-sm">
+                <m.icon className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" />
                 <span>{m.title}</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -184,14 +184,9 @@ root -l -b -q 'macro/run_unpack_2024.C("build/sample_2024.vme", "par/mapping_202
 
       {/* Step 1: Environment & Build */}
       <section className="space-y-4">
-        <div className="flex items-center gap-2">
-          <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-cyan-500 text-xs font-bold text-white">
-            1
-          </span>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {t('下载、环境配置与编译安装', 'Clone, Environment Setup & Build')}
-          </h2>
-        </div>
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          {t('1. 下载、环境配置与编译安装', '1. Clone, Environment Setup & Build')}
+        </h2>
         <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
           {t(
             '任意用户均可通过 GitHub 将 CSHINEROOT 克隆到自己的工作目录。在 ENPG 服务器上，env.sh 会自动关联课题组公共 FairSoft (may18p1_root6) 与 FairRoot (v18.0.6) 环境；在其他已安装 FairRoot 的 Linux 机器上，只需先指定 SIMPATH 与 FAIRROOTPATH 环境变量即可：',
@@ -203,14 +198,9 @@ root -l -b -q 'macro/run_unpack_2024.C("build/sample_2024.vme", "par/mapping_202
 
       {/* Step 2: Single-Particle Quick Test & VSCode Visualization */}
       <section className="space-y-4">
-        <div className="flex items-center gap-2">
-          <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-cyan-500 text-xs font-bold text-white">
-            2
-          </span>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {t('初步测试：单粒子发射与 VSCode 可视化', 'Quick Test: Single-Particle Gun & VSCode Visualization')}
-          </h2>
-        </div>
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          {t('2. 初步测试：单粒子发射与 VSCode 可视化', '2. Quick Test: Single-Particle Gun & VSCode Visualization')}
+        </h2>
         <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
           {t(
             '使用单粒子测试接口可快速指定粒子 PDG（如 2212 质子、2112 中子、22 γ 光子）、动能（MeV）及发射方向（θ, φ），并一键导出适合 VSCode 远程直接查看的可视化结果：',
@@ -244,14 +234,9 @@ root -l -b -q 'macro/run_unpack_2024.C("build/sample_2024.vme", "par/mapping_202
 
       {/* Step 3: Full Pipeline (Sim -> Digi -> ImQMD -> 2024 Unpack) */}
       <section className="space-y-4">
-        <div className="flex items-center gap-2">
-          <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-cyan-500 text-xs font-bold text-white">
-            3
-          </span>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {t('进阶流水线：数字化、ImQMD+GEMINI 与 2024 VME 解包', 'Full Pipeline: Digitization, ImQMD+GEMINI & 2024 Unpacking')}
-          </h2>
-        </div>
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          {t('3. 进阶流水线：数字化、ImQMD+GEMINI 与 2024 VME 解包', '3. Full Pipeline: Digitization, ImQMD+GEMINI & 2024 Unpacking')}
+        </h2>
         <CodeBlock title="Full Simulation, ImQMD+GEMINI & 2024 Unpack" code={fullChainCmd} />
         <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
           <Play className="h-3.5 w-3.5 text-emerald-500" />

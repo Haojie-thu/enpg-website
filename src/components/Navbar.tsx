@@ -25,14 +25,14 @@ export const Navbar: React.FC = () => {
     p === '/' ? location.pathname === '/' : location.pathname.startsWith(p);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/70 dark:border-cyan-500/15 bg-white/80 dark:bg-[#050a14]/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090d16]">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-3 group">
-          <EnpgLogo className="h-9 w-auto group-hover:scale-105" />
+        <Link to="/" className="flex items-center gap-3">
+          <EnpgLogo className="h-9 w-auto" />
           <div className="hidden sm:block leading-tight">
             <div className="text-sm font-bold tracking-wide text-slate-900 dark:text-white flex items-center gap-1.5">
               <span>ENPG</span>
-              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#660874]/10 dark:bg-cyan-500/10 text-[#660874] dark:text-cyan-300 border border-[#660874]/25 dark:border-cyan-500/20">
+              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                 THU-PHY
               </span>
             </div>
@@ -48,10 +48,10 @@ export const Navbar: React.FC = () => {
             <Link
               key={item.path}
               to={item.path}
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
                 isActive(item.path)
-                  ? 'bg-[#660874]/10 dark:bg-cyan-500/12 text-[#660874] dark:text-cyan-300 border border-[#660874]/25 dark:border-cyan-500/25 shadow-sm'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-[#660874] dark:hover:text-white hover:bg-purple-50/70 dark:hover:bg-slate-800/60'
+                  ? 'bg-[#660874] text-white dark:bg-slate-100 dark:text-slate-900'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
             >
               {lang === 'zh' ? item.zh : item.en}
@@ -63,23 +63,23 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={toggleLang}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900/70 px-2.5 py-1.5 text-xs font-mono font-medium text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 transition"
+            className="flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs font-mono font-medium text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-500 transition-colors cursor-pointer"
             title={t('切换语言', 'Switch Language')}
           >
-            <Languages className="h-3.5 w-3.5 text-cyan-500" />
+            <Languages className="h-3.5 w-3.5" />
             <span>{lang === 'zh' ? 'EN' : '中文'}</span>
           </button>
 
           <button
             onClick={toggleTheme}
-            className="flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900/70 p-2 text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 transition"
+            className="flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-2 text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-500 transition-colors cursor-pointer"
             title={t('切换浅色/深色主题', 'Toggle Light/Dark Theme')}
             aria-label="Toggle Theme"
           >
             {theme === 'dark' ? (
-              <Sun className="h-4 w-4 text-amber-400" />
+              <Sun className="h-4 w-4" />
             ) : (
-              <Moon className="h-4 w-4 text-indigo-600" />
+              <Moon className="h-4 w-4" />
             )}
           </button>
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, Layers, Sparkles, GitBranch, Camera } from 'lucide-react';
+import { ExternalLink, Layers, Activity, GitBranch, Camera } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { galleryData } from '../data/gallery';
 import { CeeSpectrometerScene } from '../components/three/CeeSpectrometerScene';
@@ -13,11 +13,7 @@ export const CeePage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-mono text-indigo-700 dark:text-indigo-300">
-            <Layers className="h-3.5 w-3.5" />
-            <span>HIRFL-CSR External-Target Experiment (CEE)</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             {t('CEE 低温高密核物质外靶实验 & MWDC', 'CEE Spectrometer & Multi-Wire Drift Chamber')}
           </h1>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
@@ -32,7 +28,7 @@ export const CeePage: React.FC = () => {
           href="https://gitee.com/CEESM/CeeRoot"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-4 py-2.5 text-xs font-mono font-semibold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/20 transition self-start lg:self-auto shrink-0"
+          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-500 transition self-start lg:self-auto shrink-0"
         >
           <GitBranch className="h-4 w-4" />
           <span>Gitee: CEESM / CeeRoot</span>
@@ -43,7 +39,7 @@ export const CeePage: React.FC = () => {
       {/* 1. CEE Full Spectrometer 3D Animation */}
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <Sparkles className="h-5 w-5 text-indigo-500" />
+          <Activity className="h-5 w-5 text-slate-500 dark:text-slate-400" />
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
             {t('CEE 全谱仪 3D 几何与磁场偏转径迹模拟', 'CEE Full Spectrometer 3D & Lorentz-Bending Simulation')}
           </h2>
@@ -60,7 +56,7 @@ export const CeePage: React.FC = () => {
       {/* 2. MWDC 3D Interactive Schematic */}
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <Layers className="h-5 w-5 text-cyan-500" />
+          <Layers className="h-5 w-5 text-slate-500 dark:text-slate-400" />
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
             {t('CEE-MWDC 多丝漂移室 3D 分层示意图', 'CEE-MWDC 3D Layered Schematic')}
           </h2>
@@ -77,7 +73,7 @@ export const CeePage: React.FC = () => {
       {/* 3. CEE-MWDC Calibration & Alignment Figures */}
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <Camera className="h-5 w-5 text-indigo-500" />
+          <Camera className="h-5 w-5 text-slate-500 dark:text-slate-400" />
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
             {t('CEE-MWDC 激光测试与径迹准直图集', 'CEE-MWDC Laser Calibration & Alignment Gallery')}
           </h2>

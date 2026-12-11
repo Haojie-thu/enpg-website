@@ -89,7 +89,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="mt-20 border-t border-slate-200/80 dark:border-cyan-500/15 bg-slate-50/80 dark:bg-[#040812]/90">
+    <footer className="mt-20 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090d16]">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           <div className="space-y-3">
@@ -104,61 +104,61 @@ export const Footer: React.FC = () => {
             </div>
             <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400 max-w-sm">
               {t(
-                '聚焦重离子核反应动力学、飞米尺度关联成像、高密核物质状态方程与先进核物理谱仪研发。',
-                'Exploring heavy-ion reaction dynamics, femtoscopy, dense nuclear EOS, and next-generation spectrometers.'
+                '研究重离子核反应动力学、飞米尺度关联成像、高密核物质状态方程与核物理谱仪研制。',
+                'Heavy-ion reaction dynamics, femtoscopy, dense nuclear EOS, and nuclear spectrometer instrumentation.'
               )}
             </p>
           </div>
 
           <div>
-            <h3 className="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-3">
-              {t('研究模块', 'Research Modules')}
+            <h3 className="text-xs font-semibold text-slate-900 dark:text-white mb-3">
+              {t('研究方向', 'Research')}
             </h3>
             <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-              <li><Link to="/cshine" className="hover:text-cyan-500 transition">CSHINE / CSHINE+ Spectrometer</Link></li>
-              <li><Link to="/cee" className="hover:text-cyan-500 transition">HIRFL-CSR CEE &amp; MWDC</Link></li>
-              <li><Link to="/neutrino" className="hover:text-cyan-500 transition">{t('深海海洋中微子探测', 'Deep-Sea Neutrino Detection')}</Link></li>
-              <li><Link to="/collaborations" className="hover:text-cyan-500 transition">RIKEN SAMURAI &amp; RHIC STAR</Link></li>
-              <li><Link to="/gallery" className="hover:text-cyan-500 transition">{t('课题组照片墙', 'Research Photo Gallery')}</Link></li>
-              <li><Link to="/knowledge" className="hover:text-cyan-500 transition">{t('核物理知识库', 'Nuclear Physics Knowledge Base')}</Link></li>
+              <li><Link to="/cshine" className="hover:text-slate-900 dark:hover:text-white transition-colors">CSHINE / CSHINE+ Spectrometer</Link></li>
+              <li><Link to="/cee" className="hover:text-slate-900 dark:hover:text-white transition-colors">HIRFL-CSR CEE &amp; MWDC</Link></li>
+              <li><Link to="/neutrino" className="hover:text-slate-900 dark:hover:text-white transition-colors">{t('大气与海洋中微子', 'Atmospheric & Deep-Sea Neutrino')}</Link></li>
+              <li><Link to="/collaborations" className="hover:text-slate-900 dark:hover:text-white transition-colors">RIKEN SAMURAI &amp; RHIC STAR</Link></li>
+              <li><Link to="/gallery" className="hover:text-slate-900 dark:hover:text-white transition-colors">{t('照片墙', 'Photo Gallery')}</Link></li>
+              <li><Link to="/knowledge" className="hover:text-slate-900 dark:hover:text-white transition-colors">{t('核物理知识库', 'Knowledge Base')}</Link></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-3">
-              {t('联系与协作', 'Contact & Collaborate')}
+            <h3 className="text-xs font-semibold text-slate-900 dark:text-white mb-3">
+              {t('联系与协作', 'Contact')}
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
               <li className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 text-cyan-500 shrink-0 mt-0.5" />
+                <MapPin className="h-4 w-4 text-slate-500 shrink-0 mt-0.5" />
                 <span>{t('北京市海淀区清华大学物理楼 W257（100084）', 'Room W257, Physics Building, Tsinghua Univ., Beijing 100084')}</span>
               </li>
               <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-cyan-500 shrink-0" />
-                <a href="mailto:xiaozg@tsinghua.edu.cn" className="hover:text-cyan-500 transition">
+                <Mail className="h-4 w-4 text-slate-500 shrink-0" />
+                <a href="mailto:xiaozg@tsinghua.edu.cn" className="hover:text-slate-900 dark:hover:text-white transition-colors">
                   xiaozg@tsinghua.edu.cn
                 </a>
               </li>
               <li className="flex items-center gap-2">
-                <ExternalLink className="h-4 w-4 text-cyan-500 shrink-0" />
+                <ExternalLink className="h-4 w-4 text-slate-500 shrink-0" />
                 <a
                   href="https://www.phys.tsinghua.edu.cn/info/1101/4265.htm"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-cyan-500 transition"
+                  className="hover:text-slate-900 dark:hover:text-white transition-colors"
                 >
                   {t('清华大学物理系导师主页', 'Tsinghua Physics Faculty Page')}
                 </a>
               </li>
               <li className="flex items-center gap-2">
-                <GitPullRequest className="h-4 w-4 text-purple-500 shrink-0" />
+                <GitPullRequest className="h-4 w-4 text-slate-500 shrink-0" />
                 <a
                   href="https://github.com/Haojie-thu/enpg-website/pulls"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-purple-500 transition"
+                  className="hover:text-slate-900 dark:hover:text-white transition-colors"
                 >
-                  {t('GitHub 共同维护 / 提交 Pull Request', 'Collaborate on GitHub (PR)')}
+                  {t('提交页面修改（Pull Request）', 'Submit Changes (PR)')}
                 </a>
               </li>
             </ul>
@@ -166,30 +166,30 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar: Copyright + Views & Like Counter */}
-        <div className="mt-10 border-t border-slate-200/70 dark:border-slate-800/80 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+        <div className="mt-10 border-t border-slate-200 dark:border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
           <div>© {new Date().getFullYear()} ENPG · Experimental Nuclear Physics Group, Tsinghua University.</div>
 
           <div className="flex items-center gap-3">
             <div
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-mono text-xs text-slate-700 dark:text-slate-300 shadow-xs"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-1.5 font-mono text-xs text-slate-700 dark:text-slate-300"
               title={t('网站累计浏览量', 'Total Page Views')}
             >
-              <Eye className="h-3.5 w-3.5 text-cyan-500" />
+              <Eye className="h-3.5 w-3.5 text-slate-500" />
               <span>{t('浏览', 'Views')}</span>
               <span className="font-bold text-slate-900 dark:text-white">{views.toLocaleString()}</span>
             </div>
 
             <button
               onClick={handleLike}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-mono text-xs transition shadow-xs ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors ${
                 liked
-                  ? 'border-rose-400/60 bg-rose-500/15 text-rose-600 dark:text-rose-300 cursor-default'
-                  : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-rose-400 hover:text-rose-500 cursor-pointer'
+                  ? 'border-[#660874] bg-[#660874]/10 text-[#660874] dark:border-slate-500 dark:bg-slate-800 dark:text-white cursor-default'
+                  : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-slate-400 cursor-pointer'
               }`}
-              title={liked ? t('感谢点赞！', 'Thanks for liking!') : t('为 ENPG 主页点赞', 'Like ENPG Homepage')}
+              title={liked ? t('已点赞', 'Liked') : t('点赞', 'Like')}
             >
-              <Heart className={`h-3.5 w-3.5 ${liked ? 'fill-rose-500 text-rose-500' : 'text-rose-500'}`} />
-              <span>{liked ? t('已点赞', 'Liked') : t('点赞', 'Like')}</span>
+              <Heart className={`h-3.5 w-3.5 ${liked ? 'fill-current' : ''}`} />
+              <span>{liked ? t('已赞', 'Liked') : t('点赞', 'Like')}</span>
               <span className="font-bold">{likes.toLocaleString()}</span>
             </button>
           </div>

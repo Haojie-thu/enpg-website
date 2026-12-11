@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Atom, CalendarClock, CheckCircle2, Clock, Sparkles, Layers, Camera, Terminal, ArrowRight } from 'lucide-react';
+import { CalendarClock, CheckCircle2, Clock, Layers, Camera, Terminal, ArrowRight, Activity } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { cshineTimeline } from '../data/timeline';
 import { galleryData } from '../data/gallery';
@@ -14,17 +14,13 @@ export const CshinePage: React.FC = () => {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-14">
       {/* Header */}
       <div className="space-y-3">
-        <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-mono text-cyan-700 dark:text-cyan-300">
-          <Atom className="h-3.5 w-3.5" />
-          <span>HIRFL-RIBLL1 · Compact Spectrometer for Heavy Ion Experiments</span>
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           {t('CSHINE / CSHINE+ 重离子核反应谱仪', 'CSHINE / CSHINE+ Heavy-Ion Spectrometer')}
         </h1>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
           {t(
-            'CSHINE（Compact Spectrometer for Heavy Ion Experiments）是清华大学实验核物理课题组自主研制的费米能区多探测器谱仪，致力于通过轻粒子关联函数、快中子阵列与高能韧致辐射 γ 射线探测核物质同位旋对称能与核子短程关联（SRC）。',
-            'CSHINE is a home-built Fermi-energy multi-detector spectrometer developed by ENPG at Tsinghua University, probing nuclear symmetry energy, femtoscopy, and short-range correlations (SRC) via neutrons, light charged particles, and bremsstrahlung gamma-rays.'
+            'CSHINE（Compact Spectrometer for Heavy Ion Experiments）是清华大学实验核物理课题组自主研制的费米能区多探测器谱仪，依托 HIRFL-RIBLL1 装置，致力于通过轻粒子关联函数、快中子阵列与高能韧致辐射 γ 射线探测核物质同位旋对称能与核子短程关联（SRC）。',
+            'CSHINE is a home-built Fermi-energy multi-detector spectrometer developed by ENPG at Tsinghua University for HIRFL-RIBLL1, probing nuclear symmetry energy, femtoscopy, and short-range correlations (SRC) via neutrons, light charged particles, and bremsstrahlung gamma-rays.'
           )}
         </p>
       </div>
@@ -33,15 +29,15 @@ export const CshinePage: React.FC = () => {
       <section>
         <Link
           to="/cshine/cshineroot"
-          className="group block rounded-2xl glass-panel p-6 border border-cyan-500/30 hover:border-cyan-400/70 transition-all shadow-lg shadow-cyan-500/5 hover:shadow-cyan-500/15"
+          className="group block rounded-2xl glass-panel p-6 hover:border-slate-400 dark:hover:border-slate-600 transition-colors"
         >
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 rounded-full bg-cyan-500/10 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-cyan-600 dark:text-cyan-400">
+              <div className="inline-flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
                 <Terminal className="h-3.5 w-3.5" />
                 <span>CSHINEROOT · FairRoot + Geant4 + VME Unpacker</span>
               </div>
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-[#660874] dark:group-hover:text-purple-300 transition-colors">
                 {t('CSHINEROOT 软件框架与安装测试教程', 'CSHINEROOT Framework: Installation & Quickstart Guide')}
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
@@ -51,9 +47,9 @@ export const CshinePage: React.FC = () => {
                 )}
               </p>
             </div>
-            <div className="inline-flex items-center gap-2 self-start md:self-center shrink-0 rounded-xl bg-cyan-600 hover:bg-cyan-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors">
-              <span>{t('进入安装教程', 'Open Tutorial')}</span>
-              <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
+            <div className="inline-flex items-center gap-2 self-start md:self-center shrink-0 rounded-xl bg-[#660874] hover:bg-[#52065e] px-4 py-2.5 text-sm font-semibold text-white transition-colors">
+              <span>{t('查看安装教程', 'Open Tutorial')}</span>
+              <ArrowRight className="h-4 w-4" />
             </div>
           </div>
         </Link>
@@ -62,7 +58,7 @@ export const CshinePage: React.FC = () => {
       {/* 1. DETECTOR TIMELINE */}
       <section className="space-y-6">
         <div className="flex items-center gap-2">
-          <CalendarClock className="h-5 w-5 text-cyan-500" />
+          <CalendarClock className="h-5 w-5 text-slate-500 dark:text-slate-400" />
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
             {t('CSHINE 探测器发展与升级时间规划', 'CSHINE Development & Upgrade Timeline')}
           </h2>
@@ -72,23 +68,17 @@ export const CshinePage: React.FC = () => {
           {cshineTimeline.map((item) => (
             <div
               key={item.phase}
-              className={`rounded-2xl glass-panel p-5 flex flex-col justify-between border-t-4 ${
-                item.status === 'active'
-                  ? 'border-t-cyan-500 shadow-lg shadow-cyan-500/10'
-                  : item.status === 'completed'
-                  ? 'border-t-emerald-500'
-                  : 'border-t-indigo-500'
-              }`}
+              className="rounded-2xl glass-panel p-5 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="font-mono text-xs font-bold text-cyan-600 dark:text-cyan-400">
+                <div className="flex items-center justify-between gap-2 mb-2.5 pb-2.5 border-b border-slate-200 dark:border-slate-800">
+                  <span className="font-mono text-xs font-semibold text-[#660874] dark:text-purple-300">
                     {item.phase}
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[10px] font-mono text-slate-600 dark:text-slate-300">
-                    {item.status === 'completed' && <CheckCircle2 className="h-3 w-3 text-emerald-500" />}
-                    {item.status === 'active' && <Sparkles className="h-3 w-3 text-cyan-500 animate-pulse" />}
-                    {item.status === 'upcoming' && <Clock className="h-3 w-3 text-indigo-400" />}
+                  <span className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                    {item.status === 'completed' && <CheckCircle2 className="h-3.5 w-3.5" />}
+                    {item.status === 'active' && <Activity className="h-3.5 w-3.5 text-[#660874] dark:text-purple-300" />}
+                    {item.status === 'upcoming' && <Clock className="h-3.5 w-3.5" />}
                     {item.date}
                   </span>
                 </div>
@@ -101,10 +91,10 @@ export const CshinePage: React.FC = () => {
                 </p>
               </div>
 
-              <ul className="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 space-y-1.5">
+              <ul className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 space-y-1.5">
                 {(lang === 'zh' ? item.milestonesZh : item.milestonesEn).map((ms) => (
                   <li key={ms} className="text-[11px] font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-cyan-500 shrink-0" />
+                    <span className="h-1 w-1 rounded-full bg-slate-400 dark:bg-slate-500 shrink-0" />
                     <span>{ms}</span>
                   </li>
                 ))}
@@ -117,7 +107,7 @@ export const CshinePage: React.FC = () => {
       {/* 2. DYNAMIC 3D PARTICLE COLLISION SIMULATION */}
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <Sparkles className="h-5 w-5 text-cyan-500" />
+          <Activity className="h-5 w-5 text-slate-500 dark:text-slate-400" />
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
             {t('CSHINE+ 动态粒子打靶 3D 模拟', 'CSHINE+ Dynamic 3D Heavy-Ion Collision Simulation')}
           </h2>
@@ -134,7 +124,7 @@ export const CshinePage: React.FC = () => {
       {/* 3. STATIC 3D EXPLODED VIEW INSPECTOR */}
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <Layers className="h-5 w-5 text-indigo-500" />
+          <Layers className="h-5 w-5 text-slate-500 dark:text-slate-400" />
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
             {t('CSHINE+ 子探测器 3D 爆炸分解视图', 'CSHINE+ Interactive 3D Exploded-View Inspector')}
           </h2>
@@ -151,7 +141,7 @@ export const CshinePage: React.FC = () => {
       {/* 4. CSHINE FIELD & SUBSYSTEM GALLERY */}
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <Camera className="h-5 w-5 text-cyan-500" />
+          <Camera className="h-5 w-5 text-slate-500 dark:text-slate-400" />
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
             {t('CSHINE 实验现场与升级子系统图集', 'CSHINE Experimental & Subsystem Gallery')}
           </h2>

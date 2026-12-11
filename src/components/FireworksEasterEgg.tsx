@@ -189,7 +189,7 @@ export const FireworksEasterEgg: React.FC<FireworksEasterEggProps> = ({ open, on
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/78 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/85 p-4"
       onClick={onClose}
     >
       {/* Fullscreen Fireworks Canvas */}
@@ -197,12 +197,12 @@ export const FireworksEasterEgg: React.FC<FireworksEasterEggProps> = ({ open, on
 
       {/* Center Enlarged Photo Card */}
       <div
-        className="relative z-10 max-w-xl w-full rounded-3xl bg-slate-900/90 border-2 border-amber-400/60 shadow-[0_0_60px_rgba(251,191,36,0.35)] overflow-hidden"
+        className="relative z-10 max-w-xl w-full rounded-2xl bg-slate-900 border border-slate-700 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
-          className="absolute right-3 top-3 z-20 rounded-full bg-slate-950/75 p-2 text-white hover:bg-slate-800 transition"
+          className="absolute right-3 top-3 z-20 rounded-full bg-slate-950/80 p-2 text-white hover:bg-slate-800 transition"
           aria-label="Close Easter Egg"
         >
           <X className="h-4 w-4" />
@@ -216,23 +216,19 @@ export const FireworksEasterEgg: React.FC<FireworksEasterEggProps> = ({ open, on
           />
         </div>
 
-        <div className="p-5 flex flex-col sm:flex-row items-center justify-between gap-3 bg-gradient-to-r from-slate-900 via-indigo-950/90 to-slate-900 text-white">
+        <div className="p-5 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-900 border-t border-slate-800 text-white">
           <div className="text-center sm:text-left">
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono text-amber-300">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>ENPG EASTER EGG UNLOCKED</span>
-            </div>
-            <h3 className="text-lg font-bold mt-0.5">
-              {t('许俊怀 · 博士顺利毕业 & 国家奖学金！', 'Junhuai Xu · Ph.D. & National Scholarship!')}
+            <h3 className="text-lg font-bold">
+              {t('许俊怀 · 博士顺利毕业 & 国家奖学金', 'Junhuai Xu · Ph.D. & National Scholarship')}
             </h3>
           </div>
 
           <button
             onClick={() => burstFnRef.current?.()}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-pink-500 px-4 py-2 text-xs font-bold text-white shadow-lg hover:brightness-110 transition shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#660874] hover:bg-[#52065e] px-4 py-2 text-xs font-semibold text-white transition shrink-0"
           >
             <Sparkles className="h-3.5 w-3.5" />
-            <span>{t('再放一波烟花', 'More Fireworks!')}</span>
+            <span>{t('再放一波烟花', 'More Fireworks')}</span>
           </button>
         </div>
       </div>

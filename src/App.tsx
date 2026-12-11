@@ -33,10 +33,9 @@ const ScrollToTop: React.FC = () => {
 };
 
 const PageLoader: React.FC = () => (
-  <div className="flex min-h-[50vh] items-center justify-center">
-    <div className="flex items-center gap-3 rounded-xl glass-panel px-5 py-3 text-sm font-mono text-cyan-600 dark:text-cyan-300">
-      <span className="h-3 w-3 rounded-full bg-cyan-500 animate-ping" />
-      <span>Loading ENPG Module...</span>
+  <div className="flex min-h-[40vh] items-center justify-center">
+    <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2 text-xs font-mono text-slate-600 dark:text-slate-300">
+      Loading...
     </div>
   </div>
 );
@@ -46,7 +45,7 @@ export const App: React.FC = () => {
     <AppProvider>
       <HashRouter>
         <ScrollToTop />
-        <div className="relative min-h-screen flex flex-col bg-tech-grid text-slate-900 dark:text-slate-100">
+        <div className="relative min-h-screen flex flex-col text-slate-900 dark:text-slate-100">
           <SciTechBackground />
           <div className="relative z-10 flex min-h-screen flex-col">
             <Navbar />

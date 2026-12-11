@@ -601,17 +601,17 @@ export const CeeSpectrometerScene: React.FC = () => {
   const currentMeta = CEE_SUBSYSTEMS.find((s) => s.key === activeSub) ?? null;
 
   return (
-    <div ref={containerRef} className="rounded-2xl glass-panel overflow-hidden shadow-xl bg-white dark:bg-[#070d1b] flex flex-col">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 dark:border-slate-800 px-4 py-3 bg-slate-50/70 dark:bg-slate-900/60">
-        <div className="flex items-center gap-2 text-xs font-mono text-indigo-700 dark:text-indigo-300">
-          <Sparkles className="h-4 w-4" />
+    <div ref={containerRef} className="rounded-2xl glass-panel overflow-hidden bg-white dark:bg-[#070d1b] flex flex-col">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-4 py-3 bg-slate-50 dark:bg-slate-900">
+        <div className="flex items-center gap-2 text-xs font-mono text-slate-700 dark:text-slate-300">
+          <Sparkles className="h-4 w-4 text-slate-500 dark:text-slate-400" />
           <span>{readout}</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => apiRef.current?.fireEvent()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-500 transition"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#660874] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#52065e] transition"
           >
             <Sparkles className="h-3.5 w-3.5" />
             <span>{t('发射事件', 'Fire Event')}</span>
@@ -656,12 +656,12 @@ export const CeeSpectrometerScene: React.FC = () => {
         <div className="lg:col-span-8 xl:col-span-9 relative">
           <div ref={mountRef} className="h-[480px] w-full cursor-grab active:cursor-grabbing" />
           {currentMeta && (
-            <div className="pointer-events-none absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-md rounded-xl bg-slate-950/85 border border-cyan-500/30 p-3 text-xs text-slate-200 backdrop-blur shadow-lg">
+            <div className="pointer-events-none absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-md rounded-xl bg-slate-950/92 border border-slate-700 p-3 text-xs text-slate-200">
               <div className="flex items-center gap-2 font-bold text-white">
                 <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: currentMeta.color }} />
                 <span>{lang === 'zh' ? currentMeta.labelZh : currentMeta.labelEn}</span>
               </div>
-              <div className="mt-0.5 font-mono text-[10px] text-cyan-300">{currentMeta.zCoord}</div>
+              <div className="mt-0.5 font-mono text-[10px] text-slate-400">{currentMeta.zCoord}</div>
               <p className="mt-1 text-[11px] leading-relaxed text-slate-300">
                 {lang === 'zh' ? currentMeta.descZh : currentMeta.descEn}
               </p>
@@ -670,17 +670,17 @@ export const CeeSpectrometerScene: React.FC = () => {
         </div>
 
         {/* Right Subsystem Interactive Buttons */}
-        <div className="lg:col-span-4 xl:col-span-3 border-t lg:border-t-0 lg:border-l border-slate-200/70 dark:border-slate-800 p-4 flex flex-col justify-between bg-white/60 dark:bg-slate-950/60">
+        <div className="lg:col-span-4 xl:col-span-3 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between bg-white dark:bg-slate-950">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-300">
+              <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">
                 <MousePointerClick className="h-3.5 w-3.5" />
                 <span>{t('子探测器高亮切换', 'Highlight Subsystems')}</span>
               </span>
               {lockedSub && (
                 <button
                   onClick={() => setLockedSub(null)}
-                  className="text-[10px] font-mono text-cyan-600 dark:text-cyan-400 hover:underline"
+                  className="text-[10px] font-mono text-[#660874] dark:text-purple-300 hover:underline"
                 >
                   {t('取消锁定', 'Clear')}
                 </button>
@@ -700,19 +700,16 @@ export const CeeSpectrometerScene: React.FC = () => {
                     onMouseEnter={() => setHoveredSub(sub.key)}
                     onMouseLeave={() => setHoveredSub(null)}
                     onClick={() => setLockedSub((prev) => (prev === sub.key ? null : sub.key))}
-                    className={`w-full flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs font-medium transition-all border ${
+                    className={`w-full flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors border ${
                       isActive
-                        ? 'bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-500/20 scale-[1.01]'
-                        : 'bg-slate-50/90 dark:bg-slate-900/70 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-slate-800 hover:border-indigo-400'
+                        ? 'bg-[#660874] text-white border-[#660874]'
+                        : 'bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600'
                     }`}
                   >
                     <span className="flex items-center gap-2 min-w-0">
                       <span
                         className="h-2.5 w-2.5 rounded-full shrink-0"
-                        style={{
-                          backgroundColor: sub.color,
-                          boxShadow: isActive ? `0 0 8px ${sub.color}` : 'none',
-                        }}
+                        style={{ backgroundColor: sub.color }}
                       />
                       <span className="truncate">{lang === 'zh' ? sub.labelZh : sub.labelEn}</span>
                     </span>
@@ -727,7 +724,7 @@ export const CeeSpectrometerScene: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 text-[11px] font-mono text-slate-400">
+          <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-400">
             {t('坐标来源：CEESM / CeeRoot', 'Geometry: CEESM / CeeRoot')}
           </div>
         </div>

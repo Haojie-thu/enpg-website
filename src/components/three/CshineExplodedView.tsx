@@ -757,11 +757,11 @@ export const CshineExplodedView: React.FC = () => {
   const info = SUBSYSTEMS[activeKey];
 
   return (
-    <div ref={containerRef} className="rounded-2xl glass-panel overflow-hidden shadow-xl bg-white dark:bg-[#060b18] flex flex-col">
+    <div ref={containerRef} className="rounded-2xl glass-panel overflow-hidden bg-white dark:bg-[#060b18] flex flex-col">
       {/* Header Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 dark:border-slate-800 px-4 py-3 bg-slate-50/70 dark:bg-slate-900/60">
-        <div className="flex items-center gap-2 text-xs font-mono text-indigo-600 dark:text-indigo-300">
-          <MousePointerClick className="h-4 w-4" />
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-4 py-3 bg-slate-50 dark:bg-slate-900">
+        <div className="flex items-center gap-2 text-xs font-mono text-slate-600 dark:text-slate-300">
+          <MousePointerClick className="h-4 w-4 text-slate-500 dark:text-slate-400" />
           <span>
             {t(
               '鼠标移入自动爆炸分解，悬停任意精细子探测器查看参数与物理目标',
@@ -775,8 +775,8 @@ export const CshineExplodedView: React.FC = () => {
             onClick={() => setExploded((v) => !v)}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
               exploded
-                ? 'bg-indigo-600 text-white'
-                : 'border border-indigo-500/40 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/20'
+                ? 'bg-[#660874] text-white'
+                : 'border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-500'
             }`}
           >
             {exploded ? <Minimize2 className="h-3.5 w-3.5" /> : <Expand className="h-3.5 w-3.5" />}
@@ -784,7 +784,7 @@ export const CshineExplodedView: React.FC = () => {
           </button>
           <button
             onClick={() => resetCamRef.current?.()}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 transition"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-500 transition"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>{t('重置视角', 'Reset')}</span>
@@ -801,22 +801,22 @@ export const CshineExplodedView: React.FC = () => {
           onMouseLeave={() => setIsHoveredCanvas(false)}
         >
           <div ref={mountRef} className="h-[480px] w-full" />
-          <div className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-slate-950/80 px-2.5 py-1 text-[11px] font-mono text-cyan-300 backdrop-blur border border-cyan-500/20">
+          <div className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-slate-950/90 px-2.5 py-1 text-[11px] font-mono text-slate-200 border border-slate-800">
             {exploded || isHoveredCanvas
               ? t('状态：爆炸分解展开（CAD 轴线引导）', 'State: Exploded View (CAD Guide Axes)')
               : t('状态：完整装配（移入鼠标自动展开）', 'State: Assembled (Hover to Explode)')}
           </div>
         </div>
 
-        {/* Right Floating Detail Box */}
-        <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-slate-200/70 dark:border-slate-800 p-5 flex flex-col justify-between bg-white/50 dark:bg-slate-950/50">
+        {/* Right Detail Panel */}
+        <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between bg-white dark:bg-slate-950">
           <div className="space-y-4">
             <div className="flex items-center gap-2">
               <span
-                className="h-3 w-3 rounded-full shrink-0"
-                style={{ backgroundColor: info.color, boxShadow: `0 0 10px ${info.color}` }}
+                className="h-2.5 w-2.5 rounded-full shrink-0"
+                style={{ backgroundColor: info.color }}
               />
-              <span className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
                 {t('子探测器详情', 'Subsystem Inspector')}
               </span>
             </div>
@@ -825,9 +825,9 @@ export const CshineExplodedView: React.FC = () => {
               {lang === 'zh' ? info.nameZh : info.nameEn}
             </h3>
 
-            <div className="space-y-3 text-xs sm:text-sm">
-              <div className="rounded-xl bg-slate-100/80 dark:bg-slate-900/80 p-3 border border-slate-200/70 dark:border-slate-800">
-                <div className="font-mono text-[11px] text-cyan-600 dark:text-cyan-400 mb-1">
+            <div className="divide-y divide-slate-200 dark:divide-slate-800 border-t border-slate-200 dark:border-slate-800 text-xs sm:text-sm">
+              <div className="py-3">
+                <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400 mb-1">
                   {t('基本信息 / 几何参数', 'Basic Specs')}
                 </div>
                 <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -835,8 +835,8 @@ export const CshineExplodedView: React.FC = () => {
                 </p>
               </div>
 
-              <div className="rounded-xl bg-slate-100/80 dark:bg-slate-900/80 p-3 border border-slate-200/70 dark:border-slate-800">
-                <div className="font-mono text-[11px] text-indigo-600 dark:text-indigo-400 mb-1">
+              <div className="py-3">
+                <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400 mb-1">
                   {t('探测功能', 'Detection Function')}
                 </div>
                 <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -844,8 +844,8 @@ export const CshineExplodedView: React.FC = () => {
                 </p>
               </div>
 
-              <div className="rounded-xl bg-slate-100/80 dark:bg-slate-900/80 p-3 border border-slate-200/70 dark:border-slate-800">
-                <div className="font-mono text-[11px] text-purple-600 dark:text-purple-400 mb-1">
+              <div className="py-3 pb-0">
+                <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400 mb-1">
                   {t('核心物理目标', 'Physics Goals')}
                 </div>
                 <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -855,7 +855,7 @@ export const CshineExplodedView: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800">
+          <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800">
             <div className="flex items-center gap-1 text-[11px] text-slate-400 mb-2">
               <Info className="h-3 w-3" />
               <span>{t('快速切换子探测器：', 'Quick select:')}</span>
@@ -870,7 +870,7 @@ export const CshineExplodedView: React.FC = () => {
                   }}
                   className={`rounded-md px-2 py-1 text-[11px] font-mono transition ${
                     activeKey === k
-                      ? 'bg-cyan-600 text-white'
+                      ? 'bg-[#660874] text-white'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                   }`}
                 >

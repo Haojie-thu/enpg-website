@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ExternalLink, FileText, Search, Sparkles } from 'lucide-react';
+import { ExternalLink, FileText, Search } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { publicationsData, PubCategory } from '../data/publications';
 import { advisorData } from '../data/advisor';
@@ -37,10 +37,7 @@ export const PublicationsPage: React.FC = () => {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
-          <div className="text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
-            ENPG · PUBLICATIONS
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             {t('课题组代表性发表论文', 'Selected Publications')}
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
@@ -55,7 +52,7 @@ export const PublicationsPage: React.FC = () => {
           href={advisorData.thuPageUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-xs font-mono font-semibold text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 transition self-start md:self-auto"
+          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2 text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-500 transition self-start md:self-auto"
         >
           <span>{t('查看完整 79+ 篇目录', 'Full 79+ List on Tsinghua')}</span>
           <ExternalLink className="h-3.5 w-3.5" />
@@ -71,8 +68,8 @@ export const PublicationsPage: React.FC = () => {
               onClick={() => setCategory(c)}
               className={`rounded-lg px-3 py-1.5 text-xs font-mono font-medium transition ${
                 category === c
-                  ? 'bg-cyan-600 text-white shadow'
-                  : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                  ? 'bg-[#660874] text-white'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
               }`}
             >
               {c === 'ALL' ? t('全部', 'All') : c}
@@ -87,26 +84,22 @@ export const PublicationsPage: React.FC = () => {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('搜索标题、作者、期刊或年份...', 'Search title, author, journal...')}
-            className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 pl-9 pr-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:border-cyan-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 pl-9 pr-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:border-[#660874] dark:focus:border-purple-400 focus:outline-none"
           />
         </div>
       </div>
 
       {/* Publication List */}
-      <div className="space-y-3.5">
+      <div className="rounded-2xl glass-panel divide-y divide-slate-200 dark:divide-slate-800">
         {filtered.map((pub) => (
-          <article
-            key={pub.id}
-            className="rounded-2xl glass-panel p-5 hover:border-cyan-500/40 transition"
-          >
+          <article key={pub.id} className="p-5">
             <div className="flex flex-wrap items-center gap-2 mb-2">
               <span className="font-mono text-xs text-slate-400">#{pub.id}</span>
-              <span className="rounded-md bg-indigo-500/15 px-2 py-0.5 text-[11px] font-mono font-semibold text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
+              <span className="rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-mono font-semibold text-slate-700 dark:text-slate-300">
                 {pub.category}
               </span>
               {pub.badge && (
-                <span className="inline-flex items-center gap-1 rounded-md bg-cyan-500/15 px-2 py-0.5 text-[11px] font-mono font-semibold text-cyan-700 dark:text-cyan-300 border border-cyan-500/25">
-                  {pub.highlight && <Sparkles className="h-3 w-3" />}
+                <span className="rounded bg-[#660874]/10 dark:bg-purple-500/15 px-2 py-0.5 text-[11px] font-mono font-semibold text-[#660874] dark:text-purple-300">
                   {pub.badge}
                 </span>
               )}
@@ -121,9 +114,9 @@ export const PublicationsPage: React.FC = () => {
             <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
               {pub.authors}
             </p>
-            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-cyan-700 dark:text-cyan-400">
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-600 dark:text-slate-300">
               <div className="flex items-center gap-2">
-                <FileText className="h-3.5 w-3.5 shrink-0" />
+                <FileText className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                 <span>{pub.journal}</span>
               </div>
               {pub.doi && (
@@ -131,7 +124,7 @@ export const PublicationsPage: React.FC = () => {
                   href={`https://doi.org/${pub.doi}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-[11px] text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 transition"
+                  className="inline-flex items-center gap-1 text-[11px] text-[#660874] dark:text-purple-300 hover:underline"
                 >
                   <span>DOI: {pub.doi}</span>
                   <ExternalLink className="h-3 w-3" />
@@ -142,7 +135,7 @@ export const PublicationsPage: React.FC = () => {
         ))}
 
         {filtered.length === 0 && (
-          <div className="rounded-2xl glass-panel p-12 text-center text-slate-500">
+          <div className="p-12 text-center text-slate-500">
             {t('未找到匹配的论文条目', 'No matching publications found.')}
           </div>
         )}

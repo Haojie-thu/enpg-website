@@ -36,11 +36,11 @@ export const BackNavBar: React.FC = () => {
 
   return (
     <div className="sticky top-[62px] z-40 pointer-events-none mx-auto max-w-7xl px-4 pt-3 sm:px-6 lg:px-8">
-      <div className="inline-flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200/90 dark:border-cyan-500/25 bg-white/92 dark:bg-[#081021]/90 backdrop-blur-xl px-3.5 py-2 shadow-lg shadow-slate-900/10 pointer-events-auto">
-        <div className="flex items-center gap-2.5">
+      <div className="inline-flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] px-3 py-2 shadow-sm pointer-events-auto">
+        <div className="flex items-center gap-2">
           <button
             onClick={handleBack}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/90 px-4 py-2 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:border-cyan-500 hover:bg-cyan-50 dark:hover:bg-cyan-950/60 hover:text-cyan-700 dark:hover:text-cyan-300 transition shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-1.5 text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>{t('返回上一级', 'Back')}</span>
@@ -48,7 +48,7 @@ export const BackNavBar: React.FC = () => {
 
           <Link
             to="/"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#660874] hover:bg-[#52065d] dark:bg-cyan-600 dark:hover:bg-cyan-500 px-4 py-2 text-sm font-semibold text-white transition shadow-xs"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#660874] hover:bg-[#52065d] dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white px-3.5 py-1.5 text-sm font-medium text-white transition-colors"
           >
             <Home className="h-4 w-4" />
             <span>{t('回到首页', 'Home')}</span>
