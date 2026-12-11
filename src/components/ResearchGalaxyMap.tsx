@@ -1102,11 +1102,11 @@ export const ResearchGalaxyMap: React.FC = () => {
       meteors.push({ line, mat, head: start, vel, tailLen, age: 0, life: 0.9 + Math.random() * 0.55 });
     };
 
-    // 2. Central 3D Spiral Galaxy: Prof. Zhigang Xiao (3800 luminous particles + bulge)
+    // 2. Central 3D Spiral Galaxy: Prof. Zhigang Xiao (4600 luminous particles + enlarged bulge)
     const galaxyGroup = new THREE.Group();
     scene.add(galaxyGroup);
 
-    const gParticleCount = 3800;
+    const gParticleCount = 4600;
     const gPos = new Float32Array(gParticleCount * 3);
     const gCol = new Float32Array(gParticleCount * 3);
     const gInside = new THREE.Color('#fffbeb');
@@ -1114,20 +1114,22 @@ export const ResearchGalaxyMap: React.FC = () => {
     const gOuterBlue = new THREE.Color('#60a5fa');
     const gOuterRose = new THREE.Color('#e879f9');
 
+    const galaxyMaxR = 16.2;
     for (let i = 0; i < gParticleCount; i++) {
-      const radius = Math.pow(Math.random(), 1.38) * 11.8;
+      const radius = Math.pow(Math.random(), 1.35) * galaxyMaxR;
       const branch = i % 4;
       const branchAngle = (branch / 4) * Math.PI * 2;
-      const spinAngle = radius * 0.42;
-      const spread = Math.pow(Math.random(), 2.3) * (Math.random() < 0.5 ? 1 : -1) * (0.28 + radius * 0.16);
-      const spreadY = (Math.random() - 0.5) * (1.3 / (1 + radius * 0.35));
-      const spreadZ = Math.pow(Math.random(), 2.3) * (Math.random() < 0.5 ? 1 : -1) * (0.28 + radius * 0.16);
+      // Trailing spiral arms aligned with clockwise orbital revolution
+      const spinAngle = -radius * 0.34;
+      const spread = Math.pow(Math.random(), 2.3) * (Math.random() < 0.5 ? 1 : -1) * (0.38 + radius * 0.17);
+      const spreadY = (Math.random() - 0.5) * (1.65 / (1 + radius * 0.3));
+      const spreadZ = Math.pow(Math.random(), 2.3) * (Math.random() < 0.5 ? 1 : -1) * (0.38 + radius * 0.17);
 
       gPos[i * 3] = Math.cos(branchAngle + spinAngle) * radius + spread;
       gPos[i * 3 + 1] = spreadY;
       gPos[i * 3 + 2] = Math.sin(branchAngle + spinAngle) * radius + spreadZ;
 
-      const tNorm = radius / 11.8;
+      const tNorm = radius / galaxyMaxR;
       const c = new THREE.Color();
       if (tNorm < 0.24) {
         c.copy(gInside).lerp(gMid, tNorm / 0.24);
@@ -1144,18 +1146,18 @@ export const ResearchGalaxyMap: React.FC = () => {
     galaxyGeo.setAttribute('position', new THREE.BufferAttribute(gPos, 3));
     galaxyGeo.setAttribute('color', new THREE.BufferAttribute(gCol, 3));
     const galaxyPointsMat = new THREE.PointsMaterial({
-      size: 0.48,
+      size: 0.54,
       map: softDotTex,
       vertexColors: true,
       transparent: true,
-      opacity: 0.9,
+      opacity: 0.92,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     });
     const galaxyPoints = new THREE.Points(galaxyGeo, galaxyPointsMat);
     galaxyGroup.add(galaxyPoints);
 
-    const bulgeTex = createGlowSpriteTexture('#ffffff', 'rgba(254, 240, 138, 0.7)', 'rgba(139, 92, 246, 0.14)');
+    const bulgeTex = createGlowSpriteTexture('#ffffff', 'rgba(254, 240, 138, 0.72)', 'rgba(139, 92, 246, 0.15)');
     const bulgeSprite = new THREE.Sprite(
       new THREE.SpriteMaterial({
         map: bulgeTex,
@@ -1164,11 +1166,11 @@ export const ResearchGalaxyMap: React.FC = () => {
         blending: THREE.AdditiveBlending,
       })
     );
-    bulgeSprite.scale.set(10.2, 10.2, 1);
+    bulgeSprite.scale.set(14.0, 14.0, 1);
     galaxyGroup.add(bulgeSprite);
 
     const galaxyHitMesh = new THREE.Mesh(
-      new THREE.SphereGeometry(6.0, 16, 16),
+      new THREE.SphereGeometry(8.2, 16, 16),
       new THREE.MeshBasicMaterial({ visible: false })
     );
     galaxyHitMesh.userData.target = { type: 'galaxy' } as SelectionTarget;
@@ -1759,8 +1761,8 @@ export const ResearchGalaxyMap: React.FC = () => {
         }
       }
 
-      // Very slow rotation of Prof. Xiao's central spiral galaxy
-      galaxyGroup.rotation.y += dt * (isGalaxyFocus ? 0.12 : 0.028);
+      // Very slow clockwise rotation of Prof. Xiao's central spiral galaxy (matching orbital revolution)
+      galaxyGroup.rotation.y -= dt * (isGalaxyFocus ? 0.12 : 0.028);
       galaxyPointsMat.opacity += ((focus && !isGalaxyFocus ? 0.35 : 0.92) - galaxyPointsMat.opacity) * 0.08;
       bgStarfield.rotation.y += dt * 0.0025;
 
@@ -1972,7 +1974,7 @@ export const ResearchGalaxyMap: React.FC = () => {
           };
         };
 
-        const gProj = project(galaxyGroup.position, -2.8);
+        const gProj = project(galaxyGroup.position, -3.5);
         nextLabels.push({
           key: 'galaxy',
           text: curLang === 'zh' ? '肖志刚教授' : 'Prof. Zhigang Xiao',
