@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { Compass, Orbit, Pause, Play, RotateCcw, Users } from 'lucide-react';
+import { Compass, Maximize2, Minimize2, Orbit, Pause, Play, RotateCcw, Users, Volume2, VolumeX } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { advisorData } from '../data/advisor';
 import {
@@ -11,7 +11,6 @@ import {
   ResearchDomainId,
   ResearchDomainStar,
 } from '../data/members';
-import { FullscreenButton } from './FullscreenButton';
 import {
   ALUMNI_BODY_MAP,
   ALUMNI_KIND_LABEL,
@@ -26,6 +25,7 @@ import {
   createStarPhotosphereMaterial,
   disposeSceneResources,
 } from './three/galaxyProcedural';
+import { InterstellarAudioEngine } from './three/interstellarAudio';
 
 type SelectionTarget =
   | { type: 'galaxy' }
@@ -268,12 +268,14 @@ export const ResearchGalaxyMap: React.FC = () => {
   const [showAlumni, setShowAlumni] = useState(true);
   const [orbitPaused, setOrbitPaused] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isMusicMuted, setIsMusicMuted] = useState(false);
 
   const hoveredRef = useRef<SelectionTarget | null>(null);
   const lockedRef = useRef<SelectionTarget | null>(null);
   const showAlumniRef = useRef(true);
   const orbitPausedRef = useRef(false);
   const resetCamRef = useRef<(() => void) | null>(null);
+  const audioEngineRef = useRef<InterstellarAudioEngine | null>(null);
 
   useEffect(() => {
     hoveredRef.current = hovered;
@@ -296,15 +298,59 @@ export const ResearchGalaxyMap: React.FC = () => {
       const fsEl =
         document.fullscreenElement ||
         (document as unknown as { webkitFullscreenElement?: Element }).webkitFullscreenElement;
-      setIsFullscreen(fsEl === containerRef.current);
+      const active = fsEl === containerRef.current;
+      setIsFullscreen(active);
+      if (!active) {
+        audioEngineRef.current?.stop();
+      }
     };
     document.addEventListener('fullscreenchange', onFsChange);
     document.addEventListener('webkitfullscreenchange', onFsChange);
     return () => {
       document.removeEventListener('fullscreenchange', onFsChange);
       document.removeEventListener('webkitfullscreenchange', onFsChange);
+      audioEngineRef.current?.dispose();
+      audioEngineRef.current = null;
     };
   }, []);
+
+  const enterFullscreen = async () => {
+    const el = containerRef.current as
+      | (HTMLDivElement & { webkitRequestFullscreen?: () => Promise<void> })
+      | null;
+    if (!el) return;
+    // Start Interstellar-style soundtrack directly inside user gesture so browser allows Web Audio
+    if (!audioEngineRef.current) {
+      audioEngineRef.current = new InterstellarAudioEngine();
+    }
+    audioEngineRef.current.setMuted(isMusicMuted);
+    audioEngineRef.current.start();
+    try {
+      if (el.requestFullscreen) await el.requestFullscreen();
+      else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+    } catch {
+      audioEngineRef.current.stop();
+    }
+  };
+
+  const exitFullscreen = async () => {
+    audioEngineRef.current?.stop();
+    const doc = document as Document & { webkitExitFullscreen?: () => Promise<void> };
+    try {
+      if (doc.exitFullscreen) await doc.exitFullscreen();
+      else if (doc.webkitExitFullscreen) await doc.webkitExitFullscreen();
+    } catch {
+      // Ignore exit errors
+    }
+  };
+
+  const toggleMusicMute = () => {
+    setIsMusicMuted((prev) => {
+      const next = !prev;
+      audioEngineRef.current?.setMuted(next);
+      return next;
+    });
+  };
 
   const starMap = useMemo(() => {
     const map = new Map<ResearchDomainId, ResearchDomainStar>();
@@ -323,11 +369,12 @@ export const ResearchGalaxyMap: React.FC = () => {
     membersData.forEach((m) => {
       if (!m.projects || m.projects.length === 0) return;
       const isBh = Boolean(PLANET_VISUALS[m.id]?.isBlackHole);
+      const isCoreStar = m.id === 'wang-yijie';
       list.push({
         key: `planet-${m.id}`,
         textZh: m.nameZh,
         textEn: m.nameEn,
-        kind: isBh ? 'blackhole' : m.role === 'alumni' ? 'alumni' : 'planet',
+        kind: isCoreStar ? 'star' : isBh ? 'blackhole' : m.role === 'alumni' ? 'alumni' : 'planet',
       });
       m.satellites?.forEach((sat, idx) => {
         list.push({
@@ -674,6 +721,9 @@ export const ResearchGalaxyMap: React.FC = () => {
       hitMesh: THREE.Mesh;
       bodyMat?: THREE.MeshStandardMaterial;
       atmoMat?: THREE.ShaderMaterial;
+      coreStarShaderMat?: THREE.ShaderMaterial;
+      coreStarCorona?: THREE.Sprite;
+      coreStarRing?: THREE.Line;
       blackHoleDisk?: THREE.Mesh;
       blackHoleWarpDisk?: THREE.Mesh;
       blackHoleHalo?: THREE.Sprite;
@@ -684,6 +734,7 @@ export const ResearchGalaxyMap: React.FC = () => {
       alignToVelocity?: boolean;
       prevPos: THREE.Vector3;
       isAlumni: boolean;
+      isCoreStar: boolean;
       isBlackHole: boolean;
       orbitR: number;
       orbitSpeed: number;
@@ -707,7 +758,7 @@ export const ResearchGalaxyMap: React.FC = () => {
     const alumniSingleTotal = new Map<ResearchDomainId, number>();
     const alumniCrossTotal = new Map<string, number>();
     membersData.forEach((m) => {
-      if (m.role !== 'alumni' || m.projects.length === 0) return;
+      if (m.role !== 'alumni' || m.id === 'wang-yijie' || m.projects.length === 0) return;
       if (m.projects.length === 1) {
         alumniSingleTotal.set(m.projects[0], (alumniSingleTotal.get(m.projects[0]) ?? 0) + 1);
       } else {
@@ -720,11 +771,13 @@ export const ResearchGalaxyMap: React.FC = () => {
 
     membersData.forEach((m, mIdx) => {
       if (!m.projects || m.projects.length === 0) return;
-      const isAlumni = m.role === 'alumni';
+      const isCoreStar = m.id === 'wang-yijie';
+      // Core member star (Wang Yijie) stays permanently visible even when Alumni toggle is off
+      const isAlumni = m.role === 'alumni' && !isCoreStar;
       const group = new THREE.Group();
       scene.add(group);
 
-      const radius = m.role === 'postdoc' ? 1.18 : 1.05;
+      const radius = isCoreStar ? 1.75 : m.role === 'postdoc' ? 1.18 : 1.05;
       let orbitR = 6.5;
       let orbitSpeed = 0.04;
       let initAngle = mIdx * 1.3;
@@ -735,6 +788,9 @@ export const ResearchGalaxyMap: React.FC = () => {
       let hitMesh: THREE.Mesh;
       let bodyMat: THREE.MeshStandardMaterial | undefined;
       let atmoMat: THREE.ShaderMaterial | undefined;
+      let coreStarShaderMat: THREE.ShaderMaterial | undefined;
+      let coreStarCorona: THREE.Sprite | undefined;
+      let coreStarRing: THREE.Line | undefined;
       let blackHoleDisk: THREE.Mesh | undefined;
       let blackHoleWarpDisk: THREE.Mesh | undefined;
       let blackHoleHalo: THREE.Sprite | undefined;
@@ -743,7 +799,44 @@ export const ResearchGalaxyMap: React.FC = () => {
       let alumniNebulaMat: THREE.PointsMaterial | undefined;
       let alignToVelocity = false;
 
-      if (!isAlumni && PLANET_VISUALS[m.id]) {
+      if (isCoreStar) {
+        // Wang Yijie: Main Core Member Star (realistic GLSL golden-silver photosphere + corona + light)
+        orbitR = 2.6;
+        orbitSpeed = 0.028;
+        initAngle = 0.6;
+        tilt = 0.12;
+        yBias = 2.2;
+
+        coreStarShaderMat = createStarPhotosphereMaterial('#ffffff', '#fcd34d', '#b45309', 89);
+        const sMesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 40, 40), coreStarShaderMat);
+        sMesh.userData.target = { type: 'planet', id: m.id } as SelectionTarget;
+        group.add(sMesh);
+        hitMesh = sMesh;
+
+        coreStarCorona = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: createGlowSpriteTexture('#ffffff', 'rgba(253, 224, 71, 0.72)', 'rgba(217, 119, 6, 0.15)'),
+            transparent: true,
+            opacity: 0.9,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+          })
+        );
+        coreStarCorona.scale.set(8.2, 8.2, 1);
+        group.add(coreStarCorona);
+
+        const rPts = new THREE.EllipseCurve(0, 0, radius + 1.0, radius + 1.0, 0, Math.PI * 2, false, 0)
+          .getPoints(64)
+          .map((p) => new THREE.Vector3(p.x, 0, p.y));
+        coreStarRing = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(rPts),
+          new THREE.LineBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0.38 })
+        );
+        coreStarRing.rotation.x = 0.25;
+        group.add(coreStarRing);
+
+        group.add(new THREE.PointLight(0xfde68a, 1.8, 28, 1.1));
+      } else if (!isAlumni && PLANET_VISUALS[m.id]) {
         const cfg = PLANET_VISUALS[m.id];
         orbitR = cfg.orbitR;
         orbitSpeed = cfg.orbitSpeed;
@@ -981,6 +1074,9 @@ export const ResearchGalaxyMap: React.FC = () => {
         hitMesh,
         bodyMat,
         atmoMat,
+        coreStarShaderMat,
+        coreStarCorona,
+        coreStarRing,
         blackHoleDisk,
         blackHoleWarpDisk,
         blackHoleHalo,
@@ -991,6 +1087,7 @@ export const ResearchGalaxyMap: React.FC = () => {
         alignToVelocity,
         prevPos: new THREE.Vector3(),
         isAlumni,
+        isCoreStar,
         isBlackHole,
         orbitR,
         orbitSpeed,
@@ -1252,7 +1349,24 @@ export const ResearchGalaxyMap: React.FC = () => {
         const isActive = focus ? activePlanets.has(pr.member.id) : false;
         const isDim = focus !== null && !isActive;
 
-        if (pr.isBlackHole) {
+        if (pr.isCoreStar) {
+          if (pr.coreStarShaderMat) {
+            pr.coreStarShaderMat.uniforms.uTime.value = tSec;
+            const curOp = pr.coreStarShaderMat.uniforms.uOpacity.value as number;
+            pr.coreStarShaderMat.uniforms.uOpacity.value = curOp + ((isDim ? 0.25 : 1.0) - curOp) * 0.1;
+          }
+          pr.hitMesh.rotation.y += dt * (isActive ? 0.45 : 0.12);
+          if (pr.coreStarRing) pr.coreStarRing.rotation.z += dt * (isActive ? 0.75 : 0.15);
+          if (pr.coreStarCorona) {
+            (pr.coreStarCorona.material as THREE.SpriteMaterial).opacity +=
+              ((isDim ? 0.18 : isActive ? 1.0 : 0.86) -
+                (pr.coreStarCorona.material as THREE.SpriteMaterial).opacity) *
+              0.1;
+          }
+          const sc = isActive ? 1.15 : 1.0;
+          tmpScale.set(sc, sc, sc);
+          pr.hitMesh.scale.lerp(tmpScale, 0.1);
+        } else if (pr.isBlackHole) {
           if (pr.blackHoleDisk) {
             pr.blackHoleDisk.rotation.z -= dt * (isActive ? 2.2 : 0.72);
             (pr.blackHoleDisk.material as THREE.MeshBasicMaterial).opacity = isDim ? 0.18 : 0.96;
@@ -1373,7 +1487,7 @@ export const ResearchGalaxyMap: React.FC = () => {
         updateDomLabel(
           `planet-${pr.member.id}`,
           pr.group.position,
-          pr.isBlackHole ? -2.1 : pr.isAlumni ? -1.4 : -1.8,
+          pr.isCoreStar ? -2.6 : pr.isBlackHole ? -2.1 : pr.isAlumni ? -1.4 : -1.8,
           w,
           h,
           showPlanetLabel,
@@ -1455,91 +1569,100 @@ export const ResearchGalaxyMap: React.FC = () => {
         isFullscreen ? 'w-screen h-screen rounded-none' : 'rounded-2xl'
       }`}
     >
-      {/* Top Control Toolbar */}
-      <div className="shrink-0 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-4 py-3 bg-slate-50 dark:bg-slate-900">
-        <div className="flex items-center gap-2 text-xs font-mono text-slate-700 dark:text-slate-300">
-          <Orbit className="h-4 w-4 text-slate-500 dark:text-slate-400" />
-          <span>
-            {t(
-              '3D 科幻星系（拖拽旋转 · 滚轮缩放 · 悬停星体自动减速并点亮分工连线）',
-              '3D Sci-Fi Galaxy (Drag to rotate · Scroll to zoom · Hover to highlight links)'
-            )}
-          </span>
+      {/* Top Control Toolbar (Completely Hidden in Fullscreen for Pure Immersive Mode) */}
+      {!isFullscreen && (
+        <div className="shrink-0 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-4 py-3 bg-slate-50 dark:bg-slate-900">
+          <div className="flex items-center gap-2 text-xs font-mono text-slate-700 dark:text-slate-300">
+            <Orbit className="h-4 w-4 text-slate-500 dark:text-slate-400" />
+            <span>
+              {t(
+                '3D 科幻星系（拖拽旋转 · 滚轮缩放 · 悬停星体自动减速并点亮分工连线）',
+                '3D Sci-Fi Galaxy (Drag to rotate · Scroll to zoom · Hover to highlight links)'
+              )}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              onMouseEnter={() => setHovered({ type: 'galaxy' })}
+              onMouseLeave={() => setHovered(null)}
+              onClick={() => setLocked((prev) => (prev?.type === 'galaxy' ? null : { type: 'galaxy' }))}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors border ${
+                selectedGalaxy
+                  ? 'bg-[#660874] text-white border-[#660874]'
+                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-slate-400'
+              }`}
+            >
+              <span className="h-2 w-2 rounded-full bg-amber-300 shrink-0" />
+              <span>{t('肖志刚教授', 'Prof. Zhigang Xiao')}</span>
+            </button>
+
+            {researchDomainStars.map((s) => {
+              const isSelected = activeTarget?.type === 'star' && activeTarget.id === s.id;
+              return (
+                <button
+                  key={s.id}
+                  onMouseEnter={() => setHovered({ type: 'star', id: s.id })}
+                  onMouseLeave={() => setHovered(null)}
+                  onClick={() =>
+                    setLocked((prev) =>
+                      prev?.type === 'star' && prev.id === s.id ? null : { type: 'star', id: s.id }
+                    )
+                  }
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors border ${
+                    isSelected
+                      ? 'bg-[#660874] text-white border-[#660874]'
+                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-slate-400'
+                  }`}
+                >
+                  <span className="h-2 w-2 rounded-full shrink-0" style={{ backgroundColor: s.color }} />
+                  <span>{lang === 'zh' ? s.nameZh : s.nameEn}</span>
+                </button>
+              );
+            })}
+
+            <button
+              onClick={() => setOrbitPaused((v) => !v)}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-slate-400"
+            >
+              {orbitPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+              <span>{orbitPaused ? t('继续公转', 'Resume') : t('暂停公转', 'Pause')}</span>
+            </button>
+
+            <button
+              onClick={() => setShowAlumni((v) => !v)}
+              className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
+                showAlumni
+                  ? 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200'
+                  : 'border-slate-200 dark:border-slate-800 text-slate-400'
+              }`}
+            >
+              <Users className="h-3.5 w-3.5" />
+              <span>{t('校友', 'Alumni')}</span>
+            </button>
+
+            <button
+              onClick={() => {
+                setLocked(null);
+                resetCamRef.current?.();
+              }}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-slate-400"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              <span>{t('重置', 'Reset')}</span>
+            </button>
+
+            <button
+              onClick={enterFullscreen}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-slate-400"
+              title={t('全屏沉浸观星（配深空原声）', 'Immersive Fullscreen with Ambient Space Soundtrack')}
+            >
+              <Maximize2 className="h-3.5 w-3.5" />
+              <span>{t('全屏', 'Fullscreen')}</span>
+            </button>
+          </div>
         </div>
-
-        <div className="flex flex-wrap items-center gap-1.5">
-          <button
-            onMouseEnter={() => setHovered({ type: 'galaxy' })}
-            onMouseLeave={() => setHovered(null)}
-            onClick={() => setLocked((prev) => (prev?.type === 'galaxy' ? null : { type: 'galaxy' }))}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors border ${
-              selectedGalaxy
-                ? 'bg-[#660874] text-white border-[#660874]'
-                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-slate-400'
-            }`}
-          >
-            <span className="h-2 w-2 rounded-full bg-amber-300 shrink-0" />
-            <span>{t('肖志刚教授', 'Prof. Zhigang Xiao')}</span>
-          </button>
-
-          {researchDomainStars.map((s) => {
-            const isSelected = activeTarget?.type === 'star' && activeTarget.id === s.id;
-            return (
-              <button
-                key={s.id}
-                onMouseEnter={() => setHovered({ type: 'star', id: s.id })}
-                onMouseLeave={() => setHovered(null)}
-                onClick={() =>
-                  setLocked((prev) =>
-                    prev?.type === 'star' && prev.id === s.id ? null : { type: 'star', id: s.id }
-                  )
-                }
-                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors border ${
-                  isSelected
-                    ? 'bg-[#660874] text-white border-[#660874]'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-slate-400'
-                }`}
-              >
-                <span className="h-2 w-2 rounded-full shrink-0" style={{ backgroundColor: s.color }} />
-                <span>{lang === 'zh' ? s.nameZh : s.nameEn}</span>
-              </button>
-            );
-          })}
-
-          <button
-            onClick={() => setOrbitPaused((v) => !v)}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-slate-400"
-          >
-            {orbitPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-            <span>{orbitPaused ? t('继续公转', 'Resume') : t('暂停公转', 'Pause')}</span>
-          </button>
-
-          <button
-            onClick={() => setShowAlumni((v) => !v)}
-            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
-              showAlumni
-                ? 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200'
-                : 'border-slate-200 dark:border-slate-800 text-slate-400'
-            }`}
-          >
-            <Users className="h-3.5 w-3.5" />
-            <span>{t('校友', 'Alumni')}</span>
-          </button>
-
-          <button
-            onClick={() => {
-              setLocked(null);
-              resetCamRef.current?.();
-            }}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-slate-400"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            <span>{t('重置', 'Reset')}</span>
-          </button>
-
-          <FullscreenButton targetRef={containerRef} />
-        </div>
-      </div>
+      )}
 
       {/* Main Layout: 100% Full-Bleed Canvas in Fullscreen; Split with Right Inspector in Inline Mode */}
       <div
@@ -1590,9 +1713,29 @@ export const ResearchGalaxyMap: React.FC = () => {
             ))}
           </div>
 
+          {/* Fullscreen Ultra-Minimal Floating Controls (Audio Mute + Exit Fullscreen; dim until hovered) */}
+          {isFullscreen && (
+            <div className="absolute top-4 right-4 z-20 flex items-center gap-2 opacity-30 hover:opacity-100 transition-opacity duration-300">
+              <button
+                onClick={toggleMusicMute}
+                className="inline-flex items-center justify-center rounded-full bg-slate-950/80 border border-slate-700 p-2 text-slate-200 hover:text-white"
+                title={isMusicMuted ? t('开启背景音乐', 'Unmute Music') : t('静音', 'Mute Music')}
+              >
+                {isMusicMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+              </button>
+              <button
+                onClick={exitFullscreen}
+                className="inline-flex items-center justify-center rounded-full bg-slate-950/80 border border-slate-700 p-2 text-slate-200 hover:text-white"
+                title={t('退出全屏 (ESC)', 'Exit Fullscreen (ESC)')}
+              >
+                <Minimize2 className="h-4 w-4" />
+              </button>
+            </div>
+          )}
+
           {/* Fullscreen Compact Floating Tooltip (only visible when hovering/selecting an object) */}
           {isFullscreen && (selectedMember || selectedStar) && (
-            <div className="pointer-events-none absolute top-4 right-4 max-w-xs rounded-xl bg-slate-950/90 border border-slate-700 px-4 py-3 text-xs text-slate-200 space-y-1">
+            <div className="pointer-events-none absolute top-4 left-4 max-w-xs rounded-xl bg-slate-950/88 border border-slate-700 px-4 py-3 text-xs text-slate-200 space-y-1">
               {selectedStar && (
                 <>
                   <div className="font-bold text-sm text-white">
@@ -1750,6 +1893,8 @@ export const ResearchGalaxyMap: React.FC = () => {
                     <span>
                       {selectedSatellite
                         ? t('延伸方向卫星课题', 'Satellite Research Topic')
+                        : selectedMember.id === 'wang-yijie'
+                        ? t('主要核心成员恒星', 'Core Member Star')
                         : selectedAlumniKind
                         ? lang === 'zh'
                           ? ALUMNI_KIND_LABEL[selectedAlumniKind].zh
