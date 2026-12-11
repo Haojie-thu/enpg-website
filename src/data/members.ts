@@ -1,5 +1,12 @@
 export type MemberRole = 'postdoc' | 'phd' | 'master' | 'alumni';
 
+export type ResearchDomainId = 'CSHINE' | 'CEE' | 'Neutrino' | 'SAMURAI';
+
+export interface MemberSatellite {
+  labelZh: string;
+  labelEn: string;
+}
+
 export interface Member {
   id: string;
   nameZh: string;
@@ -9,6 +16,8 @@ export interface Member {
   focusZh: string;
   focusEn: string;
   tags: string[];
+  projects: ResearchDomainId[];
+  satellites?: MemberSatellite[];
   email?: string;
   homepage?: string;
   photo?: string; // Place real photo under public/photos/ and set './photos/xxx.jpg'
@@ -17,40 +26,130 @@ export interface Member {
   accentColor: string;
 }
 
+export interface ResearchDomainStar {
+  id: ResearchDomainId;
+  nameZh: string;
+  nameEn: string;
+  subtitleZh: string;
+  subtitleEn: string;
+  color: string;
+  glow: string;
+  /** Normalized anchor coordinates [0..1, 0..1] inside the constellation canvas */
+  nx: number;
+  ny: number;
+}
+
+export const researchDomainStars: ResearchDomainStar[] = [
+  {
+    id: 'CSHINE',
+    nameZh: 'CSHINE',
+    nameEn: 'CSHINE',
+    subtitleZh: '费米能区重离子核反应谱仪（SSD / Gamma / 多重度 / 关联函数）',
+    subtitleEn: 'Fermi-Energy Heavy-Ion Spectrometer (SSD / Gamma / Multiplicity / Femtoscopy)',
+    color: '#38bdf8',
+    glow: 'rgba(56, 189, 248, 0.55)',
+    nx: 0.27,
+    ny: 0.36,
+  },
+  {
+    id: 'CEE',
+    nameZh: 'CEE',
+    nameEn: 'CEE',
+    subtitleZh: 'HIRFL-CSR 低温高密外靶实验（MWDC / TPC 研发、刻度与径迹重建）',
+    subtitleEn: 'HIRFL-CSR External-Target Experiment (MWDC / TPC R&D, Calibration & Tracking)',
+    color: '#a78bfa',
+    glow: 'rgba(167, 139, 250, 0.55)',
+    nx: 0.72,
+    ny: 0.34,
+  },
+  {
+    id: 'Neutrino',
+    nameZh: '海洋中微子',
+    nameEn: 'Deep-Sea Neutrino',
+    subtitleZh: '深海切伦科夫中微子探测、数据模拟与 GNN 算法重建',
+    subtitleEn: 'Deep-Sea Cherenkov Neutrino Detection, Simulation & GNN Reconstruction',
+    color: '#2dd4bf',
+    glow: 'rgba(45, 212, 191, 0.55)',
+    nx: 0.56,
+    ny: 0.74,
+  },
+  {
+    id: 'SAMURAI',
+    nameZh: 'SAMURAI',
+    nameEn: 'SAMURAI',
+    subtitleZh: 'RIKEN RIBF 放射性束流国际合作（探测器开发与数据分析）',
+    subtitleEn: 'RIKEN RIBF International Collaboration (Detector R&D & Data Analysis)',
+    color: '#fb7185',
+    glow: 'rgba(251, 113, 133, 0.55)',
+    nx: 0.19,
+    ny: 0.74,
+  },
+];
+
 export const membersData: Member[] = [
   // Postdocs / Research Fellows
-  {
-    id: 'qin-zhi',
-    nameZh: '秦智',
-    nameEn: 'Zhi Qin',
-    role: 'postdoc',
-    focusZh: 'CEE-MWDC 探测器研发与束流测试、先进核物理谱仪与关联函数',
-    focusEn: 'CEE-MWDC detector R&D & beam tests, advanced spectrometers & femtoscopy',
-    tags: ['CEE', 'MWDC', 'STAR'],
-    accentColor: 'from-indigo-500 to-purple-600',
-  },
   {
     id: 'wei-xiaobao',
     nameZh: '魏啸宝',
     nameEn: 'Xiaobao Wei',
     role: 'postdoc',
-    focusZh: 'CSHINE 硅条望远镜（SSDT）数据分析框架（NST 2025）与重离子核反应实验研究',
-    focusEn: 'CSHINE silicon-strip detector (SSDT) analysis framework (NST 2025) & heavy-ion reaction experiments',
-    tags: ['CSHINE', 'SSDT', 'Analysis'],
+    focusZh: 'CSHINE：数据分析，SSD 探测器分系统；GNN 研究重核素结合能',
+    focusEn: 'CSHINE: data analysis & SSD detector subsystem; GNN studies of heavy-nuclide binding energies',
+    tags: ['CSHINE', 'SSD', 'GNN'],
+    projects: ['CSHINE'],
+    satellites: [{ labelZh: 'GNN 重核素结合能', labelEn: 'GNN Binding Energy' }],
     accentColor: 'from-teal-500 to-emerald-600',
   },
-  // PhD & Graduate Students (Current & Recent)
+  {
+    id: 'qin-zhi',
+    nameZh: '秦智',
+    nameEn: 'Zhi Qin',
+    role: 'postdoc',
+    focusZh: 'CEE：MWDC、TPC 系统研发，数据刻度',
+    focusEn: 'CEE: MWDC & TPC system R&D, detector calibration',
+    tags: ['CEE', 'MWDC', 'TPC'],
+    projects: ['CEE'],
+    accentColor: 'from-indigo-500 to-purple-600',
+  },
+
+  // PhD Students (Ordered by Cohort)
+  {
+    id: 'xiao-sheng',
+    nameZh: '肖圣',
+    nameEn: 'Sheng Xiao',
+    role: 'phd',
+    year: '2020级博士',
+    focusZh: 'CSHINE：数据分析，探测器开发；非中心力关联函数计算',
+    focusEn: 'CSHINE: data analysis & detector development; non-central force correlation function calculations',
+    tags: ['CSHINE', 'Detector', 'Femtoscopy'],
+    projects: ['CSHINE'],
+    satellites: [{ labelZh: '非中心力关联函数计算', labelEn: 'Non-Central Force CF' }],
+    accentColor: 'from-violet-500 to-fuchsia-600',
+  },
+  {
+    id: 'zhou-yan',
+    nameZh: '周研',
+    nameEn: 'Yan Zhou',
+    role: 'phd',
+    year: '2021级博士',
+    focusZh: '海洋中微子：切伦科夫探测器开发，数据模拟',
+    focusEn: 'Deep-Sea Neutrino: Cherenkov detector development & simulation',
+    tags: ['海洋中微子', 'Cherenkov', 'Simulation'],
+    projects: ['Neutrino'],
+    accentColor: 'from-blue-500 to-cyan-500',
+  },
   {
     id: 'xu-junhuai',
     nameZh: '许俊怀',
     nameEn: 'Junhuai Xu',
     role: 'phd',
-    year: '2022–2026',
+    year: '2022级博士',
     focusZh:
-      '清华大学物理系博士（2026 年博士国家奖学金获得者，已通过博士学位论文答辩）。聚焦重离子碰撞高能韧致辐射 γ 射线与核子短程关联（PRR 2025 / PRC 2026）、贝叶斯 Richardson-Lucy 飞米关联源成像（PLB 2024 / CPL Express 2025）、上海光源 SLEGS CsI(Tl) 响应标定（NIMA 2025），以及海铃计划（TRIDENT）图神经网络中微子重建与 RIKEN SπRIT 实验。',
+      'CSHINE：Gamma 探测器开发；海洋中微子：GNN 算法重建；CEE：MWDC 径迹重建（2026 年博士国家奖学金获得者，已通过博士学位论文答辩）。',
     focusEn:
-      'Ph.D. in Experimental Nuclear Physics at Tsinghua (2026 National Scholarship, Ph.D. defense completed). Specializes in hard bremsstrahlung γ-rays & nuclear short-range correlations (PRR 2025 / PRC 2026), Richardson-Lucy femtoscopic source imaging, SLEGS CsI(Tl) calibration, GNN event reconstruction for TRIDENT deep-sea neutrinos, and RIKEN SπRIT experiments.',
-    tags: ['CSHINE', 'SRC', 'TRIDENT', 'GNN', 'SπRIT'],
+      'CSHINE: Gamma detector R&D; Deep-Sea Neutrino: GNN event reconstruction; CEE: MWDC track reconstruction (2026 National Scholarship, Ph.D. defense completed).',
+    tags: ['CSHINE', '海洋中微子', 'CEE', 'GNN'],
+    projects: ['CSHINE', 'Neutrino', 'CEE'],
     homepage: 'https://junhuaixu.github.io',
     photo: './photos/xu-junhuai.jpg',
     accentColor: 'from-amber-500 to-orange-600',
@@ -60,50 +159,61 @@ export const membersData: Member[] = [
     nameZh: '张皓杰',
     nameEn: 'Haojie Zhang',
     role: 'phd',
-    focusZh: 'π-π 关联中子皮（PRC 2026）',
-    focusEn: 'Probing neutron skin via π-π correlations (PRC 2026)',
-    tags: ['CSHINE', 'CEE-MWDC', 'Femtoscopy'],
+    year: '2022级博士',
+    focusZh: 'CSHINE：多重度探测器开发，关联函数数据分析；CEE：MWDC 径迹重建',
+    focusEn: 'CSHINE: multiplicity detector R&D & correlation function data analysis; CEE: MWDC track reconstruction',
+    tags: ['CSHINE', 'CEE', 'MWDC', 'Femtoscopy'],
+    projects: ['CSHINE', 'CEE'],
     accentColor: 'from-sky-500 to-indigo-600',
-  },
-  {
-    id: 'xiao-sheng',
-    nameZh: '肖圣',
-    nameEn: 'Sheng Xiao',
-    role: 'phd',
-    focusZh: 'CSHINE 裂变平面发射与多粒子关联、自旋 1/2 关联函数与深海中微子',
-    focusEn: 'CSHINE fission-plane emission, spin-1/2 correlation functions & neutrino simulation',
-    tags: ['CSHINE', 'Femtoscopy', 'Neutrino'],
-    accentColor: 'from-violet-500 to-fuchsia-600',
   },
   {
     id: 'tian-baiting',
     nameZh: '田柏汀',
     nameEn: 'Baiting Tian',
     role: 'phd',
-    focusZh: 'RIKEN SAMURAI 合作实验、氘核散射同位旋矢量重取向效应模拟与 CSHINE 实验',
-    focusEn: 'RIKEN SAMURAI collaboration, deuteron isovector reorientation effect & CSHINE',
-    tags: ['SAMURAI', 'CSHINE', 'EOS'],
+    year: '2023级博士',
+    focusZh: 'SAMURAI：探测器开发，数据分析',
+    focusEn: 'SAMURAI: detector development & data analysis',
+    tags: ['SAMURAI', 'Detector', 'Analysis'],
+    projects: ['SAMURAI'],
     accentColor: 'from-rose-500 to-pink-600',
-  },
-  {
-    id: 'zhou-yan',
-    nameZh: '周研',
-    nameEn: 'Yan Zhou',
-    role: 'phd',
-    focusZh: '深海反中微子及太阳中微子切伦科夫方向性探测模拟研究（NST / 物理学报 2026）',
-    focusEn: 'Deep-sea antineutrino & solar neutrino Cherenkov directionality studies',
-    tags: ['Neutrino', 'Simulation'],
-    accentColor: 'from-blue-500 to-cyan-500',
   },
   {
     id: 'zou-renjie',
     nameZh: '邹仁杰',
     nameEn: 'Renjie Zou',
     role: 'phd',
-    focusZh: '自旋 1/2 粒子关联函数扩展变相法（PRC 2026）与 RHIC STAR 关联物理',
-    focusEn: 'Extended variable phase method for spin-1/2 correlations (PRC 2026) & STAR',
-    tags: ['STAR', 'Theory', 'Femtoscopy'],
+    year: '2024级博士',
+    focusZh: 'CSHINE：SSD 探测器开发；中心力关联函数计算',
+    focusEn: 'CSHINE: SSD detector development; central-force correlation function calculations',
+    tags: ['CSHINE', 'SSD', 'Femtoscopy'],
+    projects: ['CSHINE'],
+    satellites: [{ labelZh: '中心力关联函数计算', labelEn: 'Central Force CF' }],
     accentColor: 'from-purple-500 to-indigo-500',
+  },
+  {
+    id: 'yang-haoran',
+    nameZh: '杨浩然',
+    nameEn: 'Haoran Yang',
+    role: 'phd',
+    year: '2025级博士',
+    focusZh: 'CEE：MWDC 数据刻度，宇宙线测试',
+    focusEn: 'CEE: MWDC data calibration & cosmic-ray testing',
+    tags: ['CEE', 'MWDC', 'Calibration'],
+    projects: ['CEE'],
+    accentColor: 'from-blue-500 to-indigo-600',
+  },
+  {
+    id: 'yao-ruijian',
+    nameZh: '姚睿坚',
+    nameEn: 'Ruijian Yao',
+    role: 'phd',
+    year: '2026级博士',
+    focusZh: '海洋中微子：切伦科夫探测器开发，数据模拟',
+    focusEn: 'Deep-Sea Neutrino: Cherenkov detector development & simulation',
+    tags: ['海洋中微子', 'Cherenkov', 'Simulation'],
+    projects: ['Neutrino'],
+    accentColor: 'from-fuchsia-500 to-purple-600',
   },
   {
     id: 'luo-zichen',
@@ -113,6 +223,7 @@ export const membersData: Member[] = [
     focusZh: '实验核物理重离子碰撞数据分析与探测器研制',
     focusEn: 'Experimental nuclear physics data analysis & detector R&D',
     tags: ['ENPG', 'Experiment'],
+    projects: [],
     accentColor: 'from-cyan-500 to-sky-600',
   },
   {
@@ -123,6 +234,7 @@ export const membersData: Member[] = [
     focusZh: '实验核物理重离子反应物理分析与模拟研究',
     focusEn: 'Heavy-ion reaction physics analysis & simulation',
     tags: ['ENPG', 'Simulation'],
+    projects: [],
     accentColor: 'from-indigo-500 to-blue-600',
   },
   {
@@ -133,29 +245,11 @@ export const membersData: Member[] = [
     focusZh: '先进核物理探测器研发与实验物理分析',
     focusEn: 'Advanced nuclear detector R&D & experimental analysis',
     tags: ['ENPG', 'Detector'],
+    projects: [],
     accentColor: 'from-emerald-500 to-cyan-600',
   },
-  {
-    id: 'yang-haoran',
-    nameZh: '杨浩然',
-    nameEn: 'Haoran Yang',
-    role: 'phd',
-    focusZh: 'CEE 谱仪探测器研发、径迹重建与重离子物理分析',
-    focusEn: 'CEE spectrometer detector R&D, track reconstruction & heavy-ion physics',
-    tags: ['CEE', 'Detector'],
-    accentColor: 'from-blue-500 to-indigo-600',
-  },
-  {
-    id: 'yao-ruijian',
-    nameZh: '姚睿坚',
-    nameEn: 'Ruijian Yao',
-    role: 'phd',
-    focusZh: '实验核物理重离子核反应动力学与数据分析',
-    focusEn: 'Experimental nuclear physics heavy-ion reaction dynamics & data analysis',
-    tags: ['ENPG', 'Experiment'],
-    accentColor: 'from-fuchsia-500 to-purple-600',
-  },
-  // Alumni
+
+  // Alumni (Connected as smaller planets to their research stars)
   {
     id: 'wang-yijie',
     nameZh: '王轶杰',
@@ -165,6 +259,7 @@ export const membersData: Member[] = [
     focusZh: 'CSHINE 谱仪物理分析、重离子碰撞关联函数与同位旋动力学（PRC Letter 2023 / PLB 2022）',
     focusEn: 'CSHINE physics analysis, HBT correlation functions & isospin dynamics',
     tags: ['CSHINE', 'Femtoscopy', 'Fission'],
+    projects: ['CSHINE'],
     currentPositionZh: '已毕业博士',
     currentPositionEn: 'Ph.D. Alumni',
     accentColor: 'from-slate-500 to-slate-600',
@@ -178,6 +273,7 @@ export const membersData: Member[] = [
     focusZh: 'CSHINE 中子探测器阵列、中子-中子关联函数（PRL 2025 / NIMA 2025）与深海中微子模拟',
     focusEn: 'CSHINE neutron array, n-n correlation function (PRL 2025) & deep-sea neutrino',
     tags: ['CSHINE', 'Neutron Array', 'Neutrino'],
+    projects: ['CSHINE', 'Neutrino'],
     currentPositionZh: '已毕业博士',
     currentPositionEn: 'Ph.D. Alumni',
     accentColor: 'from-slate-500 to-slate-600',
@@ -191,6 +287,7 @@ export const membersData: Member[] = [
     focusZh: 'CSHINE 谱仪实验分析与 RIKEN SAMURAI 重离子碰撞模拟研究',
     focusEn: 'CSHINE experimental analysis & RIKEN SAMURAI heavy-ion simulation',
     tags: ['CSHINE', 'SAMURAI'],
+    projects: ['CSHINE', 'SAMURAI'],
     currentPositionZh: '已毕业博士',
     currentPositionEn: 'Ph.D. Alumni',
     accentColor: 'from-slate-500 to-slate-600',
@@ -204,6 +301,7 @@ export const membersData: Member[] = [
     focusZh: 'CSHINE 重离子反应实验与数据分析',
     focusEn: 'CSHINE heavy-ion reaction experiments & data analysis',
     tags: ['CSHINE'],
+    projects: ['CSHINE'],
     currentPositionZh: '已毕业博士',
     currentPositionEn: 'Ph.D. Alumni',
     accentColor: 'from-slate-500 to-slate-600',
@@ -217,6 +315,7 @@ export const membersData: Member[] = [
     focusZh: '先进核物理谱仪与探测器研发',
     focusEn: 'R&D of advanced spectrometers & detectors',
     tags: ['CSHINE', 'CEE'],
+    projects: ['CSHINE', 'CEE'],
     currentPositionZh: '已毕业博士',
     currentPositionEn: 'Ph.D. Alumni',
     accentColor: 'from-slate-500 to-slate-600',
@@ -230,6 +329,7 @@ export const membersData: Member[] = [
     focusZh: '低能区核物质对称能研究',
     focusEn: 'Symmetry energy in low energy region',
     tags: ['CSHINE', 'EOS'],
+    projects: ['CSHINE'],
     currentPositionZh: '已毕业博士',
     currentPositionEn: 'Ph.D. Alumni',
     accentColor: 'from-slate-500 to-slate-600',
@@ -243,6 +343,7 @@ export const membersData: Member[] = [
     focusZh: 'CSHINE 重离子核反应动力学',
     focusEn: 'Heavy-ion nuclear reaction dynamics',
     tags: ['CSHINE'],
+    projects: ['CSHINE'],
     currentPositionZh: '已毕业博士',
     currentPositionEn: 'Ph.D. Alumni',
     accentColor: 'from-slate-500 to-slate-600',
@@ -256,6 +357,7 @@ export const membersData: Member[] = [
     focusZh: '重离子碰撞裂变颈部动力学',
     focusEn: 'Neck dynamics in fissions in HIC',
     tags: ['CSHINE'],
+    projects: ['CSHINE'],
     currentPositionZh: '已毕业博士',
     currentPositionEn: 'Ph.D. Alumni',
     accentColor: 'from-slate-500 to-slate-600',
@@ -269,6 +371,7 @@ export const membersData: Member[] = [
     focusZh: '重离子碰撞同位旋自由度长时漂移（PRC Rapid Comm. 2017）与低密对称能',
     focusEn: 'Long-time drift of isospin degree of freedom & symmetry energy at low density',
     tags: ['CSHINE', 'EOS'],
+    projects: ['CSHINE'],
     currentPositionZh: '已毕业博士（Canada）',
     currentPositionEn: 'Ph.D. Alumni (Canada)',
     accentColor: 'from-slate-500 to-slate-600',
@@ -282,6 +385,7 @@ export const membersData: Member[] = [
     focusZh: 'HIRFL-CSR 外靶实验（CEE）概念设计与探测器模拟',
     focusEn: 'CEE conceptual design & detector simulation',
     tags: ['CEE', 'Simulation'],
+    projects: ['CEE'],
     currentPositionZh: '已毕业博士',
     currentPositionEn: 'Ph.D. Alumni',
     accentColor: 'from-slate-500 to-slate-600',
@@ -295,6 +399,7 @@ export const membersData: Member[] = [
     focusZh: '重离子物理与核探测仪器',
     focusEn: 'Heavy-ion physics & instrumentation',
     tags: ['Instrumentation'],
+    projects: [],
     currentPositionZh: '中国散裂中子源（CSNS）',
     currentPositionEn: 'China Spallation Neutron Source (CSNS)',
     accentColor: 'from-slate-500 to-slate-600',
@@ -308,6 +413,7 @@ export const membersData: Member[] = [
     focusZh: '重离子物理实验与数据分析',
     focusEn: 'Heavy-ion physics',
     tags: ['HIC'],
+    projects: [],
     currentPositionZh: '苏州大学',
     currentPositionEn: 'Soochow University',
     accentColor: 'from-slate-500 to-slate-600',
@@ -321,6 +427,7 @@ export const membersData: Member[] = [
     focusZh: '相对论重离子碰撞与核探测技术',
     focusEn: 'Relativistic heavy-ion collisions & instrumentation',
     tags: ['STAR'],
+    projects: [],
     currentPositionZh: '中国工程物理研究院（九所）',
     currentPositionEn: 'CAEP',
     accentColor: 'from-slate-500 to-slate-600',
@@ -334,6 +441,7 @@ export const membersData: Member[] = [
     focusZh: '核物质状态方程',
     focusEn: 'Nuclear equation of state',
     tags: ['EOS'],
+    projects: [],
     currentPositionZh: '中国计量科学研究院',
     currentPositionEn: 'National Institute of Metrology, China',
     accentColor: 'from-slate-500 to-slate-600',

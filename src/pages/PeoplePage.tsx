@@ -1,10 +1,11 @@
 import React, { useRef, useState } from 'react';
-import { Award, BookOpen, Briefcase, CheckCircle2, ExternalLink, GraduationCap, Mail, MapPin, Phone, Sparkles, User, X } from 'lucide-react';
+import { Award, BookOpen, Briefcase, CheckCircle2, ExternalLink, GraduationCap, Mail, MapPin, Orbit, Phone, Sparkles, User, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { advisorData } from '../data/advisor';
 import { membersData, Member, MemberRole } from '../data/members';
 import { postdocRecruitment } from '../data/news';
 import { FireworksEasterEgg } from '../components/FireworksEasterEgg';
+import { ResearchGalaxyMap } from '../components/ResearchGalaxyMap';
 
 export const PeoplePage: React.FC = () => {
   const { lang, t } = useApp();
@@ -194,6 +195,25 @@ export const PeoplePage: React.FC = () => {
         </div>
       </section>
 
+      {/* RESEARCH CONSTELLATION / GALAXY MAP */}
+      <section className="space-y-4">
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-2">
+            <Orbit className="h-5 w-5 text-slate-500 dark:text-slate-400" />
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+              {t('课题组研究方向与成员星系图谱', 'ENPG Research Constellation & Member Roles')}
+            </h2>
+          </div>
+          <p className="text-sm text-slate-600 dark:text-slate-400 max-w-3xl">
+            {t(
+              '四大核心方向化作恒星，课题组成员化作行星，延伸或理论课题作为行星周围公转的卫星，已毕业校友以小行星轨道相连。将鼠标移至恒星或行星即可动态点亮分工连线。',
+              'Core research directions shine as stars, group members orbit as planets, secondary theoretical/ML topics revolve as satellites, and alumni connect as minor planets. Hover any star or planet to highlight collaboration links.'
+            )}
+          </p>
+        </div>
+        <ResearchGalaxyMap />
+      </section>
+
       {/* TEAM MEMBERS GRID */}
       <section className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -340,9 +360,12 @@ export const PeoplePage: React.FC = () => {
                           {lang === 'zh' ? m.nameEn : m.nameZh}
                         </span>
                       </div>
-                      <div className="mt-0.5 text-xs text-cyan-600 dark:text-cyan-400">
-                        {lang === 'zh' ? roleLabels[m.role].zh : roleLabels[m.role].en}
-                        {m.year ? ` · ${m.year}` : ''}
+                      <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                        {lang === 'zh'
+                          ? m.role === 'phd' && m.year
+                            ? m.year
+                            : `${roleLabels[m.role].zh}${m.year ? ` · ${m.year}` : ''}`
+                          : `${roleLabels[m.role].en}${m.year ? ` · ${m.year}` : ''}`}
                       </div>
                     </div>
                   </div>
