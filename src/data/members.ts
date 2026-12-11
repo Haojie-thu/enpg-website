@@ -1,6 +1,6 @@
 export type MemberRole = 'postdoc' | 'phd' | 'master' | 'alumni';
 
-export type ResearchDomainId = 'CSHINE' | 'CEE' | 'Neutrino' | 'SAMURAI';
+export type ResearchDomainId = 'CSHINE' | 'CEE' | 'Neutrino' | 'SAMURAI' | 'STAR';
 
 export interface MemberSatellite {
   labelZh: string;
@@ -84,6 +84,17 @@ export const researchDomainStars: ResearchDomainStar[] = [
     nx: 0.23,
     ny: 0.76,
   },
+  {
+    id: 'STAR',
+    nameZh: 'STAR',
+    nameEn: 'STAR',
+    subtitleZh: 'BNL RHIC-STAR 相对论重离子对撞国际合作（飞米关联与数据分析）',
+    subtitleEn: 'BNL RHIC-STAR Relativistic Heavy-Ion Collaboration (Femtoscopy & Data Analysis)',
+    color: '#c084fc',
+    glow: 'rgba(192, 132, 252, 0.65)',
+    nx: 0.5,
+    ny: 0.14,
+  },
 ];
 
 export const membersData: Member[] = [
@@ -105,10 +116,10 @@ export const membersData: Member[] = [
     nameZh: '秦智',
     nameEn: 'Zhi Qin',
     role: 'postdoc',
-    focusZh: 'CEE：MWDC、TPC 系统研发，数据刻度',
-    focusEn: 'CEE: MWDC & TPC system R&D, detector calibration',
-    tags: ['CEE', 'MWDC', 'TPC'],
-    projects: ['CEE'],
+    focusZh: 'CEE：MWDC、TPC 系统研发，数据刻度；STAR：数据分析',
+    focusEn: 'CEE: MWDC & TPC system R&D, detector calibration; STAR: data analysis',
+    tags: ['CEE', 'STAR', 'MWDC', 'TPC'],
+    projects: ['CEE', 'STAR'],
     accentColor: 'from-indigo-500 to-purple-600',
   },
 
@@ -160,10 +171,10 @@ export const membersData: Member[] = [
     nameEn: 'Haojie Zhang',
     role: 'phd',
     year: '2022级博士',
-    focusZh: 'CSHINE：多重度探测器开发，关联函数数据分析；CEE：MWDC 径迹重建',
-    focusEn: 'CSHINE: multiplicity detector R&D & correlation function data analysis; CEE: MWDC track reconstruction',
-    tags: ['CSHINE', 'CEE', 'MWDC', 'Femtoscopy'],
-    projects: ['CSHINE', 'CEE'],
+    focusZh: 'CSHINE：多重度探测器开发，关联函数数据分析',
+    focusEn: 'CSHINE: multiplicity detector R&D & correlation function data analysis',
+    tags: ['CSHINE', 'Femtoscopy'],
+    projects: ['CSHINE'],
     accentColor: 'from-sky-500 to-indigo-600',
   },
   {
@@ -184,10 +195,10 @@ export const membersData: Member[] = [
     nameEn: 'Renjie Zou',
     role: 'phd',
     year: '2024级博士',
-    focusZh: 'CSHINE：SSD 探测器开发；中心力关联函数计算',
-    focusEn: 'CSHINE: SSD detector development; central-force correlation function calculations',
-    tags: ['CSHINE', 'SSD', 'Femtoscopy'],
-    projects: ['CSHINE'],
+    focusZh: 'CSHINE：SSD 探测器开发；STAR：数据分析；中心力关联函数计算',
+    focusEn: 'CSHINE: SSD detector development; STAR: data analysis; central-force correlation function calculations',
+    tags: ['CSHINE', 'STAR', 'SSD', 'Femtoscopy'],
+    projects: ['CSHINE', 'STAR'],
     satellites: [{ labelZh: '中心力关联函数计算', labelEn: 'Central Force CF' }],
     accentColor: 'from-purple-500 to-indigo-500',
   },
@@ -242,10 +253,10 @@ export const membersData: Member[] = [
     nameZh: '高兆基',
     nameEn: 'Zhaoji Gao',
     role: 'phd',
-    focusZh: '先进核物理探测器研发与实验物理分析',
-    focusEn: 'Advanced nuclear detector R&D & experimental analysis',
-    tags: ['ENPG', 'Detector'],
-    projects: [],
+    focusZh: 'CSHINE：Gamma 探测器开发',
+    focusEn: 'CSHINE: Gamma detector development',
+    tags: ['CSHINE', 'Gamma', 'Detector'],
+    projects: ['CSHINE'],
     accentColor: 'from-emerald-500 to-cyan-600',
   },
 
@@ -427,7 +438,7 @@ export const membersData: Member[] = [
     focusZh: '相对论重离子碰撞与核探测技术',
     focusEn: 'Relativistic heavy-ion collisions & instrumentation',
     tags: ['STAR'],
-    projects: [],
+    projects: ['STAR'],
     currentPositionZh: '中国工程物理研究院（九所）',
     currentPositionEn: 'CAEP',
     accentColor: 'from-slate-500 to-slate-600',

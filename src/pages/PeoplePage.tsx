@@ -206,8 +206,8 @@ export const PeoplePage: React.FC = () => {
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-400 max-w-3xl">
             {t(
-              '四大核心方向化作恒星，课题组成员化作行星，延伸或理论课题作为行星周围公转的卫星，已毕业校友以小行星轨道相连。将鼠标移至恒星或行星即可动态点亮分工连线。',
-              'Core research directions shine as stars, group members orbit as planets, secondary theoretical/ML topics revolve as satellites, and alumni connect as minor planets. Hover any star or planet to highlight collaboration links.'
+              '五大核心方向化作恒星，课题组成员化作行星，延伸或理论课题作为行星周围公转的卫星，已毕业校友以小行星轨道相连。将鼠标移至恒星或行星即可动态点亮分工连线。',
+              'Five core research directions shine as stars, group members orbit as planets, secondary theoretical/ML topics revolve as satellites, and alumni connect as minor planets. Hover any star or planet to highlight collaboration links.'
             )}
           </p>
         </div>

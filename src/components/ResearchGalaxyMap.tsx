@@ -288,10 +288,21 @@ const STAR_VISUALS: Record<
     dark: '#1d4ed8',
     glowMid: 'rgba(96, 165, 250, 0.72)',
     glowOuter: 'rgba(37, 99, 235, 0.16)',
-    orbitRadius: 21,
-    initAngle: Math.PI * 0.82,
+    orbitRadius: 22,
+    initAngle: -Math.PI * 0.78,
     yOffset: 1.4,
     seed: 11,
+  },
+  STAR: {
+    core: '#faf5ff',
+    mid: '#c084fc',
+    dark: '#6b21a8',
+    glowMid: 'rgba(192, 132, 252, 0.72)',
+    glowOuter: 'rgba(126, 34, 206, 0.16)',
+    orbitRadius: 22,
+    initAngle: -Math.PI * 0.38,
+    yOffset: -0.8,
+    seed: 67,
   },
   CEE: {
     core: '#fffbeb',
@@ -299,9 +310,9 @@ const STAR_VISUALS: Record<
     dark: '#c2410c',
     glowMid: 'rgba(245, 158, 11, 0.72)',
     glowOuter: 'rgba(234, 88, 12, 0.16)',
-    orbitRadius: 21,
-    initAngle: Math.PI * 0.18,
-    yOffset: -1.1,
+    orbitRadius: 22,
+    initAngle: Math.PI * 0.02,
+    yOffset: 1.1,
     seed: 23,
   },
   Neutrino: {
@@ -310,9 +321,9 @@ const STAR_VISUALS: Record<
     dark: '#0369a1',
     glowMid: 'rgba(45, 212, 191, 0.72)',
     glowOuter: 'rgba(2, 132, 199, 0.16)',
-    orbitRadius: 21,
-    initAngle: -Math.PI * 0.28,
-    yOffset: 1.0,
+    orbitRadius: 22,
+    initAngle: Math.PI * 0.42,
+    yOffset: -1.1,
     seed: 37,
   },
   SAMURAI: {
@@ -321,9 +332,9 @@ const STAR_VISUALS: Record<
     dark: '#9f1239',
     glowMid: 'rgba(251, 113, 133, 0.72)',
     glowOuter: 'rgba(190, 18, 60, 0.16)',
-    orbitRadius: 21,
-    initAngle: -Math.PI * 0.78,
-    yOffset: -1.3,
+    orbitRadius: 22,
+    initAngle: Math.PI * 0.82,
+    yOffset: 0.9,
     seed: 53,
   },
 };
@@ -357,10 +368,10 @@ const PLANET_VISUALS: Record<string, PlanetVisualCfg> = {
     palette: ['#451a03', '#d97706', '#fef3c7'],
     ringColor: '#fde68a',
     seed: 113,
-    orbitR: 6.0,
-    orbitSpeed: 0.052,
+    orbitR: 3.4, // gentle slow orbit between CEE & STAR
+    orbitSpeed: 0.044,
     initAngle: 0.8,
-    tilt: -0.18,
+    tilt: -0.16,
   },
   // PhD students (all equal core radius; slow graceful orbits)
   'xiao-sheng': {
@@ -369,23 +380,32 @@ const PLANET_VISUALS: Record<string, PlanetVisualCfg> = {
     seed: 127,
     orbitR: 8.6,
     orbitSpeed: 0.042,
-    initAngle: 2.5,
+    initAngle: 2.3,
     tilt: -0.14,
+  },
+  'gao-zhaoji': {
+    kind: 'terrestrial',
+    palette: ['#064e3b', '#14b8a6', '#ccfbf1'],
+    seed: 131,
+    orbitR: 7.4,
+    orbitSpeed: 0.048,
+    initAngle: 4.9,
+    tilt: 0.14,
   },
   'zou-renjie': {
     kind: 'terrestrial',
     palette: ['#1e3a8a', '#3b82f6', '#dbeafe'],
     seed: 139,
-    orbitR: 10.6,
-    orbitSpeed: 0.036,
-    initAngle: 4.4,
+    orbitR: 3.2, // gentle slow orbit between CSHINE & STAR
+    orbitSpeed: 0.042,
+    initAngle: 3.2,
     tilt: 0.12,
   },
   'yang-haoran': {
     kind: 'terrestrial',
     palette: ['#431407', '#ea580c', '#ffedd5'],
     seed: 149,
-    orbitR: 8.6,
+    orbitR: 7.6,
     orbitSpeed: 0.044,
     initAngle: 3.7,
     tilt: 0.15,
@@ -418,16 +438,15 @@ const PLANET_VISUALS: Record<string, PlanetVisualCfg> = {
     initAngle: 2.1,
     tilt: 0.18,
   },
-  // Multi-domain bridge members
   'zhang-haojie': {
     kind: 'gas',
     palette: ['#172554', '#2563eb', '#bfdbfe'],
     ringColor: '#93c5fd',
     seed: 211,
-    orbitR: 3.4, // gentle slow libration around CSHINE-CEE midpoint
-    orbitSpeed: 0.045,
-    initAngle: 0.9,
-    tilt: 0.2,
+    orbitR: 10.6,
+    orbitSpeed: 0.036,
+    initAngle: 3.8,
+    tilt: 0.18,
   },
   // Xu Junhuai: Compact Gargantua Black Hole (exact same core size as other PhDs!)
   'xu-junhuai': {
@@ -451,6 +470,7 @@ export const ResearchGalaxyMap: React.FC = () => {
   const [locked, setLocked] = useState<SelectionTarget | null>(null);
   const [showAlumni, setShowAlumni] = useState(true);
   const [orbitPaused, setOrbitPaused] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [labels, setLabels] = useState<LabelItem[]>([]);
 
   const hoveredRef = useRef<SelectionTarget | null>(null);
@@ -479,6 +499,21 @@ export const ResearchGalaxyMap: React.FC = () => {
   useEffect(() => {
     langRef.current = lang;
   }, [lang]);
+
+  useEffect(() => {
+    const onFsChange = () => {
+      const fsEl =
+        document.fullscreenElement ||
+        (document as unknown as { webkitFullscreenElement?: Element }).webkitFullscreenElement;
+      setIsFullscreen(fsEl === containerRef.current);
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    document.addEventListener('webkitfullscreenchange', onFsChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFsChange);
+      document.removeEventListener('webkitfullscreenchange', onFsChange);
+    };
+  }, []);
 
   const starMap = useMemo(() => {
     const map = new Map<ResearchDomainId, ResearchDomainStar>();
@@ -643,8 +678,8 @@ export const ResearchGalaxyMap: React.FC = () => {
     galaxyHitMesh.userData.target = { type: 'galaxy' } as SelectionTarget;
     galaxyGroup.add(galaxyHitMesh);
 
-    // Subtle galactic outer orbit track for the 4 research stars
-    const mainOrbitCurve = new THREE.EllipseCurve(0, 0, 21, 21, 0, Math.PI * 2, false, 0);
+    // Subtle galactic outer orbit track for the 5 research stars
+    const mainOrbitCurve = new THREE.EllipseCurve(0, 0, 22, 22, 0, Math.PI * 2, false, 0);
     const mainOrbitPts = mainOrbitCurve.getPoints(128).map((p) => new THREE.Vector3(p.x, 0, p.y));
     const mainOrbitLine = new THREE.Line(
       new THREE.BufferGeometry().setFromPoints(mainOrbitPts),
@@ -1400,7 +1435,7 @@ export const ResearchGalaxyMap: React.FC = () => {
         const gProj = project(galaxyGroup.position, -2.6);
         nextLabels.push({
           key: 'galaxy',
-          text: curLang === 'zh' ? '肖志刚教授 · ENPG 星系' : 'Prof. Zhigang Xiao · ENPG',
+          text: curLang === 'zh' ? '肖志刚教授' : 'Prof. Zhigang Xiao',
           kind: 'galaxy',
           ...gProj,
           dimmed: focus !== null && !isGalaxyFocus,
@@ -1459,14 +1494,19 @@ export const ResearchGalaxyMap: React.FC = () => {
 
     const onResize = () => {
       if (!mount) return;
-      camera.aspect = mount.clientWidth / mount.clientHeight;
+      const w = Math.max(1, mount.clientWidth);
+      const h = Math.max(1, mount.clientHeight);
+      camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.setSize(mount.clientWidth, mount.clientHeight);
+      renderer.setSize(w, h);
     };
     window.addEventListener('resize', onResize);
+    const resizeObserver = new ResizeObserver(onResize);
+    resizeObserver.observe(mount);
 
     return () => {
       observer.disconnect();
+      resizeObserver.disconnect();
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', onResize);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
@@ -1504,10 +1544,12 @@ export const ResearchGalaxyMap: React.FC = () => {
   return (
     <div
       ref={containerRef}
-      className="rounded-2xl glass-panel overflow-hidden bg-white dark:bg-[#02040b] flex flex-col"
+      className={`glass-panel overflow-hidden bg-white dark:bg-[#02040b] flex flex-col ${
+        isFullscreen ? 'w-screen h-screen rounded-none' : 'rounded-2xl'
+      }`}
     >
       {/* Top Control Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-4 py-3 bg-slate-50 dark:bg-slate-900">
+      <div className="shrink-0 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-4 py-3 bg-slate-50 dark:bg-slate-900">
         <div className="flex items-center gap-2 text-xs font-mono text-slate-700 dark:text-slate-300">
           <Orbit className="h-4 w-4 text-slate-500 dark:text-slate-400" />
           <span>
@@ -1530,7 +1572,7 @@ export const ResearchGalaxyMap: React.FC = () => {
             }`}
           >
             <span className="h-2 w-2 rounded-full bg-amber-300 shrink-0" />
-            <span>{t('肖志刚星系', 'ENPG Galaxy')}</span>
+            <span>{t('肖志刚教授', 'Prof. Zhigang Xiao')}</span>
           </button>
 
           {researchDomainStars.map((s) => {
@@ -1593,9 +1635,22 @@ export const ResearchGalaxyMap: React.FC = () => {
       </div>
 
       {/* 3D WebGL Scene + Right Info Panel */}
-      <div className="grid grid-cols-1 lg:grid-cols-12">
-        <div className="lg:col-span-8 relative bg-[#02040b] overflow-hidden">
-          <div ref={mountRef} className="w-full h-[500px] sm:h-[560px] cursor-grab active:cursor-grabbing" />
+      <div
+        className={`grid grid-cols-1 lg:grid-cols-12 ${
+          isFullscreen ? 'flex-1 min-h-0 h-full' : ''
+        }`}
+      >
+        <div
+          className={`lg:col-span-8 relative bg-[#02040b] overflow-hidden ${
+            isFullscreen ? 'h-full min-h-0' : ''
+          }`}
+        >
+          <div
+            ref={mountRef}
+            className={`w-full cursor-grab active:cursor-grabbing ${
+              isFullscreen ? 'h-full' : 'h-[500px] sm:h-[560px]'
+            }`}
+          />
 
           {/* Crisp Projected 3D Celestial Labels */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -1627,38 +1682,14 @@ export const ResearchGalaxyMap: React.FC = () => {
                 )
             )}
           </div>
-
-          {/* Bottom Legend Bar */}
-          <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-lg bg-slate-950/90 border border-slate-800 px-3 py-1.5 text-[11px] font-mono text-slate-300">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-amber-200" />
-              {t('中央大星系：肖志刚教授', 'Central Galaxy: Prof. Xiao')}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-blue-400" />
-              {t('恒星：核心方向', 'Star: Core Domain')}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-cyan-400" />
-              {t('行星：在研成员', 'Planet: Member')}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-black ring-1 ring-orange-400" />
-              {t('黑洞：许俊怀', 'Black Hole: Junhuai Xu')}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-              {t('卫星：延伸课题', 'Satellite: Sub-topic')}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-slate-400" />
-              {t('小行星：校友', 'Minor Planet: Alumni')}
-            </span>
-          </div>
         </div>
 
         {/* Right Detail Inspector (Single-layer, 1px hairline dividers) */}
-        <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between bg-white dark:bg-slate-950">
+        <div
+          className={`lg:col-span-4 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between bg-white dark:bg-slate-950 ${
+            isFullscreen ? 'h-full overflow-y-auto' : ''
+          }`}
+        >
           {selectedGalaxy ? (
             <div className="space-y-4">
               <div className="space-y-1.5">
@@ -1793,7 +1824,7 @@ export const ResearchGalaxyMap: React.FC = () => {
                     {selectedSatellite
                       ? t('延伸方向卫星课题', 'Satellite Research Topic')
                       : selectedMember.id === 'xu-junhuai'
-                      ? t('跨三方向黑洞（引力汇聚）', 'Multi-Domain Black Hole')
+                      ? t('跨三方向核心成员', 'Multi-Domain Member')
                       : selectedMember.role === 'alumni'
                       ? t('已毕业校友小行星', 'Alumni Minor Planet')
                       : t('成员行星分工', 'Member Planet')}
@@ -1880,12 +1911,12 @@ export const ResearchGalaxyMap: React.FC = () => {
                 <span>{t('课题组科研星系总览', 'ENPG 3D Research Galaxy')}</span>
               </div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                {t('ENPG 3D 旋涡星系与四大方向图谱', 'ENPG 3D Spiral Galaxy & Four Core Directions')}
+                {t('ENPG 3D 旋涡星系与五大方向图谱', 'ENPG 3D Spiral Galaxy & Five Core Directions')}
               </h3>
               <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                 {t(
-                  '中央 3D 旋涡大星系为肖志刚教授领衔的课题组核心，四周四颗恒星沿星系轨道极缓慢公转，成员行星与公转卫星环绕各自方向，许俊怀以等大 3D 引力透镜吸积盘黑洞呈现。拖拽画面可 360° 俯仰观察。',
-                  'Prof. Zhigang Xiao anchors the central 3D spiral galaxy while four domain stars revolve slowly along the galactic orbit. Member planets and satellites orbit their domains, and Junhuai Xu appears as a 3D Gargantua black hole.'
+                  '中央 3D 旋涡大星系为肖志刚教授领衔的课题组核心，四周五颗恒星（CSHINE、CEE、海洋中微子、SAMURAI、STAR）沿星系轨道极缓慢公转，成员行星与公转卫星环绕各自研究方向。拖拽画面可 360° 俯仰观察。',
+                  'Prof. Zhigang Xiao anchors the central 3D spiral galaxy while five domain stars (CSHINE, CEE, Deep-Sea Neutrino, SAMURAI, STAR) revolve slowly along the galactic orbit with member planets and satellites. Drag to orbit in 3D.'
                 )}
               </p>
 
