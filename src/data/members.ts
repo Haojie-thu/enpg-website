@@ -432,7 +432,7 @@ export const membersData: Member[] = [
   },
   {
     id: 'yan-weihua',
-    nameZh: '闫伟华',
+    nameZh: '闫威华',
     nameEn: 'Weihua Yan',
     role: 'alumni',
     year: '2013',
