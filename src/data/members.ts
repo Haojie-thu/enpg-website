@@ -236,6 +236,7 @@ export const membersData: Member[] = [
     focusEn: 'CSHINE: CSHINEROOT framework development & neutron detector R&D',
     tags: ['CSHINE', 'CSHINEROOT', 'Neutron Detector'],
     projects: ['CSHINE'],
+    homepage: 'https://luozichen.github.io',
     accentColor: 'from-cyan-500 to-sky-600',
   },
   {
