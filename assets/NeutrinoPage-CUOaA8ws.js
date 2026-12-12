@@ -1,4 +1,4 @@
-import{a as I,j as a}from"./motion-D1It5uYK.js";import{c as ee,u as q,p as te,F as ae,d as se}from"./index-Hi_uEXl1.js";import{F as ne}from"./FullscreenButton-BP5OEdC9.js";import{S as oe,C as le}from"./sparkles-hr-7aSU9.js";/**
+import{a as I,j as a}from"./motion-D1It5uYK.js";import{c as ee,u as q,p as te,F as ae,d as se}from"./index-CSf2z011.js";import{F as ne}from"./FullscreenButton-iFubC4zN.js";import{S as oe,C as le}from"./sparkles-JlUBkLqf.js";/**
  * @license lucide-react v0.468.0 - ISC
  *
  * This source code is licensed under the ISC license.
