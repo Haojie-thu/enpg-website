@@ -18,8 +18,11 @@ Most content updates only require editing files under `src/data/` or adding medi
 | News & postdoc recruitment | `src/data/news.ts` |
 | Knowledge base (textbooks, slides, frameworks) | `src/data/knowledge.ts` |
 | Photo gallery | `src/data/gallery.ts` (put images in `public/gallery/`) |
+| People cards & mobile modal | `src/components/people/{MemberCard,MemberModal}.tsx` |
 | Shared Three.js helpers (edges cache, disposal, viewport/resize) | `src/components/three/threeUtils.ts` |
-| 3D scenes | `src/components/three/*`, `src/components/ResearchGalaxyMap.tsx` |
+| Unified CSHINE+ 3D scene & `InstancedMesh` rig | `src/components/three/{CshineInteractiveScene.tsx,cshineGeometry.ts}` |
+| Research Galaxy 3D map, config & UI panels | `src/components/ResearchGalaxyMap.tsx`, `src/components/three/{galaxyConfig,galaxyProcedural,GalaxyToolbar,GalaxyInspector}.*` |
+| Other 3D scenes (CEE & MWDC) | `src/components/three/{CeeSpectrometerScene,Mwdc3DModel}.tsx` |
 | Lazy viewport mounting for heavy 3D/canvas views | `src/components/LazyMount.tsx` |
 
 ## Development, Build & Deployment
@@ -31,7 +34,7 @@ npm run build    # Type-check (tsc -b) + production bundle to dist/
 npm run preview  # Preview dist/ locally
 ```
 
-- **Deployment**: GitHub Pages serves from the `gh-pages` branch. After committing and pushing changes to `main`, build `dist/` and sync its contents to the `gh-pages` branch, then push `gh-pages`.
+- **Automated Deployment (GitHub Actions)**: Pushing to `main` automatically triggers `.github/workflows/deploy.yml`, which runs `npm ci && npm run build`, adds `.nojekyll`, and force-pushes `dist/` to the `gh-pages` branch. **Do not manually push to `gh-pages` under normal circumstances** (only sync `gh-pages` manually if GitHub Actions is disabled or fails).
 - **Portability**: Keep `base: './'` in `vite.config.ts` and `HashRouter` in `src/App.tsx` so `dist/` can be uploaded directly to a Tsinghua University web server root without code changes.
 
 ## Conventions & Rules
@@ -42,6 +45,8 @@ npm run preview  # Preview dist/ locally
 - **3D / Canvas performance & lifecycle**:
   - Use shared helpers in `src/components/three/threeUtils.ts`: cache `EdgesGeometry` per `BufferGeometry`, observe `IntersectionObserver` + `ResizeObserver` + `document.visibilitychange`, and call `disposeObject3D(scene)` on unmount to prevent WebGL memory leaks.
   - Avoid per-frame allocations (`new THREE.Vector3()`, `new THREE.BufferGeometry()`, `flatMap()`, etc.) inside `requestAnimationFrame` loops or high-frequency pointer handlers.
+  - Use `THREE.InstancedMesh` for repeated detector units (e.g. neutron wall blocks, PMTs, RCC sectors, HEGA crystals) to keep draw calls low on integrated GPUs.
+  - Avoid blocking the main thread on mount with heavy synchronous procedural textures; use fast integer noise hashing and hydrate textures progressively (e.g. 1 per animation frame) so older CPUs never freeze.
   - Wrap heavy below-the-fold 3D views in `<LazyMount>` so WebGL contexts are created only when needed.
   - Respect `prefers-reduced-motion: reduce` for ambient animations.
 - **Images**: Keep images in `public/` reasonably compressed (prefer < 250 KB for photos/gallery assets) and use `loading="lazy" decoding="async"` on below-the-fold images.
