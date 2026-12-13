@@ -148,14 +148,14 @@ export const HomePage: React.FC = () => {
           {/* Clean Single-Layer Emblem + Tsinghua Affiliation Block */}
           <div className="lg:col-span-5">
             <div className="rounded-2xl glass-panel p-6 space-y-5">
-              <div className="flex items-center justify-center py-2">
+              <div className="flex h-48 sm:h-52 w-full items-center justify-center py-2">
                 <img
                   src={theme === 'dark' ? './logo-enpg-hd.png' : './logo-enpg-tech.svg'}
                   onError={(e) => {
                     (e.currentTarget as HTMLImageElement).src = './logo-enpg-tech.svg';
                   }}
                   alt="ENPG Emblem"
-                  className="w-full max-h-52 object-contain rounded-lg"
+                  className="h-full w-full object-contain rounded-lg"
                 />
               </div>
 
