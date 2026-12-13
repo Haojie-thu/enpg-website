@@ -87,7 +87,7 @@ export const PeoplePage: React.FC = () => {
                   onClick={() => handleAvatarClick(m)}
                   className={`flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br ${m.accentColor} text-white font-bold text-lg cursor-pointer select-none`}
                 >
-                  {m.nameZh.slice(0, 2)}
+                  {m.nameZh.trim().length >= 3 ? m.nameZh.trim().slice(-2) : m.nameZh.trim()}
                 </div>
               )}
 
