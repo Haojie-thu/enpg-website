@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { Play, Pause, RotateCcw, Sparkles, Layers, Compass, MousePointerClick } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { FullscreenButton } from '../FullscreenButton';
+import { disposeObject3D, observeSceneViewport } from './threeUtils';
 
 type CeeSubKey = 't0' | 'magnet' | 'tpc' | 'itof' | 'mwdc' | 'etof' | 'zdc';
 
@@ -448,7 +449,8 @@ export const CeeSpectrometerScene: React.FC = () => {
         if (p.z >= maxZ || Math.abs(p.x) > 8.5 || Math.abs(p.y) > 5.5) break;
       }
 
-      const geo = new THREE.BufferGeometry().setFromPoints([pts[0], pts[0]]);
+      const geo = new THREE.BufferGeometry().setFromPoints(pts);
+      geo.setDrawRange(0, 0);
       const lineMat = new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.9 });
       const line = new THREE.Line(geo, lineMat);
       fxGroup.add(line);
@@ -504,13 +506,10 @@ export const CeeSpectrometerScene: React.FC = () => {
     let animId = 0;
     let lastTime = performance.now();
     let isVisible = true;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
-      },
-      { rootMargin: '120px' }
-    );
-    observer.observe(mount);
+    const stopViewport = observeSceneViewport(mount, camera, renderer, (v) => {
+      isVisible = v;
+      if (v) lastTime = performance.now();
+    });
 
     const animate = (now: number) => {
       animId = requestAnimationFrame(animate);
@@ -562,8 +561,7 @@ export const CeeSpectrometerScene: React.FC = () => {
           for (const tr of tracks) {
             const maxIdx = Math.min(tr.pts.length - 1, Math.floor(tPost * tr.speed * 4.5));
             if (maxIdx >= 1) {
-              tr.line.geometry.dispose();
-              tr.line.geometry = new THREE.BufferGeometry().setFromPoints(tr.pts.slice(0, maxIdx + 1));
+              tr.line.geometry.setDrawRange(0, maxIdx + 1);
               tr.head.visible = true;
               tr.head.position.copy(tr.pts[maxIdx]);
             }
@@ -580,19 +578,12 @@ export const CeeSpectrometerScene: React.FC = () => {
     };
     animId = requestAnimationFrame(animate);
 
-    const onResize = () => {
-      if (!mount) return;
-      camera.aspect = mount.clientWidth / mount.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(mount.clientWidth, mount.clientHeight);
-    };
-    window.addEventListener('resize', onResize);
-
     return () => {
-      observer.disconnect();
+      stopViewport();
       cancelAnimationFrame(animId);
-      window.removeEventListener('resize', onResize);
+      clearFx();
       controls.dispose();
+      disposeObject3D(scene);
       renderer.dispose();
       if (renderer.domElement.parentNode === mount) mount.removeChild(renderer.domElement);
     };

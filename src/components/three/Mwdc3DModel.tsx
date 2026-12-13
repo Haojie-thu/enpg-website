@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { Expand, Minimize2, Layers, Info } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { FullscreenButton } from '../FullscreenButton';
+import { disposeObject3D, observeSceneViewport } from './threeUtils';
 
 type MwdcLayerKey = 'window' | 'xPlane' | 'uPlane' | 'vPlane' | 'beamHole' | 'fee';
 
@@ -345,13 +346,9 @@ export const Mwdc3DModel: React.FC = () => {
     let factor = 1;
     let animId = 0;
     let isVisible = true;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
-      },
-      { rootMargin: '120px' }
-    );
-    observer.observe(mount);
+    const stopViewport = observeSceneViewport(mount, camera, renderer, (v) => {
+      isVisible = v;
+    });
 
     const animate = () => {
       animId = requestAnimationFrame(animate);
@@ -373,20 +370,12 @@ export const Mwdc3DModel: React.FC = () => {
     };
     animId = requestAnimationFrame(animate);
 
-    const onResize = () => {
-      if (!mount) return;
-      camera.aspect = mount.clientWidth / mount.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(mount.clientWidth, mount.clientHeight);
-    };
-    window.addEventListener('resize', onResize);
-
     return () => {
-      observer.disconnect();
+      stopViewport();
       cancelAnimationFrame(animId);
-      window.removeEventListener('resize', onResize);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       controls.dispose();
+      disposeObject3D(scene);
       renderer.dispose();
       if (renderer.domElement.parentNode === mount) mount.removeChild(renderer.domElement);
     };

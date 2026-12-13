@@ -4,6 +4,7 @@ import { useApp } from '../context/AppContext';
 import { galleryData } from '../data/gallery';
 import { CeeSpectrometerScene } from '../components/three/CeeSpectrometerScene';
 import { Mwdc3DModel } from '../components/three/Mwdc3DModel';
+import { LazyMount } from '../components/LazyMount';
 
 export const CeePage: React.FC = () => {
   const { lang, t } = useApp();
@@ -50,7 +51,9 @@ export const CeePage: React.FC = () => {
             'Built directly from CEESM/CeeRoot geometry coordinates: T0, 0.5 T superconducting dipole magnet with dual-box TPC & iTOF, expanding forward MWDC1–3, eTOF MRPC wall, and deflected ZDC.'
           )}
         </p>
-        <CeeSpectrometerScene />
+        <LazyMount minHeight="560px">
+          <CeeSpectrometerScene />
+        </LazyMount>
       </section>
 
       {/* 2. MWDC 3D Interactive Schematic */}
@@ -67,7 +70,9 @@ export const CeePage: React.FC = () => {
             'Interactive 3D breakdown of a CEE-MWDC station: Mylar gas window, X(0°)/U(+30°)/V(-30°) stereo sense-wire planes, signature central beam-avoidance zone, and perimeter FEE readout boards.'
           )}
         </p>
-        <Mwdc3DModel />
+        <LazyMount minHeight="540px">
+          <Mwdc3DModel />
+        </LazyMount>
       </section>
 
       {/* 3. CEE-MWDC Calibration & Alignment Figures */}
