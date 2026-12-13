@@ -6,6 +6,7 @@ import { membersData, Member, MemberRole } from '../data/members';
 import { postdocRecruitment } from '../data/news';
 import { FireworksEasterEgg } from '../components/FireworksEasterEgg';
 import { ResearchGalaxyMap } from '../components/ResearchGalaxyMap';
+import { LazyMount } from '../components/LazyMount';
 import { MemberCard, ROLE_LABELS } from '../components/people/MemberCard';
 import { MemberModal } from '../components/people/MemberModal';
 
@@ -226,7 +227,9 @@ export const PeoplePage: React.FC = () => {
             )}
           </p>
         </div>
-        <ResearchGalaxyMap />
+        <LazyMount minHeight="620px">
+          <ResearchGalaxyMap />
+        </LazyMount>
       </section>
 
       {/* TEAM MEMBERS GRID (Current Members + Dedicated Alumni Section) */}
