@@ -157,7 +157,7 @@ export const CshinePage: React.FC = () => {
             .map((g) => (
               <figure key={g.id} className="rounded-2xl glass-panel overflow-hidden flex flex-col">
                 <div className="aspect-[16/10] bg-slate-100 dark:bg-slate-900 overflow-hidden">
-                  <img src={g.src} alt={g.titleEn} className="h-full w-full object-cover" />
+                  <img src={g.src} alt={g.titleEn} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                 </div>
                 <figcaption className="p-4 space-y-1">
                   <div className="font-bold text-sm text-slate-900 dark:text-white">

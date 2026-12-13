@@ -31,6 +31,8 @@ export const NeutrinoPage: React.FC = () => {
           <img
             src="./gallery/trident-official-2.png"
             alt="海铃计划（TRIDENT）深海中微子望远镜阵列概念图"
+            loading="lazy"
+            decoding="async"
             className="w-full max-h-[520px] object-contain"
           />
         </div>
