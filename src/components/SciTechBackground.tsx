@@ -32,10 +32,13 @@ export const SciTechBackground: React.FC = () => {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     let W = window.innerWidth;
     let H = window.innerHeight;
 
@@ -102,11 +105,15 @@ export const SciTechBackground: React.FC = () => {
 
     let animId = 0;
     let t = 0;
+    let lastFrameTs = 0;
+    const FRAME_INTERVAL_MS = 33; // ~30 fps is smooth for slow ambient drift and halves CPU usage
 
-    const render = () => {
+    const render = (now: number) => {
       animId = requestAnimationFrame(render);
       if (document.hidden) return;
-      t += 0.004;
+      if (now - lastFrameTs < FRAME_INTERVAL_MS) return;
+      lastFrameTs = now;
+      t += 0.008;
 
       const isDark = themeRef.current === 'dark';
       ctx.clearRect(0, 0, W, H);
@@ -147,12 +154,14 @@ export const SciTechBackground: React.FC = () => {
 
       // 3. Particle constellation drift + mouse interaction lines
       const linkDist = 135;
+      const linkDistSq = linkDist * linkDist;
       const mouseLinkDist = 165;
+      const mouseLinkDistSq = mouseLinkDist * mouseLinkDist;
 
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
-        n.x += n.vx;
-        n.y += n.vy;
+        n.x += n.vx * 1.8;
+        n.y += n.vy * 1.8;
 
         if (n.x < 0 || n.x > W) n.vx *= -1;
         if (n.y < 0 || n.y > H) n.vy *= -1;
@@ -161,8 +170,9 @@ export const SciTechBackground: React.FC = () => {
         if (mouse.active) {
           const dx = mouse.x - n.x;
           const dy = mouse.y - n.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < mouseLinkDist && dist > 18) {
+          const distSq = dx * dx + dy * dy;
+          if (distSq < mouseLinkDistSq && distSq > 324) {
+            const dist = Math.sqrt(distSq);
             const lineAlpha = (1 - dist / mouseLinkDist) * (isDark ? 0.32 : 0.24);
             ctx.strokeStyle = isDark
               ? `rgba(56, 189, 248, ${lineAlpha})`
@@ -174,16 +184,19 @@ export const SciTechBackground: React.FC = () => {
             ctx.stroke();
 
             // Subtle drift toward cursor
-            n.x += (dx / dist) * 0.14;
-            n.y += (dy / dist) * 0.14;
+            n.x += (dx / dist) * 0.22;
+            n.y += (dy / dist) * 0.22;
           }
         }
 
-        // Pairwise constellation links
+        // Pairwise constellation links (squared-distance reject before sqrt)
         for (let j = i + 1; j < nodes.length; j++) {
           const m = nodes[j];
-          const dist = Math.hypot(n.x - m.x, n.y - m.y);
-          if (dist < linkDist) {
+          const dx = n.x - m.x;
+          const dy = n.y - m.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < linkDistSq) {
+            const dist = Math.sqrt(distSq);
             const alpha = (1 - dist / linkDist) * (isDark ? 0.16 : 0.11);
             ctx.strokeStyle = isDark
               ? `rgba(125, 211, 252, ${alpha})`
