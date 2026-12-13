@@ -1,11 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { CalendarClock, CheckCircle2, Clock, Layers, Camera, Terminal, ArrowRight, Activity } from 'lucide-react';
+import { CalendarClock, CheckCircle2, Clock, Camera, Terminal, ArrowRight, Activity } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { cshineTimeline } from '../data/timeline';
 import { galleryData } from '../data/gallery';
-import { CshineDynamicScene } from '../components/three/CshineDynamicScene';
-import { CshineExplodedView } from '../components/three/CshineExplodedView';
+import { CshineInteractiveScene } from '../components/three/CshineInteractiveScene';
 import { LazyMount } from '../components/LazyMount';
 
 export const CshinePage: React.FC = () => {
@@ -105,41 +104,22 @@ export const CshinePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. DYNAMIC 3D PARTICLE COLLISION SIMULATION */}
+      {/* 2. UNIFIED 3D INTERACTIVE SPECTROMETER (COLLISION SIM + EXPLODED INSPECTOR) */}
       <section className="space-y-4">
         <div className="flex items-center gap-2">
           <Activity className="h-5 w-5 text-slate-500 dark:text-slate-400" />
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-            {t('CSHINE+ 动态粒子打靶 3D 模拟', 'CSHINE+ Dynamic 3D Heavy-Ion Collision Simulation')}
+            {t('CSHINE+ 交互式 3D 谱仪（动态打靶模拟 & 爆炸分解视图）', 'CSHINE+ Interactive 3D Spectrometer (Collision Sim & Exploded View)')}
           </h2>
         </div>
         <p className="text-sm text-slate-600 dark:text-slate-400">
           {t(
-            '实时模拟重离子束流轰击靶核后，快中子、轻带电粒子、前角碎片与高能韧致辐射 γ 光子飞向各子探测器并触发响应的动态演化过程（支持鼠标拖拽旋转与滚轮缩放）。',
-            'Interactive real-time simulation of heavy-ion collisions with flying neutrons, light charged particles, forward fragments, and bremsstrahlung gamma-rays triggering each CSHINE+ subsystem.'
+            '一体化 3D 谱仪视图：可在“动态打靶模拟”与“爆炸分解视图”间一键切换，实时观察快中子、轻带电粒子、前角碎片与高能 γ 光子响应，悬停或点击任意子探测器即可在右侧查看参数与物理目标。',
+            'Unified 3D spectrometer canvas: switch seamlessly between live heavy-ion collision simulation and CAD exploded-view inspection. Hover or click any subsystem to inspect specs and physics goals.'
           )}
         </p>
         <LazyMount minHeight="560px">
-          <CshineDynamicScene />
-        </LazyMount>
-      </section>
-
-      {/* 3. STATIC 3D EXPLODED VIEW INSPECTOR */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-2">
-          <Layers className="h-5 w-5 text-slate-500 dark:text-slate-400" />
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-            {t('CSHINE+ 子探测器 3D 爆炸分解视图', 'CSHINE+ Interactive 3D Exploded-View Inspector')}
-          </h2>
-        </div>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
-          {t(
-            '将鼠标移动至下方 3D 模型上即可平滑展开爆炸分解视图，悬停或点击各个子探测器，右侧浮窗将实时展示其基本信息、探测功能与物理目标。',
-            'Move your mouse over the 3D spectrometer below to smoothly trigger an exploded view. Hover or click any subsystem to inspect its specs, detection principle, and physics goals.'
-          )}
-        </p>
-        <LazyMount minHeight="540px">
-          <CshineExplodedView />
+          <CshineInteractiveScene />
         </LazyMount>
       </section>
 
