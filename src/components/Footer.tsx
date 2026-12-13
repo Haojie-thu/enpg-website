@@ -4,87 +4,109 @@ import { ExternalLink, Eye, GitPullRequest, Heart, Mail, MapPin } from 'lucide-r
 import { useApp } from '../context/AppContext';
 import { EnpgLogo } from './EnpgLogo';
 
+const COUNTER_NS = 'enpg-tsinghua-site';
+const COUNTER_BASE = 'https://abacus.jasoncameron.dev';
+
 export const Footer: React.FC = () => {
   const { t } = useApp();
-  const [views, setViews] = useState<number>(() => {
-    const local = Number(localStorage.getItem('enpg-local-views') || '128');
-    return local;
+  const [views, setViews] = useState<number | null>(() => {
+    const cached = localStorage.getItem('enpg-views-v2');
+    return cached !== null && !Number.isNaN(Number(cached)) ? Number(cached) : null;
   });
-  const [likes, setLikes] = useState<number>(() => {
-    const local = Number(localStorage.getItem('enpg-local-likes') || '42');
-    return local;
+  const [likes, setLikes] = useState<number | null>(() => {
+    const cached = localStorage.getItem('enpg-likes-v2');
+    return cached !== null && !Number.isNaN(Number(cached)) ? Number(cached) : null;
   });
-  const [liked, setLiked] = useState<boolean>(() => localStorage.getItem('enpg-user-liked') === '1');
+  const [liked, setLiked] = useState<boolean>(() => localStorage.getItem('enpg-user-liked-v2') === '1');
+  const [liking, setLiking] = useState(false);
 
   useEffect(() => {
     let active = true;
-    // Increment & fetch public view counter (graceful fallback if offline)
-    const hitViews = async () => {
+
+    const syncViews = async () => {
+      const alreadyCounted = sessionStorage.getItem('enpg-viewed-session-v2') === '1';
+      const action = alreadyCounted ? 'get' : 'hit';
       try {
-        const res = await fetch('https://api.counterapi.dev/v1/enpg-tsinghua/views/up');
+        const res = await fetch(`${COUNTER_BASE}/${action}/${COUNTER_NS}/views`, {
+          cache: 'no-store',
+        });
         if (res.ok) {
           const data = await res.json();
-          if (active && typeof data.count === 'number') {
-            setViews(data.count);
-            localStorage.setItem('enpg-local-views', String(data.count));
+          if (active && typeof data.value === 'number') {
+            sessionStorage.setItem('enpg-viewed-session-v2', '1');
+            setViews(data.value);
+            localStorage.setItem('enpg-views-v2', String(data.value));
             return;
           }
-        }
-      } catch {
-        // Fallback: increment local counter once per session
-      }
-      if (!sessionStorage.getItem('enpg-viewed-session')) {
-        sessionStorage.setItem('enpg-viewed-session', '1');
-        setViews((prev) => {
-          const next = prev + 1;
-          localStorage.setItem('enpg-local-views', String(next));
-          return next;
-        });
-      }
-    };
-
-    const fetchLikes = async () => {
-      try {
-        const res = await fetch('https://api.counterapi.dev/v1/enpg-tsinghua/likes');
-        if (res.ok) {
-          const data = await res.json();
-          if (active && typeof data.count === 'number') {
-            setLikes(data.count);
-            localStorage.setItem('enpg-local-likes', String(data.count));
+        } else if (res.status === 404 && alreadyCounted) {
+          const hitRes = await fetch(`${COUNTER_BASE}/hit/${COUNTER_NS}/views`, { cache: 'no-store' });
+          if (hitRes.ok) {
+            const data = await hitRes.json();
+            if (active && typeof data.value === 'number') {
+              setViews(data.value);
+              localStorage.setItem('enpg-views-v2', String(data.value));
+            }
           }
         }
       } catch {
-        // Keep local fallback
+        // Keep cached value if offline
       }
     };
 
-    hitViews();
-    fetchLikes();
+    const syncLikes = async () => {
+      try {
+        const res = await fetch(`${COUNTER_BASE}/get/${COUNTER_NS}/likes`, {
+          cache: 'no-store',
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (active && typeof data.value === 'number') {
+            setLikes(data.value);
+            localStorage.setItem('enpg-likes-v2', String(data.value));
+          }
+        } else if (res.status === 404 && active) {
+          setLikes(0);
+          localStorage.setItem('enpg-likes-v2', '0');
+        }
+      } catch {
+        // Keep cached value if offline
+      }
+    };
+
+    syncViews();
+    syncLikes();
     return () => {
       active = false;
     };
   }, []);
 
   const handleLike = async () => {
-    if (liked) return;
+    if (liked || liking) return;
+    setLiking(true);
+    const prevLikes = likes ?? 0;
     setLiked(true);
-    localStorage.setItem('enpg-user-liked', '1');
-    setLikes((prev) => {
-      const next = prev + 1;
-      localStorage.setItem('enpg-local-likes', String(next));
-      return next;
-    });
+    setLikes(prevLikes + 1);
     try {
-      const res = await fetch('https://api.counterapi.dev/v1/enpg-tsinghua/likes/up');
+      const res = await fetch(`${COUNTER_BASE}/hit/${COUNTER_NS}/likes`, {
+        cache: 'no-store',
+      });
       if (res.ok) {
         const data = await res.json();
-        if (typeof data.count === 'number') {
-          setLikes(data.count);
-          localStorage.setItem('enpg-local-likes', String(data.count));
+        if (typeof data.value === 'number') {
+          setLikes(data.value);
+          localStorage.setItem('enpg-likes-v2', String(data.value));
+          localStorage.setItem('enpg-user-liked-v2', '1');
+          return;
         }
       }
+      // Revert if server rejected request so user can retry
+      setLiked(false);
+      setLikes(prevLikes);
     } catch {
-      // Local increment already applied
+      setLiked(false);
+      setLikes(prevLikes);
+    } finally {
+      setLiking(false);
     }
   };
 
@@ -176,11 +198,14 @@ export const Footer: React.FC = () => {
             >
               <Eye className="h-3.5 w-3.5 text-slate-500" />
               <span>{t('浏览', 'Views')}</span>
-              <span className="font-bold text-slate-900 dark:text-white">{views.toLocaleString()}</span>
+              <span className="font-bold text-slate-900 dark:text-white">
+                {views !== null ? views.toLocaleString() : '—'}
+              </span>
             </div>
 
             <button
               onClick={handleLike}
+              disabled={liked || liking}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors ${
                 liked
                   ? 'border-[#660874] bg-[#660874]/10 text-[#660874] dark:border-slate-500 dark:bg-slate-800 dark:text-white cursor-default'
@@ -190,7 +215,7 @@ export const Footer: React.FC = () => {
             >
               <Heart className={`h-3.5 w-3.5 ${liked ? 'fill-current' : ''}`} />
               <span>{liked ? t('已赞', 'Liked') : t('点赞', 'Like')}</span>
-              <span className="font-bold">{likes.toLocaleString()}</span>
+              <span className="font-bold">{likes !== null ? likes.toLocaleString() : '—'}</span>
             </button>
           </div>
         </div>
