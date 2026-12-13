@@ -27,9 +27,12 @@ export const ALUMNI_KIND_LABEL: Record<AlumniBodyKind, { zh: string; en: string 
   comet: { zh: '深空彗星 · 已毕业校友', en: 'Deep-Space Comet · Alumni' },
 };
 
+// Fast pure-integer 2D hash (avoids slow Math.sin per octave/pixel)
 function hash2d(x: number, y: number, seed: number): number {
-  const n = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453123;
-  return n - Math.floor(n);
+  let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(seed | 0, 1442695041)) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  h = h ^ (h >>> 16);
+  return (h >>> 0) / 4294967296;
 }
 
 function smoothNoise(x: number, y: number, seed: number): number {
@@ -61,19 +64,6 @@ function fbm(x: number, y: number, seed: number, octaves = 5): number {
 function hexToRgb(hex: string): [number, number, number] {
   const n = parseInt(hex.replace('#', ''), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
-
-function lerpColor(
-  c1: [number, number, number],
-  c2: [number, number, number],
-  t: number
-): [number, number, number] {
-  const k = Math.max(0, Math.min(1, t));
-  return [
-    Math.round(c1[0] + (c2[0] - c1[0]) * k),
-    Math.round(c1[1] + (c2[1] - c1[1]) * k),
-    Math.round(c1[2] + (c2[2] - c1[2]) * k),
-  ];
 }
 
 export function createGlowSpriteTexture(
@@ -192,44 +182,55 @@ export function createRealisticPlanetMaps(
   palette: [string, string, string, string],
   seed: number
 ): { map: THREE.CanvasTexture; bumpMap: THREE.CanvasTexture } {
-  const w = 512;
-  const h = 256;
+  const w = 256;
+  const h = 128;
   const albedoCanvas = document.createElement('canvas');
   albedoCanvas.width = w;
   albedoCanvas.height = h;
   const aCtx = albedoCanvas.getContext('2d')!;
   const aImg = aCtx.createImageData(w, h);
+  const aData = aImg.data;
 
   const bumpCanvas = document.createElement('canvas');
   bumpCanvas.width = w;
   bumpCanvas.height = h;
   const bCtx = bumpCanvas.getContext('2d')!;
   const bImg = bCtx.createImageData(w, h);
+  const bData = bImg.data;
 
   const c0 = hexToRgb(palette[0]);
   const c1 = hexToRgb(palette[1]);
   const c2 = hexToRgb(palette[2]);
   const c3 = hexToRgb(palette[3]);
 
+  // Precompute longitude trig once (eliminates 65k Math.cos/Math.sin calls per planet)
+  const cosTable = new Float32Array(w);
+  const sinTable = new Float32Array(w);
+  for (let x = 0; x < w; x++) {
+    const u = (x / w) * Math.PI * 2;
+    cosTable[x] = Math.cos(u) * 2.1;
+    sinTable[x] = Math.sin(u) * 2.1;
+  }
+
   for (let y = 0; y < h; y++) {
     const v = y / h;
     const lat = Math.abs(v - 0.5) * 2;
+    const rowOff = y * w;
     for (let x = 0; x < w; x++) {
-      const u = (x / w) * Math.PI * 2;
-      const cx = Math.cos(u) * 2.1;
-      const sx = Math.sin(u) * 2.1;
+      const cx = cosTable[x];
+      const sx = sinTable[x];
       let val = 0.5;
       let elev = 0.5;
 
       if (kind === 'gas') {
-        const warp = fbm(cx * 1.1 + 3.1, sx * 1.1 + v * 7.2, seed, 5);
-        const micro = fbm(cx * 3.4 + 9.2, sx * 3.4 + v * 16.0, seed + 41, 4);
+        const warp = fbm(cx * 1.1 + 3.1, sx * 1.1 + v * 7.2, seed, 3);
+        const micro = fbm(cx * 3.4 + 9.2, sx * 3.4 + v * 16.0, seed + 41, 2);
         const jet = Math.sin((v * 14 + warp * 1.8) * Math.PI) * 0.5 + 0.5;
         val = jet * 0.65 + warp * 0.22 + micro * 0.13;
         elev = val * 0.4 + 0.3;
       } else if (kind === 'terrestrial') {
-        const cont = fbm(cx * 1.3 + 2.0, sx * 1.3 + v * 4.4, seed, 5);
-        const detail = fbm(cx * 4.5 + 7.4, sx * 4.5 + v * 11.0, seed + 29, 4);
+        const cont = fbm(cx * 1.3 + 2.0, sx * 1.3 + v * 4.4, seed, 3);
+        const detail = fbm(cx * 4.5 + 7.4, sx * 4.5 + v * 11.0, seed + 29, 2);
         const hVal = cont * 0.78 + detail * 0.22;
         if (lat > 0.84 + (detail - 0.5) * 0.12) {
           val = 0.96;
@@ -239,33 +240,46 @@ export function createRealisticPlanetMaps(
           elev = hVal > 0.48 ? 0.5 + (hVal - 0.48) * 1.4 : 0.25;
         }
       } else if (kind === 'ice') {
-        const ridge = Math.abs(fbm(cx * 2.0 + 4.3, sx * 2.0 + v * 6.2, seed, 5) - 0.5) * 2;
-        const frost = fbm(cx * 4.2 + 12.1, sx * 4.2 + v * 10.4, seed + 57, 4);
+        const ridge = Math.abs(fbm(cx * 2.0 + 4.3, sx * 2.0 + v * 6.2, seed, 3) - 0.5) * 2;
+        const frost = fbm(cx * 4.2 + 12.1, sx * 4.2 + v * 10.4, seed + 57, 2);
         val = (1 - ridge) * 0.65 + frost * 0.35;
         elev = ridge * 0.8 + frost * 0.2;
       } else {
-        const base = fbm(cx * 1.8 + 5.1, sx * 1.8 + v * 5.2, seed, 5);
-        const crater = fbm(cx * 5.6 + 13.7, sx * 5.6 + v * 13.0, seed + 73, 4);
+        const base = fbm(cx * 1.8 + 5.1, sx * 1.8 + v * 5.2, seed, 3);
+        const crater = fbm(cx * 5.6 + 13.7, sx * 5.6 + v * 13.0, seed + 73, 2);
         val = base * 0.7 + crater * 0.3;
         elev = Math.min(1, Math.max(0, base * 0.55 + crater * 0.45));
       }
 
-      let rgb: [number, number, number];
-      if (val < 0.33) rgb = lerpColor(c0, c1, val / 0.33);
-      else if (val < 0.66) rgb = lerpColor(c1, c2, (val - 0.33) / 0.33);
-      else rgb = lerpColor(c2, c3, (val - 0.66) / 0.34);
+      // Inline color lerp (zero per-pixel array allocations)
+      let pA = c0;
+      let pB = c1;
+      let k = 0;
+      if (val < 0.33) {
+        pA = c0;
+        pB = c1;
+        k = val <= 0 ? 0 : val / 0.33;
+      } else if (val < 0.66) {
+        pA = c1;
+        pB = c2;
+        k = (val - 0.33) / 0.33;
+      } else {
+        pA = c2;
+        pB = c3;
+        k = val >= 1 ? 1 : (val - 0.66) / 0.34;
+      }
 
-      const idx = (y * w + x) * 4;
-      aImg.data[idx] = rgb[0];
-      aImg.data[idx + 1] = rgb[1];
-      aImg.data[idx + 2] = rgb[2];
-      aImg.data[idx + 3] = 255;
+      const idx = (rowOff + x) * 4;
+      aData[idx] = (pA[0] + (pB[0] - pA[0]) * k + 0.5) | 0;
+      aData[idx + 1] = (pA[1] + (pB[1] - pA[1]) * k + 0.5) | 0;
+      aData[idx + 2] = (pA[2] + (pB[2] - pA[2]) * k + 0.5) | 0;
+      aData[idx + 3] = 255;
 
-      const bByte = Math.round(Math.max(0, Math.min(1, elev)) * 255);
-      bImg.data[idx] = bByte;
-      bImg.data[idx + 1] = bByte;
-      bImg.data[idx + 2] = bByte;
-      bImg.data[idx + 3] = 255;
+      const bByte = elev <= 0 ? 0 : elev >= 1 ? 255 : (elev * 255 + 0.5) | 0;
+      bData[idx] = bByte;
+      bData[idx + 1] = bByte;
+      bData[idx + 2] = bByte;
+      bData[idx + 3] = 255;
     }
   }
 
@@ -301,42 +315,44 @@ export function createRingTexture(tintHex: string): THREE.CanvasTexture {
 }
 
 export function createAccretionDiskTexture(): THREE.CanvasTexture {
-  const size = 512;
+  const size = 256;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d')!;
   const half = size / 2;
   const img = ctx.createImageData(size, size);
+  const data = img.data;
 
   const cHot = hexToRgb('#fffbeb');
   const cGold = hexToRgb('#fb923c');
   const cDeep = hexToRgb('#7c2d12');
 
   for (let y = 0; y < size; y++) {
+    const dy = (y - half) / half;
+    const rowOff = y * size;
     for (let x = 0; x < size; x++) {
       const dx = (x - half) / half;
-      const dy = (y - half) / half;
-      const dist = Math.hypot(dx, dy);
-      const idx = (y * size + x) * 4;
-      if (dist < 0.33 || dist > 0.98) {
-        img.data[idx + 3] = 0;
+      const distSq = dx * dx + dy * dy;
+      const idx = (rowOff + x) * 4;
+      if (distSq < 0.1089 || distSq > 0.9604) {
+        data[idx + 3] = 0;
         continue;
       }
+      const dist = Math.sqrt(distSq);
       const norm = (dist - 0.33) / 0.65;
       const angle = Math.atan2(dy, dx);
       const swirl1 = Math.sin(angle * 4 + dist * 26) * 0.5 + 0.5;
       const swirl2 = Math.sin(angle * 11 - dist * 42) * 0.5 + 0.5;
       const intensity = (1 - norm) * (0.6 + swirl1 * 0.25 + swirl2 * 0.2);
-      const rgb =
-        norm < 0.32
-          ? lerpColor(cHot, cGold, norm / 0.32)
-          : lerpColor(cGold, cDeep, (norm - 0.32) / 0.68);
+      const pA = norm < 0.32 ? cHot : cGold;
+      const pB = norm < 0.32 ? cGold : cDeep;
+      const k = norm < 0.32 ? norm / 0.32 : (norm - 0.32) / 0.68;
       const alpha = Math.pow(Math.sin(norm * Math.PI), 0.7) * Math.min(1, intensity * 1.4);
-      img.data[idx] = rgb[0];
-      img.data[idx + 1] = rgb[1];
-      img.data[idx + 2] = rgb[2];
-      img.data[idx + 3] = Math.round(Math.max(0, Math.min(1, alpha)) * 255);
+      data[idx] = (pA[0] + (pB[0] - pA[0]) * k + 0.5) | 0;
+      data[idx + 1] = (pA[1] + (pB[1] - pA[1]) * k + 0.5) | 0;
+      data[idx + 2] = (pA[2] + (pB[2] - pA[2]) * k + 0.5) | 0;
+      data[idx + 3] = alpha <= 0 ? 0 : alpha >= 1 ? 255 : (alpha * 255 + 0.5) | 0;
     }
   }
   ctx.putImageData(img, 0, 0);

@@ -545,6 +545,13 @@ export const ResearchGalaxyMap: React.FC = () => {
     const alumniSingleIdx = new Map<ResearchDomainId, number>();
     const alumniCrossIdx = new Map<string, number>();
 
+    const pendingPlanetTextures: {
+      mat: THREE.MeshStandardMaterial;
+      kind: 'gas' | 'terrestrial' | 'ice' | 'desert';
+      palette: [string, string, string, string];
+      seed: number;
+    }[] = [];
+
     membersData.forEach((m, mIdx) => {
       if (!m.projects || m.projects.length === 0) return;
       const isCoreStar = m.id === 'wang-yijie';
@@ -691,10 +698,8 @@ export const ResearchGalaxyMap: React.FC = () => {
           hitMesh.userData.target = { type: 'planet', id: m.id } as SelectionTarget;
           group.add(hitMesh);
         } else {
-          const { map, bumpMap } = createRealisticPlanetMaps(cfg.kind, cfg.palette, cfg.seed);
           bodyMat = new THREE.MeshStandardMaterial({
-            map,
-            bumpMap,
+            color: new THREE.Color(cfg.palette[2]),
             bumpScale: cfg.kind === 'gas' ? 0.015 : 0.085,
             roughness: cfg.kind === 'gas' ? 0.65 : cfg.kind === 'ice' ? 0.42 : 0.78,
             metalness: 0.06,
@@ -703,13 +708,19 @@ export const ResearchGalaxyMap: React.FC = () => {
             transparent: true,
             opacity: 1,
           });
-          const pMesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 40, 40), bodyMat);
+          pendingPlanetTextures.push({
+            mat: bodyMat,
+            kind: cfg.kind,
+            palette: cfg.palette,
+            seed: cfg.seed,
+          });
+          const pMesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 28, 28), bodyMat);
           pMesh.userData.target = { type: 'planet', id: m.id } as SelectionTarget;
           group.add(pMesh);
           hitMesh = pMesh;
 
           atmoMat = createAtmosphereMaterial(cfg.atmoColor);
-          group.add(new THREE.Mesh(new THREE.SphereGeometry(radius * 1.15, 32, 32), atmoMat));
+          group.add(new THREE.Mesh(new THREE.SphereGeometry(radius * 1.15, 24, 24), atmoMat));
 
           if (cfg.ringColor) {
             const rGeo = new THREE.RingGeometry(radius * 1.38, radius * 2.25, 72);
@@ -988,6 +999,15 @@ export const ResearchGalaxyMap: React.FC = () => {
     const animate = (now: number) => {
       animId = requestAnimationFrame(animate);
       if (!isVisible || document.hidden) return;
+      // Hydrate 1 procedural planet texture per frame so mounting People page never freezes the UI
+      if (pendingPlanetTextures.length > 0) {
+        const job = pendingPlanetTextures.shift()!;
+        const { map, bumpMap } = createRealisticPlanetMaps(job.kind, job.palette, job.seed);
+        job.mat.color.setHex(0xffffff);
+        job.mat.map = map;
+        job.mat.bumpMap = bumpMap;
+        job.mat.needsUpdate = true;
+      }
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
       const tSec = now * 0.001;
