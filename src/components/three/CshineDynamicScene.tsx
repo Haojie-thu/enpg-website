@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { Play, Pause, RotateCcw, Eye, Sparkles, Compass } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { FullscreenButton } from '../FullscreenButton';
+import { createEdgedMeshHelper, disposeObject3D, observeSceneViewport } from './threeUtils';
 
 export const CshineDynamicScene: React.FC = () => {
   const { theme, t } = useApp();
@@ -77,12 +78,7 @@ export const CshineDynamicScene: React.FC = () => {
     const edgeMatDark = new THREE.LineBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.65 });
     const edgeMatLight = new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.5 });
 
-    function addWithEdges(parent: THREE.Object3D, geo: THREE.BufferGeometry, mat: THREE.Material, eMat = edgeMatDark) {
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), eMat));
-      parent.add(mesh);
-      return mesh;
-    }
+    const { addWithEdges, disposeEdges } = createEdgedMeshHelper(edgeMatDark);
 
     // 1. Beamline & Target
     const beamLine = new THREE.Mesh(
@@ -529,13 +525,11 @@ export const CshineDynamicScene: React.FC = () => {
     let animId = 0;
     let lastTime = performance.now();
     let isVisible = true;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
-      },
-      { rootMargin: '120px' }
-    );
-    observer.observe(mount);
+    const scratchPos = new THREE.Vector3();
+    const stopViewport = observeSceneViewport(mount, camera, renderer, (v) => {
+      isVisible = v;
+      if (v) lastTime = performance.now();
+    });
 
     const animate = (now: number) => {
       animId = requestAnimationFrame(animate);
@@ -565,13 +559,13 @@ export const CshineDynamicScene: React.FC = () => {
 
           for (const p of flying) {
             const frac = Math.min(1, tPost / p.hitTime);
-            const curPos = p.targetPos.clone().multiplyScalar(frac);
+            scratchPos.copy(p.targetPos).multiplyScalar(frac);
             p.mesh.visible = true;
-            p.mesh.position.copy(curPos);
+            p.mesh.position.copy(scratchPos);
             p.line.visible = true;
             const posAttr = p.line.geometry.getAttribute('position') as THREE.BufferAttribute;
             posAttr.setXYZ(0, 0, 0, 0);
-            posAttr.setXYZ(1, curPos.x, curPos.y, curPos.z);
+            posAttr.setXYZ(1, scratchPos.x, scratchPos.y, scratchPos.z);
             posAttr.needsUpdate = true;
 
             if (frac >= 1 && !p.hitTriggered) {
@@ -597,19 +591,13 @@ export const CshineDynamicScene: React.FC = () => {
     };
     animId = requestAnimationFrame(animate);
 
-    const onResize = () => {
-      if (!mount) return;
-      camera.aspect = mount.clientWidth / mount.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(mount.clientWidth, mount.clientHeight);
-    };
-    window.addEventListener('resize', onResize);
-
     return () => {
-      observer.disconnect();
+      stopViewport();
       cancelAnimationFrame(animId);
-      window.removeEventListener('resize', onResize);
+      clearFx();
       controls.dispose();
+      disposeEdges();
+      disposeObject3D(scene);
       renderer.dispose();
       if (renderer.domElement.parentNode === mount) {
         mount.removeChild(renderer.domElement);

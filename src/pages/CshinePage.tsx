@@ -6,6 +6,7 @@ import { cshineTimeline } from '../data/timeline';
 import { galleryData } from '../data/gallery';
 import { CshineDynamicScene } from '../components/three/CshineDynamicScene';
 import { CshineExplodedView } from '../components/three/CshineExplodedView';
+import { LazyMount } from '../components/LazyMount';
 
 export const CshinePage: React.FC = () => {
   const { lang, t } = useApp();
@@ -118,7 +119,9 @@ export const CshinePage: React.FC = () => {
             'Interactive real-time simulation of heavy-ion collisions with flying neutrons, light charged particles, forward fragments, and bremsstrahlung gamma-rays triggering each CSHINE+ subsystem.'
           )}
         </p>
-        <CshineDynamicScene />
+        <LazyMount minHeight="560px">
+          <CshineDynamicScene />
+        </LazyMount>
       </section>
 
       {/* 3. STATIC 3D EXPLODED VIEW INSPECTOR */}
@@ -135,7 +138,9 @@ export const CshinePage: React.FC = () => {
             'Move your mouse over the 3D spectrometer below to smoothly trigger an exploded view. Hover or click any subsystem to inspect its specs, detection principle, and physics goals.'
           )}
         </p>
-        <CshineExplodedView />
+        <LazyMount minHeight="540px">
+          <CshineExplodedView />
+        </LazyMount>
       </section>
 
       {/* 4. CSHINE FIELD & SUBSYSTEM GALLERY */}

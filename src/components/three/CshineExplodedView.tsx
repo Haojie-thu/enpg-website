@@ -5,6 +5,7 @@ import { Expand, Minimize2, Info, MousePointerClick, RotateCcw } from 'lucide-re
 import { useApp } from '../../context/AppContext';
 import { FullscreenButton } from '../FullscreenButton';
 import { CSHINE_SUBSYSTEMS, SubsystemKey } from '../../data/cshineSubsystems';
+import { createEdgedMeshHelper, disposeObject3D, observeSceneViewport } from './threeUtils';
 
 export type { SubsystemKey };
 
@@ -21,18 +22,22 @@ export const CshineExplodedView: React.FC = () => {
   const activeKeyRef = useRef<SubsystemKey>('gnw');
   const sceneRef = useRef<THREE.Scene | null>(null);
   const resetCamRef = useRef<(() => void) | null>(null);
+  const wakeRenderRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     explodedRef.current = exploded || isHoveredCanvas;
+    wakeRenderRef.current?.();
   }, [exploded, isHoveredCanvas]);
 
   useEffect(() => {
     activeKeyRef.current = activeKey;
+    wakeRenderRef.current?.();
   }, [activeKey]);
 
   useEffect(() => {
     if (sceneRef.current) {
       sceneRef.current.background = new THREE.Color(theme === 'dark' ? 0x060b18 : 0xf1f5f9);
+      wakeRenderRef.current?.();
     }
   }, [theme]);
 
@@ -94,17 +99,7 @@ export const CshineExplodedView: React.FC = () => {
     const edgeDark = new THREE.LineBasicMaterial({ color: 0x1e293b, transparent: true, opacity: 0.55 });
     const edgeSteel = new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.45 });
 
-    function addEdgedMesh(
-      parent: THREE.Object3D,
-      geo: THREE.BufferGeometry,
-      mat: THREE.Material,
-      eMat: THREE.LineBasicMaterial = edgeDark
-    ) {
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), eMat));
-      parent.add(mesh);
-      return mesh;
-    }
+    const { addWithEdges: addEdgedMesh, disposeEdges } = createEdgedMeshHelper(edgeDark);
 
     interface ExplodableGroup {
       key: SubsystemKey;
@@ -573,16 +568,33 @@ export const CshineExplodedView: React.FC = () => {
 
     registerPart('hega', hegaGroup, new THREE.Vector3(5.2, 1.8, -1.8), new THREE.Vector3(0, 0, 0), 0xf97316);
 
-    // Raycaster for hover & click
+    // Raycaster for hover & click (pre-flattened mesh list + throttled pointermove)
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2(-10, -10);
+    const allMeshes = parts.flatMap((p) => p.meshes);
+    let lastPickTs = 0;
+
+    let explodeFactor = 0;
+    let animId = 0;
+    let isVisible = true;
+    let needsRender = true;
+
+    const wakeRender = () => {
+      needsRender = true;
+    };
+    wakeRenderRef.current = wakeRender;
+
+    const onControlChange = () => {
+      needsRender = true;
+    };
+    controls.addEventListener('change', onControlChange);
 
     const pickSubsystem = (e: PointerEvent) => {
       const rect = renderer.domElement.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return undefined;
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
-      const allMeshes = parts.flatMap((p) => p.meshes);
       const hits = raycaster.intersectObjects(allMeshes, false);
       if (hits.length > 0) {
         return hits[0].object.userData.subsystem as SubsystemKey | undefined;
@@ -591,35 +603,43 @@ export const CshineExplodedView: React.FC = () => {
     };
 
     const onPointerMove = (e: PointerEvent) => {
+      const now = performance.now();
+      if (now - lastPickTs < 32) return;
+      lastPickTs = now;
       const key = pickSubsystem(e);
       if (key) {
-        hoveredKeyRef.current = key;
-        setActiveKey(key);
+        if (hoveredKeyRef.current !== key) {
+          hoveredKeyRef.current = key;
+          needsRender = true;
+        }
+        if (activeKeyRef.current !== key) {
+          setActiveKey(key);
+        }
         renderer.domElement.style.cursor = 'pointer';
       } else {
-        hoveredKeyRef.current = null;
+        if (hoveredKeyRef.current !== null) {
+          hoveredKeyRef.current = null;
+          needsRender = true;
+        }
         renderer.domElement.style.cursor = 'grab';
       }
     };
 
-    renderer.domElement.addEventListener('pointermove', onPointerMove);
+    renderer.domElement.addEventListener('pointermove', onPointerMove, { passive: true });
 
-    let explodeFactor = 0;
-    let animId = 0;
-    let isVisible = true;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
-      },
-      { rootMargin: '120px' }
-    );
-    observer.observe(mount);
+    const stopViewport = observeSceneViewport(mount, camera, renderer, (v) => {
+      isVisible = v;
+      if (v) needsRender = true;
+    });
 
     const animate = () => {
       animId = requestAnimationFrame(animate);
       if (!isVisible) return;
+
       const targetFactor = explodedRef.current ? 1 : 0;
-      explodeFactor += (targetFactor - explodeFactor) * 0.08;
+      const factorDiff = targetFactor - explodeFactor;
+      let stillAnimating = Math.abs(factorDiff) > 0.0005;
+      explodeFactor = stillAnimating ? explodeFactor + factorDiff * 0.08 : targetFactor;
 
       const focusKey = hoveredKeyRef.current || (explodedRef.current ? activeKeyRef.current : null);
 
@@ -630,29 +650,33 @@ export const CshineExplodedView: React.FC = () => {
         const isFocused = focusKey === p.key;
         for (const item of p.highlightMats) {
           const targetEmissive = isFocused ? Math.max(0.55, item.baseEmissive * 3.2) : item.baseEmissive;
-          item.mat.emissiveIntensity += (targetEmissive - item.mat.emissiveIntensity) * 0.14;
+          const emDiff = targetEmissive - item.mat.emissiveIntensity;
+          if (Math.abs(emDiff) > 0.001) {
+            item.mat.emissiveIntensity += emDiff * 0.14;
+            stillAnimating = true;
+          } else {
+            item.mat.emissiveIntensity = targetEmissive;
+          }
         }
       }
 
-      controls.update();
-      renderer.render(scene, camera);
+      const controlsChanged = controls.update();
+      if (needsRender || stillAnimating || controlsChanged) {
+        renderer.render(scene, camera);
+        needsRender = false;
+      }
     };
     animId = requestAnimationFrame(animate);
 
-    const onResize = () => {
-      if (!mount) return;
-      camera.aspect = mount.clientWidth / mount.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(mount.clientWidth, mount.clientHeight);
-    };
-    window.addEventListener('resize', onResize);
-
     return () => {
-      observer.disconnect();
+      stopViewport();
       cancelAnimationFrame(animId);
-      window.removeEventListener('resize', onResize);
+      controls.removeEventListener('change', onControlChange);
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
+      wakeRenderRef.current = null;
       controls.dispose();
+      disposeEdges();
+      disposeObject3D(scene);
       renderer.dispose();
       if (renderer.domElement.parentNode === mount) {
         mount.removeChild(renderer.domElement);
