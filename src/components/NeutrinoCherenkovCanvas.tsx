@@ -39,6 +39,15 @@ export const NeutrinoCherenkovCanvas: React.FC = () => {
     let H = 440;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
+    let bgGradient: CanvasGradient | null = null;
+    const rebuildGradient = () => {
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#04122b');
+      bg.addColorStop(0.55, '#030b1c');
+      bg.addColorStop(1, '#020612');
+      bgGradient = bg;
+    };
+
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       W = Math.max(320, rect.width);
@@ -46,6 +55,7 @@ export const NeutrinoCherenkovCanvas: React.FC = () => {
       canvas.width = W * dpr;
       canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      rebuildGradient();
       buildDoms();
     };
 
@@ -132,36 +142,40 @@ export const NeutrinoCherenkovCanvas: React.FC = () => {
 
     let animId = 0;
     let last = performance.now();
+    let isVisible = true;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible) last = performance.now();
+      },
+      { rootMargin: '120px' }
+    );
+    observer.observe(canvas);
 
     const render = (now: number) => {
       animId = requestAnimationFrame(render);
+      if (!isVisible || document.hidden) return;
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       evt.t += dt;
 
-      // 1. Deep-sea sapphire sci-fi gradient background
-      const bg = ctx.createLinearGradient(0, 0, 0, H);
-      bg.addColorStop(0, '#04122b');
-      bg.addColorStop(0.55, '#030b1c');
-      bg.addColorStop(1, '#020612');
-      ctx.fillStyle = bg;
+      // 1. Deep-sea sapphire sci-fi gradient background (cached on resize)
+      ctx.fillStyle = bgGradient ?? '#030b1c';
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle holographic sonar grid
+      // Subtle holographic sonar grid (batched into a single draw call)
       ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
       ctx.lineWidth = 1;
+      ctx.beginPath();
       for (let gx = 0; gx < W; gx += 48) {
-        ctx.beginPath();
         ctx.moveTo(gx, 0);
         ctx.lineTo(gx, H);
-        ctx.stroke();
       }
       for (let gy = 0; gy < H; gy += 48) {
-        ctx.beginPath();
         ctx.moveTo(0, gy);
         ctx.lineTo(W, gy);
-        ctx.stroke();
       }
+      ctx.stroke();
 
       // 2. Floating deep-sea particles
       for (const p of dust) {
@@ -381,6 +395,7 @@ export const NeutrinoCherenkovCanvas: React.FC = () => {
 
     animId = requestAnimationFrame(render);
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', resize);
     };
