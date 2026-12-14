@@ -1,10 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { CalendarClock, CheckCircle2, Clock, Camera, Terminal, ArrowRight, Activity } from 'lucide-react';
+import { CalendarClock, CheckCircle2, Clock, Camera, Terminal, ArrowRight, Activity, Layers } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { cshineTimeline } from '../data/timeline';
 import { galleryData } from '../data/gallery';
 import { CshineInteractiveScene } from '../components/three/CshineInteractiveScene';
+import { Ssd3DModel } from '../components/three/Ssd3DModel';
 import { LazyMount } from '../components/LazyMount';
 
 export const CshinePage: React.FC = () => {
@@ -120,6 +121,25 @@ export const CshinePage: React.FC = () => {
         </p>
         <LazyMount minHeight="560px">
           <CshineInteractiveScene />
+        </LazyMount>
+      </section>
+
+      {/* 3. SINGLE SSD TELESCOPE (SSDT) 3D LAYERED SCHEMATIC */}
+      <section className="space-y-4">
+        <div className="flex items-center gap-2">
+          <Layers className="h-5 w-5 text-slate-500 dark:text-slate-400" />
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+            {t('单个硅条望远镜（SSDT）3D 分层示意图', 'Single SSD Telescope (SSDT) 3D Layered Schematic')}
+          </h2>
+        </div>
+        <p className="text-sm text-slate-600 dark:text-slate-400">
+          {t(
+            '依据 CSHINE 2024 硅条望远镜机械图纸构建的单套 SSDT 精细内部结构：精密铝合金屏蔽外壳、L1 单面硅条（16 条）、L2 双面正交硅条（16×16 像素）、L3 3×3 CsI(Tl) 闪烁晶体阵列、后端 3×3 光电二极管（PD）读出板及可选配前置梯形屏栅电离室。支持自由旋转、合拢或爆炸展开查看各层细节。',
+            'Detailed 3D breakdown of a single CSHINE 2024 SSDT unit: anodized aluminum shielding housing, L1 16-strip SSSD, L2 16×16 orthogonal DSSD, L3 3×3 CsI(Tl) crystal hodoscope, rear 3×3 photodiode readout PCB, and optional front trapezoidal ionization chamber.'
+          )}
+        </p>
+        <LazyMount minHeight="500px">
+          <Ssd3DModel />
         </LazyMount>
       </section>
 
