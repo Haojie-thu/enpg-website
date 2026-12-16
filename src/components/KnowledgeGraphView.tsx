@@ -131,10 +131,10 @@ function compute2DTreeLayout(): {
   let minY = Infinity;
   let maxY = -Infinity;
 
-  // Group non-paper concept nodes by natural topological depth
+// Group visible non-paper concept nodes by natural topological depth
   const byDepth = new Map<number, KnowledgeNodeData[]>();
   for (const n of knowledgeNodes) {
-    if (n.category === 'paper') continue;
+    if (n.category === 'paper' || n.hiddenByDefault) continue;
     const d = DEPTH_MAP.get(n.id) ?? 0;
     if (!byDepth.has(d)) byDepth.set(d, []);
     byDepth.get(d)!.push(n);
@@ -194,6 +194,24 @@ function compute2DTreeLayout(): {
     if (y < minY) minY = y;
     if (y > maxY) maxY = y;
   });
+
+  // Anchor hiddenByDefault nodes right beneath their primary child so they emerge organically on click
+  for (const n of knowledgeNodes) {
+    if (!n.hiddenByDefault) continue;
+    const out = OUT_EDGES.get(n.id) || [];
+    let anchorPos: NodePos | undefined;
+    for (const e of out) {
+      if (positions.has(e.target)) {
+        anchorPos = positions.get(e.target);
+        break;
+      }
+    }
+    if (anchorPos) {
+      positions.set(n.id, { x: anchorPos.x, y: anchorPos.y + 42, r: 8.2 });
+    } else {
+      positions.set(n.id, { x: 0, y: originY - 160, r: 8.2 });
+    }
+  }
 
   return {
     positions,
@@ -500,6 +518,7 @@ export const KnowledgeGraphView: React.FC = () => {
 
   const [selectedId, setSelectedId] = useState<string | null>('paper-prl-2025-nn');
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [hoverPos, setHoverPos] = useState<{ x: number; y: number } | null>(null);
   const [mode, setMode] = useState<TraversalMode>('ancestors');
   const [trackFilter, setTrackFilter] = useState<'all' | KnowledgeTrack>('all');
   const [highlightPapersOnly, setHighlightPapersOnly] = useState(false);
@@ -635,11 +654,12 @@ export const KnowledgeGraphView: React.FC = () => {
     [flyToNodes, mode]
   );
 
-  // Initial mount: show the complete majestic Fan Canopy Tree first so user appreciates the narrow-root, wide-crown aesthetics
+  // Initial mount: show the complete majestic Fan Canopy Tree (excluding hidden latent nodes)
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setSelectedId(null);
-      flyToNodes(knowledgeNodes.map((n) => n.id), 0.72, LAYOUT.positions);
+      const visibleIds = knowledgeNodes.filter((n) => !n.hiddenByDefault).map((n) => n.id);
+      flyToNodes(visibleIds, 0.72, LAYOUT.positions);
     }, 80);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -658,7 +678,8 @@ export const KnowledgeGraphView: React.FC = () => {
       targetPosRef.current = nextTargets;
       flyToNodes(paperIds, 1.05, nextTargets);
     } else {
-      flyToNodes(knowledgeNodes.map((n) => n.id), 0.72, LAYOUT.positions);
+      const visibleIds = knowledgeNodes.filter((n) => !n.hiddenByDefault).map((n) => n.id);
+      flyToNodes(visibleIds, 0.72, LAYOUT.positions);
     }
   };
 
@@ -667,7 +688,8 @@ export const KnowledgeGraphView: React.FC = () => {
     setHighlightPapersOnly(false);
     setActiveProbeIds(null);
     setTrackFilter('all');
-    flyToNodes(knowledgeNodes.map((n) => n.id), 0.72, LAYOUT.positions);
+    const visibleIds = knowledgeNodes.filter((n) => !n.hiddenByDefault).map((n) => n.id);
+    flyToNodes(visibleIds, 0.72, LAYOUT.positions);
   };
 
   const handleTrackFilter = (tr: 'all' | KnowledgeTrack) => {
@@ -841,8 +863,17 @@ export const KnowledgeGraphView: React.FC = () => {
         ctx.restore();
       }
 
+      // Helper: latent hidden nodes appear ONLY when activated or selected
+      const isNodeShown = (id: string) => {
+        const nd = NODE_MAP.get(id);
+        if (!nd) return false;
+        if (!nd.hiddenByDefault) return true;
+        return id === curSel || (actMap.get(id) || 0) > 0;
+      };
+
       // 3. Tree Branches using live spring positions
       const drawEdge = (e: KnowledgeEdgeData, activePass: boolean) => {
+        if (!isNodeShown(e.source) || !isNodeShown(e.target)) return;
         const p1 = curPositions.get(e.source);
         const p2 = curPositions.get(e.target);
         if (!p1 || !p2) return;
@@ -958,15 +989,19 @@ export const KnowledgeGraphView: React.FC = () => {
 
       // 4. Knowledge Nodes (Unified 3-tier scientific palette + Champagne Gold ENPG Crown + LOD Typography)
       for (const n of knowledgeNodes) {
+        if (!isNodeShown(n.id)) continue;
         const pos = curPositions.get(n.id);
         if (!pos) continue;
 
         const isSel = n.id === curSel;
         const isHov = n.id === curHover;
         const isPaper = n.category === 'paper';
+        const isLatent = Boolean(n.hiddenByDefault);
         const act = actMap.get(n.id) || 0;
         const isDimmed = hasFocus && act <= 0 && !isHov;
-        const { color, soft } = getTreeNodePalette(n);
+        const { color, soft } = isLatent
+          ? { color: '#2dd4bf', soft: '#99f6e4' }
+          : getTreeNodePalette(n);
         const deg = DEGREE_MAP.get(n.id) || 1;
         const r = pos.r;
 
@@ -1005,12 +1040,15 @@ export const KnowledgeGraphView: React.FC = () => {
           ctx.lineWidth = 1.1;
           ctx.stroke();
         } else {
-          if (isSel || isHov) {
-            ctx.strokeStyle = isSel ? '#f8fafc' : soft;
-            ctx.lineWidth = isSel ? 1.5 : 1.0;
+          if (isSel || isHov || isLatent) {
+            ctx.save();
+            ctx.strokeStyle = isSel ? '#f8fafc' : isLatent ? '#5eead4' : soft;
+            ctx.lineWidth = isSel ? 1.5 : 1.05;
+            if (isLatent && !isSel) ctx.setLineDash([3, 2.5]);
             ctx.beginPath();
-            ctx.arc(pos.x, pos.y, r + 4, 0, Math.PI * 2);
+            ctx.arc(pos.x, pos.y, r + 4.5, 0, Math.PI * 2);
             ctx.stroke();
+            ctx.restore();
           }
 
           const sphereGrad = ctx.createRadialGradient(
@@ -1042,52 +1080,95 @@ export const KnowledgeGraphView: React.FC = () => {
           (!hasFocus && (isHub || cam.zoom >= 0.82));
 
         if (showLabel) {
-          const title = curLang === 'zh' ? n.titleZh : n.titleEn;
-          const shortCrownTitle =
-            isPaper && !isSel && !isHov && !papersOnly && cam.zoom < 0.78
-              ? title.split('·')[0].trim()
-              : title.length > 17
-              ? title.slice(0, 16) + '…'
-              : title;
+          const fullTitle = curLang === 'zh' ? n.titleZh : n.titleEn;
+          const crownShort =
+            isPaper && (n.crownTagZh || n.crownTagEn)
+              ? curLang === 'zh'
+                ? n.crownTagZh!
+                : n.crownTagEn!
+              : fullTitle;
 
-          const usePill = isSel || isHov || (hasFocus && !isDimmed) || (papersOnly && isPaper);
-          ctx.globalAlpha = isDimmed ? 0.2 : 0.96;
-          ctx.font = `${isSel || isHov || isPaper ? '600' : '500'} ${
-            usePill ? 11.5 : 11
-          }px ui-sans-serif, system-ui, -apple-system, sans-serif`;
+          // In 4x7 ENPG Crown Gallery mode, render clean 2-line badge (Physics Topic + Journal Year)
+          if (papersOnly && isPaper) {
+            const parts = crownShort.split('·').map((s) => s.trim());
+            const topicLine = parts[0] || fullTitle;
+            const journalLine = parts[1] || String(n.paperMeta?.year ?? '');
+            ctx.globalAlpha = 0.98;
+            ctx.font = '600 11px ui-sans-serif, system-ui, -apple-system, sans-serif';
+            const tw1 = ctx.measureText(topicLine).width;
+            ctx.font = '500 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+            const tw2 = ctx.measureText(journalLine).width;
+            const boxW = Math.max(tw1, tw2) + 14;
+            const boxY = pos.y + r + 5;
 
-          const labelY = isPaper ? pos.y - r - 16 : pos.y + r + 14;
-
-          if (usePill) {
-            const tw = ctx.measureText(shortCrownTitle).width;
-            ctx.fillStyle = isSel
-              ? 'rgba(102, 8, 116, 0.94)'
-              : isPaper
-              ? 'rgba(120, 53, 15, 0.86)'
-              : 'rgba(13, 17, 23, 0.86)';
+            ctx.fillStyle = isHov ? 'rgba(146, 64, 14, 0.96)' : 'rgba(23, 28, 42, 0.92)';
+            ctx.strokeStyle = isHov ? 'rgba(253, 224, 71, 0.95)' : 'rgba(245, 158, 11, 0.55)';
+            ctx.lineWidth = 1;
             ctx.beginPath();
-            ctx.roundRect(pos.x - tw / 2 - 6, labelY - 9.5, tw + 12, 19, 4);
+            ctx.roundRect(pos.x - boxW / 2, boxY, boxW, 32, 5);
             ctx.fill();
+            ctx.stroke();
 
-            if (isSel || isPaper) {
-              ctx.strokeStyle = isSel ? 'rgba(240, 171, 252, 0.9)' : 'rgba(251, 191, 36, 0.6)';
-              ctx.lineWidth = 0.9;
-              ctx.stroke();
-            }
-
-            ctx.fillStyle = isSel || isHov ? '#ffffff' : isPaper ? '#fef3c7' : '#e2e8f0';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText(shortCrownTitle, pos.x, labelY);
+            ctx.font = '600 11px ui-sans-serif, system-ui, -apple-system, sans-serif';
+            ctx.fillStyle = '#fef3c7';
+            ctx.fillText(topicLine, pos.x, boxY + 11);
+            ctx.font = '500 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+            ctx.fillStyle = '#fbbf24';
+            ctx.fillText(journalLine, pos.x, boxY + 23.5);
           } else {
-            // Frameless star-map text with subtle dark halo stroke for effortless legibility
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = 'rgba(13, 17, 23, 0.85)';
-            ctx.strokeText(shortCrownTitle, pos.x, labelY);
-            ctx.fillStyle = isPaper ? '#fde68a' : '#cbd5e1';
-            ctx.fillText(shortCrownTitle, pos.x, labelY);
+            const displayText = isPaper
+              ? crownShort
+              : fullTitle.length > 17
+              ? fullTitle.slice(0, 16) + '…'
+              : fullTitle;
+
+            const usePill = isSel || isHov || (hasFocus && !isDimmed);
+            ctx.globalAlpha = isDimmed ? 0.2 : 0.96;
+            ctx.font = `${isSel || isHov || isPaper ? '600' : '500'} ${
+              usePill ? 11.5 : 10.5
+            }px ui-sans-serif, system-ui, -apple-system, sans-serif`;
+
+            const labelY = isPaper ? pos.y - r - 16 : pos.y + r + 14;
+
+            if (usePill) {
+              const tw = ctx.measureText(displayText).width;
+              ctx.fillStyle = isSel
+                ? 'rgba(102, 8, 116, 0.94)'
+                : isLatent
+                ? 'rgba(15, 58, 62, 0.9)'
+                : isPaper
+                ? 'rgba(120, 53, 15, 0.88)'
+                : 'rgba(13, 17, 23, 0.86)';
+              ctx.beginPath();
+              ctx.roundRect(pos.x - tw / 2 - 6, labelY - 9.5, tw + 12, 19, 4);
+              ctx.fill();
+
+              if (isSel || isPaper || isLatent) {
+                ctx.strokeStyle = isSel
+                  ? 'rgba(240, 171, 252, 0.9)'
+                  : isLatent
+                  ? 'rgba(45, 212, 191, 0.7)'
+                  : 'rgba(251, 191, 36, 0.6)';
+                ctx.lineWidth = 0.9;
+                ctx.stroke();
+              }
+
+              ctx.fillStyle = isSel || isHov ? '#ffffff' : isPaper ? '#fef3c7' : isLatent ? '#ccfbf1' : '#e2e8f0';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(displayText, pos.x, labelY);
+            } else {
+              // Frameless star-map text with subtle dark halo stroke for effortless legibility
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.lineWidth = 3;
+              ctx.strokeStyle = 'rgba(13, 17, 23, 0.88)';
+              ctx.strokeText(displayText, pos.x, labelY);
+              ctx.fillStyle = isPaper ? '#fde68a' : '#cbd5e1';
+              ctx.fillText(displayText, pos.x, labelY);
+            }
           }
         }
       }
@@ -1136,6 +1217,7 @@ export const KnowledgeGraphView: React.FC = () => {
           }
 
           for (const e of knowledgeEdges) {
+            if (!isNodeShown(e.source) || !isNodeShown(e.target)) continue;
             const p1 = curPositions.get(e.source);
             const p2 = curPositions.get(e.target);
             if (!p1 || !p2) continue;
@@ -1149,6 +1231,7 @@ export const KnowledgeGraphView: React.FC = () => {
           }
 
           for (const n of knowledgeNodes) {
+            if (!isNodeShown(n.id)) continue;
             const p = curPositions.get(n.id);
             if (!p) continue;
             const isSel = n.id === curSel;
@@ -1207,8 +1290,10 @@ export const KnowledgeGraphView: React.FC = () => {
     const cam = camRef.current;
     const extra = 10 / Math.max(0.45, cam.zoom);
     const curPositions = curPosRef.current;
+    const { selectedId: curSel, activationMap: actMap } = stateRef.current;
     for (let i = knowledgeNodes.length - 1; i >= 0; i--) {
       const n = knowledgeNodes[i];
+      if (n.hiddenByDefault && n.id !== curSel && (actMap.get(n.id) || 0) <= 0) continue;
       const p = curPositions.get(n.id);
       if (!p) continue;
       const dx = wx - p.x;
@@ -1251,6 +1336,12 @@ export const KnowledgeGraphView: React.FC = () => {
     if (hit !== hoveredRef.current) {
       hoveredRef.current = hit;
       setHoveredId(hit);
+    }
+    if (hit) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      setHoverPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+    } else if (hoverPos !== null) {
+      setHoverPos(null);
     }
   };
 
@@ -1703,11 +1794,54 @@ export const KnowledgeGraphView: React.FC = () => {
             onPointerLeave={() => {
               hoveredRef.current = null;
               setHoveredId(null);
+              setHoverPos(null);
             }}
             className={`w-full h-full block touch-none ${
               hoveredId ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing'
             }`}
           />
+
+          {/* Clean Hover Preview Card for instant paper/concept understanding */}
+          {hoveredId && hoverPos && (() => {
+            const hn = NODE_MAP.get(hoveredId);
+            if (!hn) return null;
+            const isPaper = hn.category === 'paper';
+            return (
+              <div
+                style={{
+                  left: Math.min(hoverPos.x + 16, (canvasRef.current?.clientWidth || 700) - 295),
+                  top: Math.max(12, hoverPos.y - 16),
+                }}
+                className="pointer-events-none absolute z-30 w-[280px] rounded-lg border border-slate-700/90 bg-slate-950/95 px-3.5 py-2.5 text-left"
+              >
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span
+                    className={`text-[10px] font-mono font-semibold ${
+                      isPaper
+                        ? 'text-amber-400'
+                        : hn.hiddenByDefault
+                        ? 'text-teal-300'
+                        : 'text-sky-300'
+                    }`}
+                  >
+                    {hn.hiddenByDefault
+                      ? t('拓展前置知识', 'Latent Prerequisite')
+                      : isPaper
+                      ? hn.paperMeta?.journal || 'ENPG Paper'
+                      : lang === 'zh'
+                      ? CATEGORY_META[hn.category].zh
+                      : CATEGORY_META[hn.category].en}
+                  </span>
+                </div>
+                <div className="text-xs font-semibold text-white leading-snug">
+                  {lang === 'zh' ? hn.titleZh : hn.titleEn}
+                </div>
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-300 line-clamp-3">
+                  {lang === 'zh' ? hn.shortZh : hn.shortEn}
+                </p>
+              </div>
+            );
+          })()}
 
           {/* Top-Left Zoom Micro Controls */}
           <div className="absolute top-3 left-3 flex flex-col gap-1">

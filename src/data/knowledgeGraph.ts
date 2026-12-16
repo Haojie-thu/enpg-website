@@ -28,6 +28,9 @@ export interface KnowledgeNodeData {
   track: KnowledgeTrack;
   titleZh: string;
   titleEn: string;
+  crownTagZh?: string; // Concise 3-6 char physics topic + journal tag for top crown
+  crownTagEn?: string;
+  hiddenByDefault?: boolean; // Latent interdisciplinary prerequisite revealed on demand
   shortZh: string;
   shortEn: string;
   summaryZh: string;
@@ -1017,6 +1020,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'symmetry',
     titleZh: 'PRL 2009 · 高密核物质对称能软化经典证据',
     titleEn: 'PRL 2009 · Soft Symmetry Energy at Suprasaturation',
+    crownTagZh: '高密对称能 · PRL\'09',
+    crownTagEn: 'Dense E_sym · PRL\'09',
     shortZh: '肖志刚等经典里程碑 · π⁻/π⁺ 产额比约束高密对称能',
     shortEn: 'Landmark Xiao et al. · Pion ratio probes dense E_sym',
     summaryZh:
@@ -1042,6 +1047,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'detector',
     titleZh: 'SCPMA 2017 · CEE 外靶实验谱仪概念设计',
     titleEn: 'SCPMA 2017 · Conceptual Design of CEE Spectrometer',
+    crownTagZh: 'CEE 概念设计 · SCPMA\'17',
+    crownTagEn: 'CEE Blueprint · SCPMA\'17',
     shortZh: 'HIRFL-CSR 大型外靶谱仪总体物理目标与探测器架构',
     shortEn: 'HIRFL-CSR external-target spectrometer blueprint',
     summaryZh:
@@ -1067,6 +1074,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'detector',
     titleZh: 'NIMA 2021 · CSHINE 紧凑型重离子谱仪研制',
     titleEn: 'NIMA 2021 · Compact Spectrometer CSHINE Construction',
+    crownTagZh: 'CSHINE 一期 · NIMA\'21',
+    crownTagEn: 'CSHINE I · NIMA\'21',
     shortZh: '费米能区 CSHINE 谱仪一期总体设计、刻度与束流测试',
     shortEn: 'CSHINE Phase-I spectrometer design & performance',
     summaryZh:
@@ -1092,6 +1101,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'detector',
     titleZh: 'NIMA 2022 · 硅条 ΔE-E 望远镜径迹识别算法',
     titleEn: 'NIMA 2022 · Track Recognition for SSD ΔE-E Telescopes',
+    crownTagZh: '硅条径迹识别 · NIMA\'22',
+    crownTagEn: 'SSD Track ID · NIMA\'22',
     shortZh: '高多重度重离子事例双面硅微条去鬼点与径迹匹配',
     shortEn: 'Multi-hit de-ghosting & track matching in DSSD',
     summaryZh:
@@ -1117,6 +1128,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'symmetry',
     titleZh: 'NST 2022 · CSHINE 重离子裂变事例重建',
     titleEn: 'NST 2022 · Fission Event Reconstruction in CSHINE',
+    crownTagZh: '裂变事例重建 · NST\'22',
+    crownTagEn: 'Fission Recon · NST\'22',
     shortZh: '基于 PPAC 阵列的裂变折叠角与反应平面精确重建',
     shortEn: 'PPAC fission folding-angle & plane reconstruction',
     summaryZh:
@@ -1142,6 +1155,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'detector',
     titleZh: 'NST 2022 · CSHINE FPGA 硬件触发系统',
     titleEn: 'NST 2022 · FPGA-Based Trigger System for CSHINE',
+    crownTagZh: 'FPGA 触发 · NST\'22',
+    crownTagEn: 'FPGA Trigger · NST\'22',
     shortZh: '可编程多子系统符合触发 · 支撑高统计关联测量',
     shortEn: 'Programmable multi-subsystem coincidence trigger',
     summaryZh:
@@ -1167,6 +1182,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'src',
     titleZh: 'PLB 2024 · 重离子硬韧致辐射探测高动量尾',
     titleEn: 'PLB 2024 · Probing HMT via np Bremsstrahlung γ',
+    crownTagZh: '硬γ首测 HMT · PLB\'24',
+    crownTagEn: 'Hard-γ HMT · PLB\'24',
     shortZh: 'CSHINE 首次在低能重离子碰撞观测到 SRC 高动量尾信号',
     shortEn: 'First CSHINE hard-γ observation of nucleon HMT',
     summaryZh:
@@ -1192,6 +1209,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'src',
     titleZh: 'PLB 2024 · RL 反演重建韧致辐射 γ 能谱',
     titleEn: 'PLB 2024 · RL Unfolding of Bremsstrahlung γ Spectra',
+    crownTagZh: 'RL 重建 γ 谱 · PLB\'24',
+    crownTagEn: 'RL γ Spectrum · PLB\'24',
     shortZh: '去卷积消除探测器响应畸变 · 高精度还原硬光子谱',
     shortEn: 'Deconvolving CsI(Tl) response for hard-γ spectra',
     summaryZh:
@@ -1217,6 +1236,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'symmetry',
     titleZh: 'PLB 2024 · SπRIT 集体流约束核子有效质量',
     titleEn: 'PLB 2024 · SπRIT Flow Constrains Effective Masses',
+    crownTagZh: '有效质量 m* · PLB\'24',
+    crownTagEn: 'Effective m* · PLB\'24',
     shortZh: 'RIKEN 丰中子束流集体流与阻止度联合标定 m*',
     shortEn: 'RI-beam collective flow & stopping constrain m*',
     summaryZh:
@@ -1242,6 +1263,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'symmetry',
     titleZh: 'EPJA 2024 · CEE 核物质状态方程物理模拟',
     titleEn: 'EPJA 2024 · Nuclear EOS Physics Studies for CEE',
+    crownTagZh: 'CEE 高密 EOS · EPJA\'24',
+    crownTagEn: 'CEE EOS · EPJA\'24',
     shortZh: '评估 CEE 谱仪在 0.5–1 GeV/u 对高密 EOS 的约束能力',
     shortEn: 'Sensitivity of CEE observables to dense nuclear EOS',
     summaryZh:
@@ -1267,6 +1290,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'femtoscopy',
     titleZh: 'PLB 2025 · 双 π HBT 关联解码初始中子密度',
     titleEn: 'PLB 2025 · Initial Neutron Density via Two-Pion HBT',
+    crownTagZh: '双π测中子密度 · PLB\'25',
+    crownTagEn: '2π Density · PLB\'25',
     shortZh: '双 π 飞米关联对丰中子核初始表面中子分布高度敏感',
     shortEn: 'Two-pion HBT unlocks initial neutron density profile',
     summaryZh:
@@ -1292,6 +1317,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'detector',
     titleZh: 'NST 2025 · CSHINE 硅条望远镜数据分析框架',
     titleEn: 'NST 2025 · CSHINE SSD Data Analysis Framework',
+    crownTagZh: 'SSD 分析框架 · NST\'25',
+    crownTagEn: 'CSHINEroot · NST\'25',
     shortZh: 'CSHINEroot 刻度、粒子鉴别与多粒子关联全流程软件',
     shortEn: 'End-to-end SSD calibration, PID & analysis framework',
     summaryZh:
@@ -1317,6 +1344,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'symmetry',
     titleZh: 'NST 2025 · 裂变平面外丰中子粒子发射增强',
     titleEn: 'NST 2025 · Out-of-Fission-Plane Neutron-Rich Emission',
+    crownTagZh: '裂变面外发射 · NST\'25',
+    crownTagEn: 'Out-of-Plane · NST\'25',
     shortZh: 'CSHINE 裂变符合测量 · 揭示角动量与同位旋耦合效应',
     shortEn: 'CSHINE fission-coincidence probes isospin-spin coupling',
     summaryZh:
@@ -1342,6 +1371,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'symmetry',
     titleZh: 'RDTM 2026 · 氘核重靶散射同位旋重取向效应',
     titleEn: 'RDTM 2026 · Isovector Reorientation in Deuteron Scattering',
+    crownTagZh: '氘核重取向 · RDTM\'26',
+    crownTagEn: 'Deuteron Reor. · RDTM\'26',
     shortZh: '面向 RIKEN SAMURAI · 极化氘核探针约束对称能',
     shortEn: 'Polarized deuteron scattering probe for SAMURAI',
     summaryZh:
@@ -1367,6 +1398,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'symmetry',
     titleZh: 'PLB 2026 · 同位素核反应中轻核团簇集体流',
     titleEn: 'PLB 2026 · Collective Flows of Clusters in Isotopic Reactions',
+    crownTagZh: '团簇集体流 · PLB\'26',
+    crownTagEn: 'Cluster Flow · PLB\'26',
     shortZh: '动力学输运框架解析轻核团簇 v₁/v₂ 同位旋效应',
     shortEn: 'Kinetic study of cluster collective flows',
     summaryZh:
@@ -1392,6 +1425,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'neutrino',
     titleZh: '物理学报 2026 · 深海反中微子源定向探测模拟',
     titleEn: 'Acta Phys. Sin. 2026 · Deep-Sea Antineutrino Directivity',
+    crownTagZh: '深海反中微子 · APS\'26',
+    crownTagEn: 'Sea Anti-ν · APS\'26',
     shortZh: '深海切伦科夫介质反中微子定向分辨与探测灵敏度',
     shortEn: 'Directional detection of deep-sea antineutrino sources',
     summaryZh:
@@ -1417,6 +1452,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'femtoscopy',
     titleZh: 'PRL 2025 · 中子-中子关联函数测量',
     titleEn: 'PRL 2025 · Neutron-Neutron Correlation Function',
+    crownTagZh: 'nn 关联测量 · PRL\'25',
+    crownTagEn: 'nn Femtoscopy · PRL\'25',
     shortZh: '25 MeV/u Kr+Pb · CSHINE 提取 nn 强作用与中子发射动力学',
     shortEn: '25 MeV/u Kr+Pb · CSHINE nn interaction & dynamics',
     summaryZh:
@@ -1442,6 +1479,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'femtoscopy',
     titleZh: 'PLB 2022 · 氢同位素发射时序与 HBT 关联',
     titleEn: 'PLB 2022 · Hydrogen Isotope Emission Chronology',
+    crownTagZh: '氢同位素时序 · PLB\'22',
+    crownTagEn: 'H-Iso Order · PLB\'22',
     shortZh: 'CSHINE SSDT · 30 MeV/u Ar+Au p/d/t 关联揭示发射顺序',
     shortEn: 'CSHINE SSDT · 30 MeV/u Ar+Au p/d/t chronology',
     summaryZh:
@@ -1467,6 +1506,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'femtoscopy',
     titleZh: 'PRC 2026 · π-π 关联探测三维源与中子皮',
     titleEn: 'PRC 2026 · 3D Source & Neutron Skin via π-π CF',
+    crownTagZh: 'ππ 测中子皮 · PRC\'26',
+    crownTagEn: 'ππ Skin · PRC\'26',
     shortZh: 'π⁺π⁺ 与 π⁻π⁻ 三维源半径对中子皮厚度的灵敏约束',
     shortEn: '3D π⁺π⁺ vs π⁻π⁻ source radii probe neutron skin',
     summaryZh:
@@ -1492,6 +1533,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'femtoscopy',
     titleZh: 'PRC 2026 · 自旋 1/2 扩展变相法关联函数计算',
     titleEn: 'PRC 2026 · Extended VPM for Spin-1/2 Correlations',
+    crownTagZh: '扩展变相法 · PRC\'26',
+    crownTagEn: 'Extended VPM · PRC\'26',
     shortZh: '含非中心力与耦合道的高精度飞米关联理论框架',
     shortEn: 'Extended VPM with non-central & coupled channels',
     summaryZh:
@@ -1517,6 +1560,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'femtoscopy',
     titleZh: 'CPL 2025 · RL 成像冻结源与强相互作用提取',
     titleEn: 'CPL 2025 · Imaging Freeze-out Sources & Strong FSI',
+    crownTagZh: 'RL 源成像 · CPL\'25',
+    crownTagEn: 'RL Imaging · CPL\'25',
     shortZh: 'Express Letter · 相对论重离子冻结源无参数反演',
     shortEn: 'Express Letter · Model-independent freeze-out imaging',
     summaryZh:
@@ -1542,6 +1587,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'femtoscopy',
     titleZh: 'PRL 2026 · STAR 首测 d-Λ 关联函数',
     titleEn: 'PRL 2026 · First d-Λ Femtoscopy at RHIC-STAR',
+    crownTagZh: 'STAR d-Λ 关联 · PRL\'26',
+    crownTagEn: 'STAR d-Λ · PRL\'26',
     shortZh: '相对论重离子碰撞约束超核三体/超子-核子力',
     shortEn: 'Constrains hyperon-deuteron strong interaction',
     summaryZh:
@@ -1567,6 +1614,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'symmetry',
     titleZh: 'PRC 2017 · 重离子碰撞同位旋漂移观测',
     titleEn: 'PRC 2017 · Observation of Isospin Drift',
+    crownTagZh: '同位旋漂移 · PRC\'17',
+    crownTagEn: 'Isospin Drift · PRC\'17',
     shortZh: '丰中子颈部轻核发射揭示次饱和对称能梯度',
     shortEn: 'Neck light-ion emission probes sub-saturation E_sym',
     summaryZh:
@@ -1592,6 +1641,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'symmetry',
     titleZh: 'PRC 2023 · 同位旋平衡“乒乓”动力学',
     titleEn: 'PRC 2023 · Isospin Equilibration Ping-Pong',
+    crownTagZh: '同位旋乒乓 · PRC\'23',
+    crownTagEn: 'Isospin Ping-Pong · PRC\'23',
     shortZh: 'CSHINE SSDT · 揭示中能重离子同位旋输运振荡',
     shortEn: 'CSHINE SSDT · Isospin transport dynamics',
     summaryZh:
@@ -1617,6 +1668,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'symmetry',
     titleZh: 'PRL 2021 · SπRIT 约束核物质对称能斜率 L',
     titleEn: 'PRL 2021 · SπRIT Constraint on Symmetry Slope L',
+    crownTagZh: 'SπRIT 对称能 L · PRL\'21',
+    crownTagEn: 'SπRIT Slope L · PRL\'21',
     shortZh: 'RIKEN ¹³²Sn+¹²⁴Sn 丰中子束 · π⁻/π⁺ 比高精度标定',
     shortEn: 'RIKEN ¹³²Sn+¹²⁴Sn · Charged pion ratio probes L',
     summaryZh:
@@ -1642,6 +1695,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'src',
     titleZh: 'PRR 2025 · 重离子韧致辐射精确测量短程关联',
     titleEn: 'PRR 2025 · Precise SRC Measurement via Hard γ',
+    crownTagZh: '硬γ精测 SRC · PRR\'25',
+    crownTagEn: 'Hard-γ SRC · PRR\'25',
     shortZh: 'CSHINE HEGA · 高精度硬 γ 能谱标定核子高动量尾',
     shortEn: 'CSHINE HEGA · Precision hard-γ SRC measurement',
     summaryZh:
@@ -1667,6 +1722,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'detector',
     titleZh: 'EPJC 2026 · CEE-MWDC 原型机束流性能研究',
     titleEn: 'EPJC 2026 · CEE-MWDC Prototype Beam Performance',
+    crownTagZh: 'CEE-MWDC 原型 · EPJC\'26',
+    crownTagEn: 'CEE-MWDC · EPJC\'26',
     shortZh: '大面积多丝漂移室亚毫米空间分辨与高探测效率',
     shortEn: 'Sub-mm spatial resolution & high efficiency',
     summaryZh:
@@ -1692,6 +1749,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'neutrino',
     titleZh: 'NST 2026 · 深海水体中微子定向探测模拟',
     titleEn: 'NST 2026 · Deep-Seawater Neutrino Directivity',
+    crownTagZh: '深海太阳中微子 · NST\'26',
+    crownTagEn: 'Sea Solar ν · NST\'26',
     shortZh: '深海切伦科夫光锥定向重建与灵敏度研究',
     shortEn: 'Deep-sea Cherenkov directional sensitivity',
     summaryZh:
@@ -1709,6 +1768,150 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
         labelEn: 'Yan Zhou*, ..., Zhi-Gang Xiao*, NST 37, 121 (2026)',
         url: 'https://doi.org/10.1007/s41365-026-01930-5',
       },
+    ],
+  },
+
+  // ===========================================================================
+  // 9. 隐藏拓展前置节点（平时全景隐身，点击对应父/目标节点时自动浮现）
+  // ===========================================================================
+  {
+    id: 'nn-backprop',
+    category: 'detector',
+    track: 'neutrino',
+    hiddenByDefault: true,
+    titleZh: '人工神经网络与反向传播',
+    titleEn: 'Neural Networks & Backpropagation',
+    shortZh: '多层感知机 · 链式法则梯度下降 · 通用逼近',
+    shortEn: 'MLP · Chain-rule gradient descent · Loss optimization',
+    summaryZh:
+      '深度学习的核心基石：通过多层非线性激活函数拟合复杂物理映射，并利用链式法则（反向传播）计算损失函数对各层权重的梯度，实现端到端参数优化。',
+    summaryEn:
+      'Foundation of deep learning: stacked nonlinear layers learn complex mappings via chain-rule backpropagation and stochastic gradient optimization.',
+    formula: '\\theta_{t+1} = \\theta_t - \\eta \\nabla_\\theta \\mathcal{L}(\\theta_t)',
+    references: [
+      { labelZh: 'I. Goodfellow, Y. Bengio, A. Courville, Deep Learning (MIT Press)', labelEn: 'I. Goodfellow et al., Deep Learning (MIT Press)' },
+    ],
+  },
+  {
+    id: 'graph-mpnn',
+    category: 'detector',
+    track: 'neutrino',
+    hiddenByDefault: true,
+    titleZh: '图结构与消息传递机制（MPNN）',
+    titleEn: 'Graph Topology & Message Passing (MPNN)',
+    shortZh: '节点/边特征 · 邻域聚合 · 置换不变性',
+    shortEn: 'Node/edge features · Neighborhood aggregation',
+    summaryZh:
+      '将不规则几何分布的探测器击中点建模为图 G=(V,E)，节点通过逐层聚合邻居消息更新自身隐状态，天然满足粒子/光子命中集合的置换不变性，是 GNN 重建的核心数学机制。',
+    summaryEn:
+      'Models irregular detector hits as graphs G=(V,E) where nodes iteratively aggregate neighbor messages, preserving permutation invariance.',
+    formula: 'h_v^{(l+1)} = \\text{UPDATE}\\Big(h_v^{(l)},\\; \\bigoplus_{u \\in \\mathcal{N}(v)} \\text{MSG}(h_v^{(l)}, h_u^{(l)}, e_{uv})\\Big)',
+    references: [
+      { labelZh: 'J. Gilmer et al., Neural Message Passing for Quantum Chemistry (ICML 2017)', labelEn: 'J. Gilmer et al., Neural Message Passing (ICML 2017)' },
+    ],
+  },
+  {
+    id: 'bayes-mle',
+    category: 'femtoscopy',
+    track: 'femtoscopy',
+    hiddenByDefault: true,
+    titleZh: '贝叶斯定理与最大似然估计',
+    titleEn: 'Bayes Theorem & Maximum Likelihood',
+    shortZh: '后验概率更新 · 泊松计数统计似然函数',
+    shortEn: 'Posterior inference · Poisson likelihood',
+    summaryZh:
+      '给定实验观测数据与物理正向模型，贝叶斯定理给出未知物理分布的后验概率更新准则；在泊松计数统计下最大化似然函数，直接导出 Richardson-Lucy 迭代反演公式。',
+    summaryEn:
+      'Updates posterior belief given experimental counts; maximizing Poisson likelihood directly yields the Richardson-Lucy iterative deconvolution algorithm.',
+    formula: 'P(S\\,|\\,C) = \\frac{P(C\\,|\\,S)\\,P(S)}{P(C)}',
+    references: [
+      { labelZh: 'G. Cowan, Statistical Data Analysis (Oxford)', labelEn: 'G. Cowan, Statistical Data Analysis (Oxford)' },
+    ],
+  },
+  {
+    id: 'fredholm-inverse',
+    category: 'femtoscopy',
+    track: 'femtoscopy',
+    hiddenByDefault: true,
+    titleZh: '第一类 Fredholm 积分方程（病态反演）',
+    titleEn: 'Fredholm Integral Equation of the 1st Kind',
+    shortZh: '积分核平滑效应 · 噪声放大与正则化去卷积',
+    shortEn: 'Ill-posed deconvolution & regularization',
+    summaryZh:
+      '关联函数源成像与 γ 谱响应去卷积本质上均属于第一类 Fredholm 积分方程求解，微小实验涨落会在直接求逆中被剧烈放大，因此需要 RL 迭代或正则化约束保证物理解稳定非负。',
+    summaryEn:
+      'Source imaging and detector response unfolding are ill-posed 1st-kind Fredholm equations requiring iterative or regularized inversion to suppress noise amplification.',
+    formula: 'g(q) = \\int K(q, r)\\, f(r)\\, dr',
+    references: [
+      { labelZh: 'W. H. Richardson, J. Opt. Soc. Am. 62, 55 (1972)', labelEn: 'W. H. Richardson, J. Opt. Soc. Am. 62, 55 (1972)' },
+    ],
+  },
+  {
+    id: 'verilog-digital-logic',
+    category: 'detector',
+    track: 'detector',
+    hiddenByDefault: true,
+    titleZh: '数字逻辑与硬件描述语言（Verilog）',
+    titleEn: 'Digital Logic & Verilog HDL',
+    shortZh: '时序状态机 · 流水线并行符合逻辑',
+    shortEn: 'Synchronous FSM · Pipelined coincidence logic',
+    summaryZh:
+      '通过 Verilog/VHDL 描述同步时钟域下的组合与时序逻辑电路，在 FPGA 芯片内部以纳秒级并行流水线实现多通道脉冲展宽、多重度求和与触发判选。',
+    summaryEn:
+      'Describes synchronous pipelined logic in Verilog/VHDL to execute nanosecond multi-channel coincidence and multiplicity triggers on FPGA hardware.',
+    references: [
+      { labelZh: 'S. Palnitkar, Verilog HDL: A Guide to Digital Design and Synthesis', labelEn: 'S. Palnitkar, Verilog HDL' },
+    ],
+  },
+  {
+    id: 'tdc-timing',
+    category: 'detector',
+    track: 'detector',
+    hiddenByDefault: true,
+    titleZh: 'TDC 精密时间测量与前沿甄别',
+    titleEn: 'Precision TDC & Timing Discrimination',
+    shortZh: '恒比定时（CFD）消除幅度游走 · 皮秒级时间分辨',
+    shortEn: 'CFD walk elimination · Picosecond TDC binning',
+    summaryZh:
+      '核物理飞行时间（ToF）与漂移室径迹依赖数十皮秒级定时精度。通过恒比定时甄别（CFD）消除信号幅度大小引起的时间游走（time walk），再经高精度 TDC 数字化。',
+    summaryEn:
+      'Eliminates amplitude-dependent time walk via Constant Fraction Discrimination (CFD) and digitizes arrival times to tens-of-picosecond precision via TDCs.',
+    references: [
+      { labelZh: 'G. F. Knoll, Radiation Detection and Measurement, Ch. 17', labelEn: 'G. F. Knoll, Radiation Detection and Measurement, Ch. 17' },
+    ],
+  },
+  {
+    id: 'ode-runge-kutta',
+    category: 'scattering',
+    track: 'femtoscopy',
+    hiddenByDefault: true,
+    titleZh: '常微分方程数值积分（Runge-Kutta）',
+    titleEn: 'Numerical ODE Integration (Runge-Kutta)',
+    shortZh: '四阶龙格-库塔法 · 自适应步长高精度求解',
+    shortEn: 'RK4 & adaptive step-size integration',
+    summaryZh:
+      '变相法（VPM）将径向散射问题转化为非线性一阶微分方程组后，借助高阶龙格-库塔法（RK4/RK45）从 r=0 积分至渐近区，即可高精度提取相移与散射波函数。',
+    summaryEn:
+      'Integrates the nonlinear 1st-order Variable Phase Method ODEs from r=0 to the asymptotic region with controlled local truncation error.',
+    references: [
+      { labelZh: 'W. H. Press et al., Numerical Recipes, Ch. 17', labelEn: 'W. H. Press et al., Numerical Recipes, Ch. 17' },
+    ],
+  },
+  {
+    id: 'chiral-eft',
+    category: 'quantum',
+    track: 'fundamental',
+    hiddenByDefault: true,
+    titleZh: 'QCD 与手征有效场论（Chiral EFT）',
+    titleEn: 'QCD & Chiral Effective Field Theory',
+    shortZh: '低能对称性幂次展开 · 两体与三体核力系统构造',
+    shortEn: 'Low-energy power counting · 2N & 3N forces',
+    summaryZh:
+      '在低能核物理标度下，将基本强相互作用 QCD 按手征对称性破缺与动量幂次系统展开，以核子和 π 介子为有效自由度，自洽地导出两体与三体核力势。',
+    summaryEn:
+      'Systematically expands low-energy QCD in powers of momentum using nucleon and pion degrees of freedom to derive consistent two- and three-nucleon forces.',
+    references: [
+      { labelZh: 'R. Machleidt & D. R. Entem, Phys. Rep. 503, 1 (2011)', labelEn: 'R. Machleidt & D. R. Entem, Phys. Rep. 503, 1 (2011)', url: 'https://doi.org/10.1016/j.physrep.2011.02.001' },
     ],
   },
 ];
@@ -1881,4 +2084,16 @@ export const knowledgeEdges: KnowledgeEdgeData[] = [
   { source: 'collective-flow', target: 'paper-plb-2026-flow', weight: 0.97, relationZh: '同位素核反应轻核团簇集体流', relationEn: 'Cluster collective flows in HICs' },
   { source: 'symmetry-energy', target: 'paper-plb-2026-flow', weight: 0.92, relationZh: '团簇集体流对对称能同位旋敏感', relationEn: 'Isospin sensitivity of cluster flow' },
   { source: 'trident-neutrino', target: 'paper-aps-2026-antineutrino', weight: 0.97, relationZh: '深海反中微子源定向探测模拟', relationEn: 'Deep-sea antineutrino directivity' },
+
+  // Latent Hidden Prerequisites -> Main Tree Nodes (revealed on demand when target is clicked)
+  { source: 'nn-backprop', target: 'graph-mpnn', weight: 0.94, relationZh: '反向传播训练消息传递权重', relationEn: 'Backprop trains MPNN weights' },
+  { source: 'nn-backprop', target: 'gnn-reconstruction', weight: 0.92, relationZh: '深度学习端到端梯度优化', relationEn: 'End-to-end deep learning optimization' },
+  { source: 'graph-mpnn', target: 'gnn-reconstruction', weight: 0.96, relationZh: '不规则命中图消息传递聚合', relationEn: 'Message passing on irregular hit graphs' },
+  { source: 'bayes-mle', target: 'rl-source-imaging', weight: 0.95, relationZh: '泊松最大似然导出 RL 迭代律', relationEn: 'Poisson MLE yields RL iteration' },
+  { source: 'fredholm-inverse', target: 'rl-source-imaging', weight: 0.94, relationZh: '正则化求解病态积分反演', relationEn: 'Regularized ill-posed kernel inversion' },
+  { source: 'verilog-digital-logic', target: 'fpga-trigger-daq', weight: 0.95, relationZh: '流水线硬件描述实现纳秒触发', relationEn: 'Pipelined HDL trigger synthesis' },
+  { source: 'tdc-timing', target: 'fpga-trigger-daq', weight: 0.90, relationZh: '精密定时与符合时间窗标定', relationEn: 'Precision timing & coincidence windows' },
+  { source: 'tdc-timing', target: 'neutron-tof', weight: 0.92, relationZh: 'CFD 消游走实现亚纳秒 ToF', relationEn: 'CFD eliminates walk for sub-ns ToF' },
+  { source: 'ode-runge-kutta', target: 'variable-phase-method', weight: 0.94, relationZh: '高精度数值积分一阶相移 ODE', relationEn: 'Integrates nonlinear phase-shift ODE' },
+  { source: 'chiral-eft', target: 'strong-force', weight: 0.95, relationZh: '从低能 QCD 导出 2N/3N 核力', relationEn: 'Derives 2N/3N forces from low-E QCD' },
 ];
