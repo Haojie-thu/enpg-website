@@ -17,8 +17,8 @@ export const KnowledgePage: React.FC = () => {
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
             {t(
-              '摒弃线性教材罗列，从费米子、强相互作用与散射理论等元概念自下而上逐层推演，直抵课题组对称能、关联函数、短程关联与探测器前沿论文。点击任意节点即可放大聚焦，反向溯源至最底层物理公理，每个节点均附带考证文献与 DOI 来源。',
-              'Built bottom-up from first principles (fermions, strong interaction, scattering theory) up to ENPG frontier publications on symmetry energy, femtoscopy, SRC, and detector physics. Click any node to zoom in, trace prerequisites back to L0 primitives, and verify via primary DOIs and citations.'
+              '借鉴大模型底层注意力网络与激活传播机制，将核物理知识组织为自下而上（L0 元概念 → L4 前沿论文）的动态神经语义网络。点击节点可触发多跳脉冲回溯与「播放推理流」，或直接在顶部输入物理问题触发注意力热力检索。',
+              'Inspired by LLM attention and spreading activation, this network organizes nuclear physics bottom-up from L0 primitives to L4 ENPG papers. Click any node to trace weighted pulses, play step-by-step reasoning, or probe the graph with a physics question.'
             )}
           </p>
         </div>
