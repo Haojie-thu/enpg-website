@@ -1,0 +1,11 @@
+import{c as f}from"./index-TNwcvPZV.js";import{w as l,M as y,t as u,u as E}from"./three-DpCVH7cx.js";/**
+ * @license lucide-react v0.468.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const w=f("Expand",[["path",{d:"m21 21-6-6m6 6v-4.8m0 4.8h-4.8",key:"1c15vz"}],["path",{d:"M3 16.2V21m0 0h4.8M3 21l6-6",key:"1fsnz2"}],["path",{d:"M21 7.8V3m0 0h-4.8M21 3l-6 6",key:"hawz9i"}],["path",{d:"M3 7.8V3m0 0h4.8M3 3l6 6",key:"u9ee12"}]]);/**
+ * @license lucide-react v0.468.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const b=f("Info",[["circle",{cx:"12",cy:"12",r:"10",key:"1mglay"}],["path",{d:"M12 16v-4",key:"1dtifu"}],["path",{d:"M12 8h.01",key:"e9boi3"}]]);function x(a){const s=new Map,c=e=>{let t=s.get(e);return t||(t=new E(e),s.set(e,t)),t};return{addWithEdges:(e,t,r,d=a)=>{const i=new y(t,r);return i.add(new u(c(t),d)),e.add(i),i},disposeEdges:()=>{s.forEach(e=>e.dispose()),s.clear()}}}const M=["map","bumpMap","normalMap","roughnessMap","metalnessMap","emissiveMap","alphaMap","aoMap"];function k(a){const s=new Set,c=new Set,h=new Set;a.traverse(n=>{const e=n;if(e.geometry&&s.add(e.geometry),e.material){const t=Array.isArray(e.material)?e.material:[e.material];for(const r of t){c.add(r);const d=r;for(const i of M){const o=d[i];o&&o instanceof l&&h.add(o)}}}}),s.forEach(n=>n.dispose()),h.forEach(n=>n.dispose()),c.forEach(n=>n.dispose())}function z(a,s,c,h,n="140px"){let e=!0;const t=()=>{h(e&&!document.hidden)},r=new IntersectionObserver(m=>{var p;e=((p=m[0])==null?void 0:p.isIntersecting)??!0,t()},{rootMargin:n});r.observe(a);const d=()=>t();document.addEventListener("visibilitychange",d);const i=()=>{const m=a.clientWidth,p=a.clientHeight;m<=0||p<=0||(s.aspect=m/p,s.updateProjectionMatrix(),c.setSize(m,p))};let o=null;return typeof ResizeObserver<"u"&&(o=new ResizeObserver(i),o.observe(a)),window.addEventListener("resize",i),()=>{r.disconnect(),o==null||o.disconnect(),document.removeEventListener("visibilitychange",d),window.removeEventListener("resize",i)}}export{w as E,b as I,x as c,k as d,z as o};
