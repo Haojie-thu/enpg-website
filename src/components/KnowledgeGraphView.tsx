@@ -96,15 +96,15 @@ function compute2DTreeLayout(): {
   g.setGraph({
     rankdir: 'BT',
     ranker: 'tight-tree',
-    nodesep: 88,
-    ranksep: 118,
-    edgesep: 30,
-    marginx: 80,
-    marginy: 80,
+    nodesep: 58,
+    ranksep: 82,
+    edgesep: 20,
+    marginx: 64,
+    marginy: 64,
   });
 
   for (const n of knowledgeNodes) {
-    g.setNode(n.id, { width: 152, height: 50 });
+    g.setNode(n.id, { width: 124, height: 42 });
   }
   for (const e of knowledgeEdges) {
     g.setEdge(e.source, e.target, { weight: Math.round((e.weight ?? 0.85) * 10) });
@@ -123,7 +123,7 @@ function compute2DTreeLayout(): {
     const pos = g.node(n.id);
     if (!pos) continue;
     const deg = DEGREE_MAP.get(n.id) || 1;
-    const r = Math.min(17.5, Math.max(8.5, 7.5 + Math.sqrt(deg) * 2.5));
+    const r = Math.min(16, Math.max(8, 7.2 + Math.sqrt(deg) * 2.2));
     positions.set(n.id, { x: pos.x, y: pos.y, r });
     if (pos.y < minNonPaperY) minNonPaperY = pos.y;
     if (pos.x < minX) minX = pos.x;
@@ -136,16 +136,15 @@ function compute2DTreeLayout(): {
     .filter((n) => n.category === 'paper')
     .sort((a, b) => (g.node(a.id)?.x ?? 0) - (g.node(b.id)?.x ?? 0));
 
-  const crownY = (Number.isFinite(minNonPaperY) ? minNonPaperY : 0) - 165;
+  const crownY = (Number.isFinite(minNonPaperY) ? minNonPaperY : 0) - 118;
   const centerX = Number.isFinite(minX) && Number.isFinite(maxX) ? (minX + maxX) / 2 : 0;
-  const paperSpacing = 205;
+  const paperSpacing = 152;
   const crownWidth = (papers.length - 1) * paperSpacing;
 
   papers.forEach((p, idx) => {
     const x = centerX - crownWidth / 2 + idx * paperSpacing;
-    // Slight gentle arch so the crown reads cleanly without label collisions
-    const y = crownY + (idx % 2 === 0 ? -12 : 12);
-    positions.set(p.id, { x, y, r: 13.5 });
+    const y = crownY + (idx % 2 === 0 ? -14 : 14);
+    positions.set(p.id, { x, y, r: 12.5 });
     if (x < minX) minX = x;
     if (x > maxX) maxX = x;
   });
@@ -153,15 +152,124 @@ function compute2DTreeLayout(): {
   return {
     positions,
     bounds: {
-      minX: minX - 180,
-      maxX: maxX + 180,
-      minY: crownY - 120,
-      maxY: maxY + 120,
+      minX: minX - 150,
+      maxX: maxX + 150,
+      minY: crownY - 100,
+      maxY: maxY + 100,
     },
   };
 }
 
 const LAYOUT = compute2DTreeLayout();
+
+// Compute dynamic spring-clustered target positions when a node is selected:
+// pulls related mother/child concepts neatly beside the selected node; springs back when cleared.
+function computeTargetPositions(
+  selectedId: string | null,
+  activationMap: Map<string, number>,
+  mode: TraversalMode
+): Map<string, NodePos> {
+  const result = new Map<string, NodePos>();
+  for (const [id, p] of LAYOUT.positions.entries()) {
+    result.set(id, { ...p });
+  }
+
+  if (!selectedId || activationMap.size <= 1) {
+    return result;
+  }
+
+  const anchor = LAYOUT.positions.get(selectedId);
+  if (!anchor) return result;
+
+  // Compute signed hop levels from selectedId:
+  // ancestors (mother/grandmother) sit below (+1, +2, ...), descendants sit above (-1, -2, ...)
+  const hopMap = new Map<string, number>([[selectedId, 0]]);
+  const queue: string[] = [selectedId];
+  while (queue.length > 0) {
+    const cur = queue.shift()!;
+    const curHop = hopMap.get(cur)!;
+
+    if (mode !== 'descendants') {
+      for (const e of IN_EDGES.get(cur) || []) {
+        if (activationMap.has(e.source) && !hopMap.has(e.source)) {
+          hopMap.set(e.source, curHop >= 0 ? curHop + 1 : curHop + 1);
+          queue.push(e.source);
+        }
+      }
+    }
+    if (mode !== 'ancestors') {
+      for (const e of OUT_EDGES.get(cur) || []) {
+        if (activationMap.has(e.target) && !hopMap.has(e.target)) {
+          hopMap.set(e.target, curHop <= 0 ? curHop - 1 : curHop - 1);
+          queue.push(e.target);
+        }
+      }
+    }
+  }
+
+  // Group active nodes by signed hop level
+  const byHop = new Map<number, string[]>();
+  for (const [id, hop] of hopMap.entries()) {
+    if (id === selectedId) continue;
+    if (!byHop.has(hop)) byHop.set(hop, []);
+    byHop.get(hop)!.push(id);
+  }
+
+  // Arrange each hop tier into a compact, graceful fan directly beside the selected node
+  const rowStepY = 86;
+  const colStepX = 136;
+
+  for (const [hop, ids] of byHop.entries()) {
+    ids.sort((a, b) => (LAYOUT.positions.get(a)?.x ?? 0) - (LAYOUT.positions.get(b)?.x ?? 0));
+    const count = ids.length;
+    const stepX = count > 6 ? 114 : colStepX;
+    const totalW = (count - 1) * stepX;
+
+    ids.forEach((id, idx) => {
+      const base = LAYOUT.positions.get(id)!;
+      const offsetX = -totalW / 2 + idx * stepX;
+      // Gentle organic arch so labels & branches breathe gracefully
+      const archY = Math.abs(offsetX) * 0.045 * (hop > 0 ? 1 : -1);
+      const staggerY = count > 4 ? (idx % 2 === 0 ? -9 : 9) : 0;
+      result.set(id, {
+        x: anchor.x + offsetX,
+        y: anchor.y + hop * rowStepY + archY + staggerY,
+        r: base.r,
+      });
+    });
+  }
+
+  // Gently nudge unrelated background nodes outward from the focus cluster to avoid visual clutter
+  let minFx = anchor.x;
+  let maxFx = anchor.x;
+  let minFy = anchor.y;
+  let maxFy = anchor.y;
+  for (const id of hopMap.keys()) {
+    const p = result.get(id)!;
+    if (p.x < minFx) minFx = p.x;
+    if (p.x > maxFx) maxFx = p.x;
+    if (p.y < minFy) minFy = p.y;
+    if (p.y > maxFy) maxFy = p.y;
+  }
+  const fcx = (minFx + maxFx) / 2;
+  const fcy = (minFy + maxFy) / 2;
+  const clearRx = (maxFx - minFx) / 2 + 125;
+  const clearRy = (maxFy - minFy) / 2 + 105;
+
+  for (const [id, p] of result.entries()) {
+    if (hopMap.has(id)) continue;
+    const dx = p.x - fcx;
+    const dy = p.y - fcy;
+    const norm = Math.hypot(dx / clearRx, dy / clearRy);
+    if (norm < 1.0 && norm > 0.001) {
+      const push = (1.06 - norm) * 0.85;
+      p.x += (dx / norm) * clearRx * push * 0.35;
+      p.y += (dy / norm) * clearRy * push * 0.35;
+    }
+  }
+
+  return result;
+}
 
 // 2D Convex Hull (Monotone Chain) for drawing a smooth Domain Envelope around active nodes
 function computeConvexHull2D(pts: Array<{ x: number; y: number }>): Array<{ x: number; y: number }> {
@@ -389,60 +497,57 @@ export const KnowledgeGraphView: React.FC = () => {
 
   const hasActiveFocus = activationMap.size > 0;
 
-  // Precompute smooth 2D convex hull envelope polygon whenever active domain changes
-  const envelopeHull = useMemo(() => {
-    if (!showEnvelope || !hasActiveFocus || highlightPapersOnly || activationMap.size < 2) {
-      return [];
-    }
-    const pts: Array<{ x: number; y: number }> = [];
-    const pad = 54;
-    for (const id of activationMap.keys()) {
-      const p = LAYOUT.positions.get(id);
-      if (!p) continue;
-      // 8-direction padding around each active node for a smooth organic capsule hull
-      for (let k = 0; k < 8; k++) {
-        const ang = (k / 8) * Math.PI * 2;
-        pts.push({
-          x: p.x + Math.cos(ang) * pad,
-          y: p.y + Math.sin(ang) * pad,
-        });
+  // Live spring-interpolated node positions for smooth gather-on-focus & restore-on-exit
+  const curPosRef = useRef<Map<string, NodePos>>(
+    new Map(Array.from(LAYOUT.positions.entries()).map(([id, p]) => [id, { ...p }]))
+  );
+  const targetPosRef = useRef<Map<string, NodePos>>(
+    new Map(Array.from(LAYOUT.positions.entries()).map(([id, p]) => [id, { ...p }]))
+  );
+
+  // Recompute spring target positions whenever selection/domain changes
+  const targetPositions = useMemo(
+    () => computeTargetPositions(selectedId, activationMap, mode),
+    [activationMap, mode, selectedId]
+  );
+  targetPosRef.current = targetPositions;
+
+  const flyToNodes = useCallback(
+    (ids: string[], maxZoom = 1.15, posSource?: Map<string, NodePos>) => {
+      const canvas = canvasRef.current;
+      if (!canvas || ids.length === 0) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+
+      const map = posSource ?? targetPosRef.current;
+      let minX = Infinity;
+      let maxX = -Infinity;
+      let minY = Infinity;
+      let maxY = -Infinity;
+      for (const id of ids) {
+        const p = map.get(id);
+        if (!p) continue;
+        if (p.x < minX) minX = p.x;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.y > maxY) maxY = p.y;
       }
-    }
-    return computeConvexHull2D(pts);
-  }, [activationMap, hasActiveFocus, highlightPapersOnly, showEnvelope]);
+      if (!Number.isFinite(minX)) return;
 
-  const flyToNodes = useCallback((ids: string[], maxZoom = 1.15) => {
-    const canvas = canvasRef.current;
-    if (!canvas || ids.length === 0) return;
-    const rect = canvas.getBoundingClientRect();
-    if (rect.width < 10 || rect.height < 10) return;
+      const padX = 210;
+      const padY = 160;
+      const spanX = Math.max(240, maxX - minX + padX);
+      const spanY = Math.max(200, maxY - minY + padY);
+      const zoom = Math.min(maxZoom, Math.max(0.24, Math.min(rect.width / spanX, rect.height / spanY)));
 
-    let minX = Infinity;
-    let maxX = -Infinity;
-    let minY = Infinity;
-    let maxY = -Infinity;
-    for (const id of ids) {
-      const p = LAYOUT.positions.get(id);
-      if (!p) continue;
-      if (p.x < minX) minX = p.x;
-      if (p.x > maxX) maxX = p.x;
-      if (p.y < minY) minY = p.y;
-      if (p.y > maxY) maxY = p.y;
-    }
-    if (!Number.isFinite(minX)) return;
-
-    const padX = 240;
-    const padY = 180;
-    const spanX = Math.max(260, maxX - minX + padX);
-    const spanY = Math.max(220, maxY - minY + padY);
-    const zoom = Math.min(maxZoom, Math.max(0.22, Math.min(rect.width / spanX, rect.height / spanY)));
-
-    targetCamRef.current = {
-      x: (minX + maxX) / 2,
-      y: (minY + maxY) / 2,
-      zoom,
-    };
-  }, []);
+      targetCamRef.current = {
+        x: (minX + maxX) / 2,
+        y: (minY + maxY) / 2,
+        zoom,
+      };
+    },
+    []
+  );
 
   const selectAndFocus = useCallback(
     (nodeId: string, overrideMode?: TraversalMode) => {
@@ -452,22 +557,20 @@ export const KnowledgeGraphView: React.FC = () => {
       setSearchOpen(false);
       const actMode = overrideMode ?? mode;
       const act = computeNodeActivation(nodeId, actMode);
-      const ids = Array.from(act.keys());
-      if (ids.length <= 10) {
-        flyToNodes(ids, 1.12);
-      } else {
-        // Fit the entire mother network comfortably so user sees the full envelope & branches
-        flyToNodes(ids, 0.96);
-      }
+      const nextTargets = computeTargetPositions(nodeId, act, actMode);
+      targetPosRef.current = nextTargets;
+      flyToNodes(Array.from(act.keys()), 1.08, nextTargets);
     },
     [flyToNodes, mode]
   );
 
-  // Initial mount focus on default ENPG paper + its mother network
+  // Initial mount focus on default ENPG paper + its clustered mother network
   useEffect(() => {
     const timer = window.setTimeout(() => {
       const act = computeNodeActivation('paper-prl-2025-nn', 'ancestors');
-      flyToNodes(Array.from(act.keys()), 0.95);
+      const nextTargets = computeTargetPositions('paper-prl-2025-nn', act, 'ancestors');
+      targetPosRef.current = nextTargets;
+      flyToNodes(Array.from(act.keys()), 1.02, nextTargets);
     }, 80);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -480,7 +583,7 @@ export const KnowledgeGraphView: React.FC = () => {
     setTrackFilter('all');
     setHighlightPapersOnly(true);
     const paperIds = knowledgeNodes.filter((n) => n.category === 'paper').map((n) => n.id);
-    flyToNodes(paperIds, 0.95);
+    flyToNodes(paperIds, 1.0, LAYOUT.positions);
   };
 
   const handleFitAll = () => {
@@ -488,7 +591,7 @@ export const KnowledgeGraphView: React.FC = () => {
     setHighlightPapersOnly(false);
     setActiveProbeIds(null);
     setTrackFilter('all');
-    flyToNodes(knowledgeNodes.map((n) => n.id), 0.65);
+    flyToNodes(knowledgeNodes.map((n) => n.id), 0.72, LAYOUT.positions);
   };
 
   const handleTrackFilter = (tr: 'all' | KnowledgeTrack) => {
@@ -501,7 +604,7 @@ export const KnowledgeGraphView: React.FC = () => {
       handleFitAll();
     } else {
       const ids = knowledgeNodes.filter((n) => n.track === tr).map((n) => n.id);
-      flyToNodes(ids, 0.95);
+      flyToNodes(ids, 0.98, LAYOUT.positions);
     }
   };
 
@@ -513,7 +616,9 @@ export const KnowledgeGraphView: React.FC = () => {
     setActiveProbeIds(preset.seedIds);
     setSearchOpen(false);
     const act = computeProbeActivation(preset.queryZh, preset.seedIds);
-    flyToNodes(Array.from(act.keys()), 0.95);
+    const nextTargets = computeTargetPositions(preset.seedIds[0], act, 'ancestors');
+    targetPosRef.current = nextTargets;
+    flyToNodes(Array.from(act.keys()), 1.0, nextTargets);
   };
 
   const handleZoomBy = (factor: number) => {
@@ -529,7 +634,7 @@ export const KnowledgeGraphView: React.FC = () => {
     hasActiveFocus,
     lang,
     highlightPapersOnly,
-    envelopeHull,
+    showEnvelope,
   });
   stateRef.current = {
     selectedId,
@@ -537,7 +642,7 @@ export const KnowledgeGraphView: React.FC = () => {
     hasActiveFocus,
     lang,
     highlightPapersOnly,
-    envelopeHull,
+    showEnvelope,
   };
 
   // =========================================================================
@@ -575,24 +680,50 @@ export const KnowledgeGraphView: React.FC = () => {
         hasActiveFocus: hasFocus,
         lang: curLang,
         highlightPapersOnly: papersOnly,
-        envelopeHull: hull,
+        showEnvelope: envVisible,
       } = stateRef.current;
       const curHover = hoveredRef.current;
+
+      // Smooth spring interpolation for every node's live position
+      const curPositions = curPosRef.current;
+      const tgtPositions = targetPosRef.current;
+      for (const [id, cp] of curPositions.entries()) {
+        const tp = tgtPositions.get(id);
+        if (!tp) continue;
+        cp.x += (tp.x - cp.x) * 0.11;
+        cp.y += (tp.y - cp.y) * 0.11;
+      }
+
+      // Compute dynamic 2D convex hull envelope from live spring-interpolated positions
+      let hull: Array<{ x: number; y: number }> = [];
+      if (envVisible && hasFocus && !papersOnly && actMap.size >= 2) {
+        const pts: Array<{ x: number; y: number }> = [];
+        const pad = 46;
+        for (const id of actMap.keys()) {
+          const p = curPositions.get(id);
+          if (!p) continue;
+          for (let k = 0; k < 8; k++) {
+            const ang = (k / 8) * Math.PI * 2;
+            pts.push({ x: p.x + Math.cos(ang) * pad, y: p.y + Math.sin(ang) * pad });
+          }
+        }
+        hull = computeConvexHull2D(pts);
+      }
 
       ctx.save();
       ctx.scale(dpr, dpr);
 
-      // 1. Clean deep-slate background (zero grid, zero distracting noise)
+      // 1. GitHub Dark Dimmed aesthetic backdrop (refined, quiet, high-contrast)
       const bgGrad = ctx.createRadialGradient(
         w * 0.5,
         h * 0.45,
         60,
         w * 0.5,
         h * 0.5,
-        Math.max(w, h) * 0.88
+        Math.max(w, h) * 0.9
       );
-      bgGrad.addColorStop(0, '#0f1629');
-      bgGrad.addColorStop(1, '#080c17');
+      bgGrad.addColorStop(0, '#131b2b');
+      bgGrad.addColorStop(1, '#0d1117');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, w, h);
 
@@ -601,7 +732,7 @@ export const KnowledgeGraphView: React.FC = () => {
       ctx.scale(cam.zoom, cam.zoom);
       ctx.translate(-cam.x, -cam.y);
 
-      // 2. Soft 2D Domain Envelope (wraps selected node + mother/grandmother network)
+      // 2. Soft 2D Domain Envelope (dynamically breathes & hugs clustered mother nodes)
       if (hull.length >= 3) {
         const selNode = curSel ? NODE_MAP.get(curSel) : null;
         const envColor = selNode
@@ -612,7 +743,6 @@ export const KnowledgeGraphView: React.FC = () => {
 
         ctx.save();
         ctx.beginPath();
-        // Smooth closed quadratic curve through hull edge midpoints
         const firstMidX = (hull[hull.length - 1].x + hull[0].x) / 2;
         const firstMidY = (hull[hull.length - 1].y + hull[0].y) / 2;
         ctx.moveTo(firstMidX, firstMidY);
@@ -625,20 +755,20 @@ export const KnowledgeGraphView: React.FC = () => {
         }
         ctx.closePath();
 
-        ctx.fillStyle = `${envColor}14`;
+        ctx.fillStyle = `${envColor}12`;
         ctx.fill();
-        ctx.strokeStyle = `${envColor}66`;
-        ctx.lineWidth = 1.6 / Math.max(0.55, Math.min(1.2, cam.zoom));
-        ctx.setLineDash([7 / cam.zoom, 5 / cam.zoom]);
+        ctx.strokeStyle = `${envColor}58`;
+        ctx.lineWidth = 1.4 / Math.max(0.55, Math.min(1.2, cam.zoom));
+        ctx.setLineDash([6 / cam.zoom, 5 / cam.zoom]);
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.restore();
       }
 
-      // 3. Tree Branches: Dim inactive branches first, then crisp thickened active mother branches on top
+      // 3. Tree Branches using live spring positions
       const drawEdge = (e: KnowledgeEdgeData, activePass: boolean) => {
-        const p1 = LAYOUT.positions.get(e.source);
-        const p2 = LAYOUT.positions.get(e.target);
+        const p1 = curPositions.get(e.source);
+        const p2 = curPositions.get(e.target);
         if (!p1 || !p2) return;
 
         const wgt = e.weight ?? 0.85;
@@ -750,9 +880,9 @@ export const KnowledgeGraphView: React.FC = () => {
       for (const e of knowledgeEdges) drawEdge(e, true);
       ctx.globalAlpha = 1;
 
-      // 4. Knowledge Nodes (Spheres for concepts, Highlighted Golden Diamonds for Top-Crown ENPG Papers)
+      // 4. Knowledge Nodes (using live spring positions)
       for (const n of knowledgeNodes) {
-        const pos = LAYOUT.positions.get(n.id);
+        const pos = curPositions.get(n.id);
         if (!pos) continue;
 
         const isSel = n.id === curSel;
@@ -901,8 +1031,8 @@ export const KnowledgeGraphView: React.FC = () => {
           }
 
           for (const e of knowledgeEdges) {
-            const p1 = LAYOUT.positions.get(e.source);
-            const p2 = LAYOUT.positions.get(e.target);
+            const p1 = curPositions.get(e.source);
+            const p2 = curPositions.get(e.target);
             if (!p1 || !p2) continue;
             const active = hasFocus && (actMap.get(e.source) || 0) > 0 && (actMap.get(e.target) || 0) > 0;
             mctx.strokeStyle = active ? 'rgba(240, 171, 252, 0.78)' : 'rgba(100, 116, 139, 0.2)';
@@ -914,7 +1044,7 @@ export const KnowledgeGraphView: React.FC = () => {
           }
 
           for (const n of knowledgeNodes) {
-            const p = LAYOUT.positions.get(n.id);
+            const p = curPositions.get(n.id);
             if (!p) continue;
             const isSel = n.id === curSel;
             const isPaper = n.category === 'paper';
@@ -971,9 +1101,10 @@ export const KnowledgeGraphView: React.FC = () => {
   const hitTestNode = (wx: number, wy: number): string | null => {
     const cam = camRef.current;
     const extra = 10 / Math.max(0.45, cam.zoom);
+    const curPositions = curPosRef.current;
     for (let i = knowledgeNodes.length - 1; i >= 0; i--) {
       const n = knowledgeNodes[i];
-      const p = LAYOUT.positions.get(n.id);
+      const p = curPositions.get(n.id);
       if (!p) continue;
       const dx = wx - p.x;
       const dy = wy - p.y;
@@ -1025,7 +1156,14 @@ export const KnowledgeGraphView: React.FC = () => {
     if (!dragMovedRef.current) {
       const { wx, wy } = screenToWorld(e.clientX, e.clientY);
       const hit = hitTestNode(wx, wy);
-      if (hit) selectAndFocus(hit);
+      if (hit) {
+        selectAndFocus(hit);
+      } else if (selectedId !== null) {
+        // Clicking empty canvas smoothly releases focus & springs all nodes back to the full tree
+        setSelectedId(null);
+        setActiveProbeIds(null);
+        flyToNodes(knowledgeNodes.map((n) => n.id), 0.72, LAYOUT.positions);
+      }
     }
   };
 
@@ -1552,9 +1690,13 @@ export const KnowledgeGraphView: React.FC = () => {
                       : TRACK_META[selectedNode.track].en}
                   </span>
                   <button
-                    onClick={() => setSelectedId(null)}
+                    onClick={() => {
+                      setSelectedId(null);
+                      setActiveProbeIds(null);
+                      flyToNodes(knowledgeNodes.map((n) => n.id), 0.72, LAYOUT.positions);
+                    }}
                     className="p-1 rounded text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition"
-                    title={t('取消选中', 'Clear selection')}
+                    title={t('退出当前知识点并恢复全景', 'Release focus & restore tree')}
                   >
                     <X className="h-4 w-4" />
                   </button>
