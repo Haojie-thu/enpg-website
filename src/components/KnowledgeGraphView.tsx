@@ -27,7 +27,6 @@ import { FullscreenButton } from './FullscreenButton';
 import {
   CATEGORY_META,
   KNOWLEDGE_PROBES,
-  KnowledgeCategory,
   knowledgeEdges,
   KnowledgeEdgeData,
   KnowledgeNodeData,
@@ -79,6 +78,29 @@ function computeNaturalDepths(): Map<string, number> {
 }
 
 const DEPTH_MAP = computeNaturalDepths();
+const MAX_NON_PAPER_DEPTH = Math.max(
+  1,
+  ...knowledgeNodes
+    .filter((n) => n.category !== 'paper')
+    .map((n) => DEPTH_MAP.get(n.id) ?? 0)
+);
+
+// Unified 3-tier scientific palette: Cool Silver-Blue (roots) -> Sky Cyan (trunk) -> Soft Lavender (upper branches);
+// Warm Champagne Gold (#f59e0b) + Tsinghua Orchid (#c084fc) exclusively reserved for ENPG Crown Papers.
+function getTreeNodePalette(n: KnowledgeNodeData): { color: string; soft: string } {
+  if (n.category === 'paper') {
+    return { color: '#f59e0b', soft: '#fef3c7' };
+  }
+  const d = DEPTH_MAP.get(n.id) ?? 0;
+  const t = Math.min(1, d / MAX_NON_PAPER_DEPTH);
+  if (t < 0.34) {
+    return { color: '#60a5fa', soft: '#bfdbfe' }; // Root steel-blue
+  }
+  if (t < 0.7) {
+    return { color: '#38bdf8', soft: '#bae6fd' }; // Mid-trunk sky cyan
+  }
+  return { color: '#a78bfa', soft: '#ddd6fe' }; // Upper-branch lavender
+}
 
 interface NodePos {
   x: number;
@@ -86,97 +108,159 @@ interface NodePos {
   r: number;
 }
 
-// 2D Organic Bottom-to-Top Tree Layout with ALL ENPG Papers cleanly aligned on the Top Crown
+// Radial Fan Canopy Layout: Compact narrow roots at bottom center -> graceful widening branches ->
+// majestic 2-arc golden crown canopy of all 28 ENPG papers along the top.
 function compute2DTreeLayout(): {
   positions: Map<string, NodePos>;
   bounds: { minX: number; maxX: number; minY: number; maxY: number };
 } {
+  // Use Dagre strictly to obtain crossing-minimized horizontal ordering per depth
   const g = new dagre.graphlib.Graph();
   g.setDefaultEdgeLabel(() => ({}));
-  g.setGraph({
-    rankdir: 'BT',
-    ranker: 'tight-tree',
-    nodesep: 58,
-    ranksep: 82,
-    edgesep: 20,
-    marginx: 64,
-    marginy: 64,
-  });
-
-  for (const n of knowledgeNodes) {
-    g.setNode(n.id, { width: 124, height: 42 });
-  }
+  g.setGraph({ rankdir: 'BT', ranker: 'tight-tree', nodesep: 40, ranksep: 60 });
+  for (const n of knowledgeNodes) g.setNode(n.id, { width: 80, height: 30 });
   for (const e of knowledgeEdges) {
     g.setEdge(e.source, e.target, { weight: Math.round((e.weight ?? 0.85) * 10) });
   }
   dagre.layout(g);
 
   const positions = new Map<string, NodePos>();
-  let minNonPaperY = Infinity;
+  const originY = 720; // Virtual root center below the tree
   let minX = Infinity;
   let maxX = -Infinity;
+  let minY = Infinity;
   let maxY = -Infinity;
 
-  // First pass: place all non-paper concept nodes at their organic multi-depth tree positions
+  // Group non-paper concept nodes by natural topological depth
+  const byDepth = new Map<number, KnowledgeNodeData[]>();
   for (const n of knowledgeNodes) {
     if (n.category === 'paper') continue;
-    const pos = g.node(n.id);
-    if (!pos) continue;
-    const deg = DEGREE_MAP.get(n.id) || 1;
-    const r = Math.min(16, Math.max(8, 7.2 + Math.sqrt(deg) * 2.2));
-    positions.set(n.id, { x: pos.x, y: pos.y, r });
-    if (pos.y < minNonPaperY) minNonPaperY = pos.y;
-    if (pos.x < minX) minX = pos.x;
-    if (pos.x > maxX) maxX = pos.x;
-    if (pos.y > maxY) maxY = pos.y;
+    const d = DEPTH_MAP.get(n.id) ?? 0;
+    if (!byDepth.has(d)) byDepth.set(d, []);
+    byDepth.get(d)!.push(n);
   }
 
-  // Second pass: place ALL ENPG papers cleanly across a compact 2-tier Top Crown canopy
+  // Place non-paper nodes on expanding concentric arcs: narrow at roots (±24°), wide at upper branches (±64°)
+  const sortedDepths = Array.from(byDepth.keys()).sort((a, b) => a - b);
+  let maxBranchRadius = 240;
+
+  for (const d of sortedDepths) {
+    const list = byDepth.get(d)!;
+    list.sort((a, b) => (g.node(a.id)?.x ?? 0) - (g.node(b.id)?.x ?? 0));
+    const t = d / MAX_NON_PAPER_DEPTH; // 0 (root) -> 1 (uppermost non-paper)
+    const radius = 215 + t * 560;
+    if (radius > maxBranchRadius) maxBranchRadius = radius;
+
+    // Fan half-angle widens smoothly from compact bottom (±0.42 rad ≈ 24°) to wide upper canopy (±1.12 rad ≈ 64°)
+    const maxAngle = 0.42 + t * 0.7;
+    const count = list.length;
+
+    list.forEach((n, idx) => {
+      const frac = count === 1 ? 0 : idx / (count - 1) - 0.5;
+      const angle = frac * 2 * maxAngle; // 0 = straight up (-Y)
+      const deg = DEGREE_MAP.get(n.id) || 1;
+      const r = Math.min(14.5, Math.max(7.2, 6.8 + Math.sqrt(deg) * 2.0));
+      // Subtle radius stagger on dense rings so neighbor labels never touch
+      const rOffset = count > 6 ? (idx % 2 === 0 ? -16 : 16) : 0;
+      const rr = radius + rOffset;
+      const x = Math.sin(angle) * rr;
+      const y = originY - Math.cos(angle) * rr;
+      positions.set(n.id, { x, y, r });
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    });
+  }
+
+  // Place ALL 28 ENPG papers along a wide, majestic 2-arc Golden Top Crown
   const papers = knowledgeNodes
     .filter((n) => n.category === 'paper')
     .sort((a, b) => (g.node(a.id)?.x ?? 0) - (g.node(b.id)?.x ?? 0));
 
-  const baseCrownY = (Number.isFinite(minNonPaperY) ? minNonPaperY : 0) - 110;
-  const centerX = Number.isFinite(minX) && Number.isFinite(maxX) ? (minX + maxX) / 2 : 0;
-  const perRow = Math.ceil(papers.length / 2);
-  const paperSpacing = 148;
-  const rowWidth = (perRow - 1) * paperSpacing;
+  const crownMaxAngle = 1.26; // ±72° wide blossoming crown
+  const innerCrownR = maxBranchRadius + 125;
+  const outerCrownR = maxBranchRadius + 215;
 
   papers.forEach((p, idx) => {
-    const row = idx % 2; // 0 = lower crown tier, 1 = upper crown tier (staggered)
-    const col = Math.floor(idx / 2);
-    const x = centerX - rowWidth / 2 + col * paperSpacing + (row === 1 ? paperSpacing * 0.42 : 0);
-    const y = baseCrownY - row * 72;
-    positions.set(p.id, { x, y, r: 12 });
+    const frac = papers.length > 1 ? idx / (papers.length - 1) - 0.5 : 0;
+    const angle = frac * 2 * crownMaxAngle;
+    const rr = idx % 2 === 0 ? innerCrownR : outerCrownR;
+    const x = Math.sin(angle) * rr;
+    const y = originY - Math.cos(angle) * rr;
+    positions.set(p.id, { x, y, r: 11.5 });
     if (x < minX) minX = x;
     if (x > maxX) maxX = x;
+    if (y < minY) minY = y;
+    if (y > maxY) maxY = y;
   });
 
   return {
     positions,
     bounds: {
-      minX: minX - 160,
-      maxX: maxX + 160,
-      minY: baseCrownY - 170,
-      maxY: maxY + 100,
+      minX: minX - 180,
+      maxX: maxX + 180,
+      minY: minY - 120,
+      maxY: maxY + 120,
     },
   };
 }
 
 const LAYOUT = compute2DTreeLayout();
 
-// Compute dynamic spring-clustered target positions when a node is selected:
-// pulls related mother/child concepts neatly beside the selected node; springs back when cleared.
+// Compute dynamic spring-clustered target positions:
+// 1. When "Highlight ENPG Crown Papers" is active -> gather all 28 ENPG papers neatly into a compact 4x7 showcase gallery!
+// 2. When a single node is selected -> pull its mother/grandmother network neatly beside it in a compact fan!
+// 3. When exited -> every node springs gracefully back to the narrow-root, wide-crown fan tree.
 function computeTargetPositions(
   selectedId: string | null,
   activationMap: Map<string, number>,
-  mode: TraversalMode
+  mode: TraversalMode,
+  highlightPapersOnly: boolean
 ): Map<string, NodePos> {
   const result = new Map<string, NodePos>();
   for (const [id, p] of LAYOUT.positions.entries()) {
     result.set(id, { ...p });
   }
 
+  // Case 1: Gather all 28 ENPG Crown Papers into a crisp, centered 4x7 top showcase cluster
+  if (highlightPapersOnly) {
+    const papers = knowledgeNodes
+      .filter((n) => n.category === 'paper')
+      .sort((a, b) => (LAYOUT.positions.get(a.id)?.x ?? 0) - (LAYOUT.positions.get(b.id)?.x ?? 0));
+
+    const cols = 7;
+    const stepX = 162;
+    const stepY = 74;
+    const rows = Math.ceil(papers.length / cols);
+    const totalW = (cols - 1) * stepX;
+    const topY = LAYOUT.bounds.minY + 115;
+
+    papers.forEach((p, idx) => {
+      const rIdx = Math.floor(idx / cols);
+      const cIdx = idx % cols;
+      const base = LAYOUT.positions.get(p.id)!;
+      const rowCols = rIdx === rows - 1 ? papers.length - rIdx * cols : cols;
+      const rowW = (rowCols - 1) * stepX;
+      result.set(p.id, {
+        x: -rowW / 2 + cIdx * stepX,
+        y: topY + rIdx * stepY,
+        r: base.r,
+      });
+    });
+
+    // Gently lower non-paper background nodes slightly so the clustered ENPG showcase has clean air
+    for (const [id, p] of result.entries()) {
+      const node = NODE_MAP.get(id);
+      if (node && node.category !== 'paper' && p.y < topY + rows * stepY + 60) {
+        p.y += 90;
+      }
+    }
+    void totalW;
+    return result;
+  }
+
+  // Case 2: Node selected -> pull mother/child network neatly beside it
   if (!selectedId || activationMap.size <= 1) {
     return result;
   }
@@ -184,8 +268,6 @@ function computeTargetPositions(
   const anchor = LAYOUT.positions.get(selectedId);
   if (!anchor) return result;
 
-  // Compute signed hop levels from selectedId:
-  // ancestors (mother/grandmother) sit below (+1, +2, ...), descendants sit above (-1, -2, ...)
   const hopMap = new Map<string, number>([[selectedId, 0]]);
   const queue: string[] = [selectedId];
   while (queue.length > 0) {
@@ -195,7 +277,7 @@ function computeTargetPositions(
     if (mode !== 'descendants') {
       for (const e of IN_EDGES.get(cur) || []) {
         if (activationMap.has(e.source) && !hopMap.has(e.source)) {
-          hopMap.set(e.source, curHop >= 0 ? curHop + 1 : curHop + 1);
+          hopMap.set(e.source, curHop + 1);
           queue.push(e.source);
         }
       }
@@ -203,14 +285,13 @@ function computeTargetPositions(
     if (mode !== 'ancestors') {
       for (const e of OUT_EDGES.get(cur) || []) {
         if (activationMap.has(e.target) && !hopMap.has(e.target)) {
-          hopMap.set(e.target, curHop <= 0 ? curHop - 1 : curHop - 1);
+          hopMap.set(e.target, curHop - 1);
           queue.push(e.target);
         }
       }
     }
   }
 
-  // Group active nodes by signed hop level
   const byHop = new Map<number, string[]>();
   for (const [id, hop] of hopMap.entries()) {
     if (id === selectedId) continue;
@@ -218,20 +299,18 @@ function computeTargetPositions(
     byHop.get(hop)!.push(id);
   }
 
-  // Arrange each hop tier into a compact, graceful fan directly beside the selected node
-  const rowStepY = 86;
-  const colStepX = 136;
+  const rowStepY = 82;
+  const colStepX = 132;
 
   for (const [hop, ids] of byHop.entries()) {
     ids.sort((a, b) => (LAYOUT.positions.get(a)?.x ?? 0) - (LAYOUT.positions.get(b)?.x ?? 0));
     const count = ids.length;
-    const stepX = count > 6 ? 114 : colStepX;
+    const stepX = count > 6 ? 112 : colStepX;
     const totalW = (count - 1) * stepX;
 
     ids.forEach((id, idx) => {
       const base = LAYOUT.positions.get(id)!;
       const offsetX = -totalW / 2 + idx * stepX;
-      // Gentle organic arch so labels & branches breathe gracefully
       const archY = Math.abs(offsetX) * 0.045 * (hop > 0 ? 1 : -1);
       const staggerY = count > 4 ? (idx % 2 === 0 ? -9 : 9) : 0;
       result.set(id, {
@@ -242,7 +321,7 @@ function computeTargetPositions(
     });
   }
 
-  // Gently nudge unrelated background nodes outward from the focus cluster to avoid visual clutter
+  // Gently nudge unrelated background nodes outward from the focus cluster
   let minFx = anchor.x;
   let maxFx = anchor.x;
   let minFy = anchor.y;
@@ -413,17 +492,6 @@ const TRACK_FILTERS: Array<'all' | KnowledgeTrack> = [
   'neutrino',
 ];
 
-const LEGEND_CATEGORIES: KnowledgeCategory[] = [
-  'quantum',
-  'scattering',
-  'structure',
-  'reaction',
-  'femtoscopy',
-  'detector',
-  'facility',
-  'paper',
-];
-
 export const KnowledgeGraphView: React.FC = () => {
   const { lang, t } = useApp();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -508,10 +576,10 @@ export const KnowledgeGraphView: React.FC = () => {
     new Map(Array.from(LAYOUT.positions.entries()).map(([id, p]) => [id, { ...p }]))
   );
 
-  // Recompute spring target positions whenever selection/domain changes
+  // Recompute spring target positions whenever selection/domain/highlightPapersOnly changes
   const targetPositions = useMemo(
-    () => computeTargetPositions(selectedId, activationMap, mode),
-    [activationMap, mode, selectedId]
+    () => computeTargetPositions(selectedId, activationMap, mode, highlightPapersOnly),
+    [activationMap, highlightPapersOnly, mode, selectedId]
   );
   targetPosRef.current = targetPositions;
 
@@ -560,33 +628,38 @@ export const KnowledgeGraphView: React.FC = () => {
       setSearchOpen(false);
       const actMode = overrideMode ?? mode;
       const act = computeNodeActivation(nodeId, actMode);
-      const nextTargets = computeTargetPositions(nodeId, act, actMode);
+      const nextTargets = computeTargetPositions(nodeId, act, actMode, false);
       targetPosRef.current = nextTargets;
       flyToNodes(Array.from(act.keys()), 1.08, nextTargets);
     },
     [flyToNodes, mode]
   );
 
-  // Initial mount focus on default ENPG paper + its clustered mother network
+  // Initial mount: show the complete majestic Fan Canopy Tree first so user appreciates the narrow-root, wide-crown aesthetics
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      const act = computeNodeActivation('paper-prl-2025-nn', 'ancestors');
-      const nextTargets = computeTargetPositions('paper-prl-2025-nn', act, 'ancestors');
-      targetPosRef.current = nextTargets;
-      flyToNodes(Array.from(act.keys()), 1.02, nextTargets);
+      setSelectedId(null);
+      flyToNodes(knowledgeNodes.map((n) => n.id), 0.72, LAYOUT.positions);
     }, 80);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleHighlightEnpgPapers = () => {
+    const next = !highlightPapersOnly;
     setSelectedId(null);
     setActiveProbeIds(null);
     setProbeQuery('');
     setTrackFilter('all');
-    setHighlightPapersOnly(true);
-    const paperIds = knowledgeNodes.filter((n) => n.category === 'paper').map((n) => n.id);
-    flyToNodes(paperIds, 1.0, LAYOUT.positions);
+    setHighlightPapersOnly(next);
+    if (next) {
+      const paperIds = knowledgeNodes.filter((n) => n.category === 'paper').map((n) => n.id);
+      const nextTargets = computeTargetPositions(null, new Map(), mode, true);
+      targetPosRef.current = nextTargets;
+      flyToNodes(paperIds, 1.05, nextTargets);
+    } else {
+      flyToNodes(knowledgeNodes.map((n) => n.id), 0.72, LAYOUT.positions);
+    }
   };
 
   const handleFitAll = () => {
@@ -619,7 +692,7 @@ export const KnowledgeGraphView: React.FC = () => {
     setActiveProbeIds(preset.seedIds);
     setSearchOpen(false);
     const act = computeProbeActivation(preset.queryZh, preset.seedIds);
-    const nextTargets = computeTargetPositions(preset.seedIds[0], act, 'ancestors');
+    const nextTargets = computeTargetPositions(preset.seedIds[0], act, 'ancestors', false);
     targetPosRef.current = nextTargets;
     flyToNodes(Array.from(act.keys()), 1.0, nextTargets);
   };
@@ -792,26 +865,26 @@ export const KnowledgeGraphView: React.FC = () => {
         const cy2 = p2.y - dy * 0.48;
 
         const targetNode = NODE_MAP.get(e.target);
-        const branchColor =
-          targetNode?.category === 'paper'
-            ? '#fbbf24'
-            : targetNode
-            ? CATEGORY_META[targetNode.category].color
-            : '#94a3b8';
+        const sourceDeg = DEGREE_MAP.get(e.source) || 1;
+        const sourceDepth = DEPTH_MAP.get(e.source) ?? 0;
+        const branchPalette = targetNode ? getTreeNodePalette(targetNode) : { color: '#64748b', soft: '#94a3b8' };
+        const branchColor = branchPalette.color;
 
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y);
         ctx.bezierCurveTo(cx1, cy1, cx2, cy2, p2.x, p2.y);
 
+        // Tapered organic branch width: thicker near root trunks, delicate hairlines toward outer tips
+        const taperFactor = Math.max(0.7, 1.65 - (sourceDepth / MAX_NON_PAPER_DEPTH) * 0.85) * (sourceDeg >= 6 ? 1.2 : 1.0);
         const zoomNorm = Math.max(0.58, Math.min(1.15, cam.zoom));
         if (activePass) {
-          ctx.strokeStyle = isDirect ? '#f0abfc' : branchColor;
-          ctx.globalAlpha = isDirect ? 0.96 : 0.84;
-          ctx.lineWidth = (isDirect ? 2.8 : 1.9 + wgt * 0.4) / zoomNorm;
+          ctx.strokeStyle = isDirect ? '#e879f9' : branchColor;
+          ctx.globalAlpha = isDirect ? 0.96 : 0.82;
+          ctx.lineWidth = (isDirect ? 2.6 : 1.7 + wgt * 0.35) / zoomNorm;
         } else {
           ctx.strokeStyle = hasFocus ? '#334155' : '#475569';
-          ctx.globalAlpha = hasFocus ? 0.11 : 0.28;
-          ctx.lineWidth = (hasFocus ? 0.85 : 1.05) / zoomNorm;
+          ctx.globalAlpha = hasFocus ? 0.08 : Math.min(0.38, 0.16 + taperFactor * 0.12);
+          ctx.lineWidth = (hasFocus ? 0.75 : taperFactor) / zoomNorm;
         }
         ctx.stroke();
 
@@ -883,7 +956,7 @@ export const KnowledgeGraphView: React.FC = () => {
       for (const e of knowledgeEdges) drawEdge(e, true);
       ctx.globalAlpha = 1;
 
-      // 4. Knowledge Nodes (using live spring positions)
+      // 4. Knowledge Nodes (Unified 3-tier scientific palette + Champagne Gold ENPG Crown + LOD Typography)
       for (const n of knowledgeNodes) {
         const pos = curPositions.get(n.id);
         if (!pos) continue;
@@ -893,16 +966,16 @@ export const KnowledgeGraphView: React.FC = () => {
         const isPaper = n.category === 'paper';
         const act = actMap.get(n.id) || 0;
         const isDimmed = hasFocus && act <= 0 && !isHov;
-        const color = isPaper ? '#f59e0b' : CATEGORY_META[n.category].color;
-        const soft = isPaper ? '#fde68a' : CATEGORY_META[n.category].soft;
+        const { color, soft } = getTreeNodePalette(n);
+        const deg = DEGREE_MAP.get(n.id) || 1;
         const r = pos.r;
 
         // Soft aura for selected, hovered, or active ENPG crown papers
         if (isSel || isHov || (isPaper && !isDimmed)) {
-          const auraR = r * (isSel ? 2.5 : isPaper ? 2.1 : 2.0);
+          const auraR = r * (isSel ? 2.4 : isPaper ? 2.0 : 1.9);
           const gGrad = ctx.createRadialGradient(pos.x, pos.y, r * 0.3, pos.x, pos.y, auraR);
-          gGrad.addColorStop(0, `${color}48`);
-          gGrad.addColorStop(1, 'rgba(8, 12, 23, 0)');
+          gGrad.addColorStop(0, `${color}42`);
+          gGrad.addColorStop(1, 'rgba(13, 17, 23, 0)');
           ctx.globalAlpha = 1;
           ctx.fillStyle = gGrad;
           ctx.beginPath();
@@ -910,14 +983,14 @@ export const KnowledgeGraphView: React.FC = () => {
           ctx.fill();
         }
 
-        ctx.globalAlpha = isDimmed ? (isPaper ? 0.35 : 0.16) : 1;
+        ctx.globalAlpha = isDimmed ? (isPaper ? 0.3 : 0.14) : 1;
 
         if (isPaper) {
-          // Crown ENPG Paper: Golden Diamond + Purple Outer Halo
-          ctx.strokeStyle = isSel ? '#ffffff' : '#e879f9';
-          ctx.lineWidth = isSel ? 1.8 : 1.1;
+          // Crown ENPG Paper: Golden Diamond + Tsinghua Orchid Ring
+          ctx.strokeStyle = isSel ? '#ffffff' : '#c084fc';
+          ctx.lineWidth = isSel ? 1.8 : 1.05;
           ctx.beginPath();
-          ctx.arc(pos.x, pos.y, r + 5, 0, Math.PI * 2);
+          ctx.arc(pos.x, pos.y, r + 4.5, 0, Math.PI * 2);
           ctx.stroke();
 
           ctx.fillStyle = color;
@@ -929,15 +1002,14 @@ export const KnowledgeGraphView: React.FC = () => {
           ctx.closePath();
           ctx.fill();
           ctx.strokeStyle = '#fef3c7';
-          ctx.lineWidth = 1.2;
+          ctx.lineWidth = 1.1;
           ctx.stroke();
         } else {
-          // Concept Node: Clean Refined Sphere
           if (isSel || isHov) {
             ctx.strokeStyle = isSel ? '#f8fafc' : soft;
-            ctx.lineWidth = isSel ? 1.6 : 1.0;
+            ctx.lineWidth = isSel ? 1.5 : 1.0;
             ctx.beginPath();
-            ctx.arc(pos.x, pos.y, r + 4.5, 0, Math.PI * 2);
+            ctx.arc(pos.x, pos.y, r + 4, 0, Math.PI * 2);
             ctx.stroke();
           }
 
@@ -958,35 +1030,65 @@ export const KnowledgeGraphView: React.FC = () => {
           ctx.fill();
         }
 
-        // Crisp Node Label (ENPG Crown Papers always prominent; active mother chain always readable)
-        const showLabel = isSel || isHov || isPaper || !isDimmed || cam.zoom >= 0.75;
+        // LOD Progressive Typography:
+        // Panoramic view -> ultra-clean frameless star-map text on hubs & ENPG papers (breathes cleanly)
+        // Focused / Zoomed view -> crisp pill badge for clustered active domain nodes
+        const isHub = deg >= 5;
+        const showLabel =
+          isSel ||
+          isHov ||
+          (hasFocus && !isDimmed) ||
+          (isPaper && (!hasFocus || papersOnly)) ||
+          (!hasFocus && (isHub || cam.zoom >= 0.82));
+
         if (showLabel) {
           const title = curLang === 'zh' ? n.titleZh : n.titleEn;
-          const displayTitle = title.length > 18 ? title.slice(0, 17) + '…' : title;
-          ctx.globalAlpha = isDimmed ? (isPaper ? 0.45 : 0.18) : 0.96;
-          ctx.font = `${isSel || isHov || isPaper ? '600' : '500'} 11.5px ui-sans-serif, system-ui, -apple-system, sans-serif`;
-          const tw = ctx.measureText(displayTitle).width;
+          const shortCrownTitle =
+            isPaper && !isSel && !isHov && !papersOnly && cam.zoom < 0.78
+              ? title.split('·')[0].trim()
+              : title.length > 17
+              ? title.slice(0, 16) + '…'
+              : title;
 
-          const labelY = isPaper ? pos.y - r - 18 : pos.y + r + 15;
-          ctx.fillStyle = isSel
-            ? 'rgba(102, 8, 116, 0.94)'
-            : isPaper
-            ? 'rgba(120, 53, 15, 0.88)'
-            : 'rgba(8, 12, 23, 0.82)';
-          ctx.beginPath();
-          ctx.roundRect(pos.x - tw / 2 - 6, labelY - 10, tw + 12, 20, 4);
-          ctx.fill();
+          const usePill = isSel || isHov || (hasFocus && !isDimmed) || (papersOnly && isPaper);
+          ctx.globalAlpha = isDimmed ? 0.2 : 0.96;
+          ctx.font = `${isSel || isHov || isPaper ? '600' : '500'} ${
+            usePill ? 11.5 : 11
+          }px ui-sans-serif, system-ui, -apple-system, sans-serif`;
 
-          if (isSel || (isPaper && (!hasFocus || act > 0 || papersOnly))) {
-            ctx.strokeStyle = isSel ? 'rgba(240, 171, 252, 0.9)' : 'rgba(251, 191, 36, 0.65)';
-            ctx.lineWidth = 1;
-            ctx.stroke();
+          const labelY = isPaper ? pos.y - r - 16 : pos.y + r + 14;
+
+          if (usePill) {
+            const tw = ctx.measureText(shortCrownTitle).width;
+            ctx.fillStyle = isSel
+              ? 'rgba(102, 8, 116, 0.94)'
+              : isPaper
+              ? 'rgba(120, 53, 15, 0.86)'
+              : 'rgba(13, 17, 23, 0.86)';
+            ctx.beginPath();
+            ctx.roundRect(pos.x - tw / 2 - 6, labelY - 9.5, tw + 12, 19, 4);
+            ctx.fill();
+
+            if (isSel || isPaper) {
+              ctx.strokeStyle = isSel ? 'rgba(240, 171, 252, 0.9)' : 'rgba(251, 191, 36, 0.6)';
+              ctx.lineWidth = 0.9;
+              ctx.stroke();
+            }
+
+            ctx.fillStyle = isSel || isHov ? '#ffffff' : isPaper ? '#fef3c7' : '#e2e8f0';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(shortCrownTitle, pos.x, labelY);
+          } else {
+            // Frameless star-map text with subtle dark halo stroke for effortless legibility
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = 'rgba(13, 17, 23, 0.85)';
+            ctx.strokeText(shortCrownTitle, pos.x, labelY);
+            ctx.fillStyle = isPaper ? '#fde68a' : '#cbd5e1';
+            ctx.fillText(shortCrownTitle, pos.x, labelY);
           }
-
-          ctx.fillStyle = isSel || isHov ? '#ffffff' : isPaper ? '#fef3c7' : '#e2e8f0';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(displayTitle, pos.x, labelY);
         }
       }
 
@@ -1161,9 +1263,10 @@ export const KnowledgeGraphView: React.FC = () => {
       const hit = hitTestNode(wx, wy);
       if (hit) {
         selectAndFocus(hit);
-      } else if (selectedId !== null) {
-        // Clicking empty canvas smoothly releases focus & springs all nodes back to the full tree
+      } else if (selectedId !== null || highlightPapersOnly) {
+        // Clicking empty canvas smoothly releases focus & springs all nodes back to the fan canopy tree
         setSelectedId(null);
+        setHighlightPapersOnly(false);
         setActiveProbeIds(null);
         flyToNodes(knowledgeNodes.map((n) => n.id), 0.72, LAYOUT.positions);
       }
@@ -1561,18 +1664,25 @@ export const KnowledgeGraphView: React.FC = () => {
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 text-[11px] text-slate-500 dark:text-slate-400">
-              {LEGEND_CATEGORIES.map((cat) => (
-                <span key={cat} className="inline-flex items-center gap-1.5">
-                  <span
-                    className={`inline-block w-2 h-2 ${cat === 'paper' ? 'rotate-45' : 'rounded-full'}`}
-                    style={{
-                      backgroundColor: cat === 'paper' ? '#f59e0b' : CATEGORY_META[cat].color,
-                    }}
-                  />
-                  <span>{lang === 'zh' ? CATEGORY_META[cat].zh : CATEGORY_META[cat].en}</span>
+            <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block w-2 h-2 rounded-full bg-[#60a5fa]" />
+                <span>{t('量子与核根基', 'Quantum Roots')}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block w-2 h-2 rounded-full bg-[#38bdf8]" />
+                <span>{t('核心理论与探测', 'Theory & Detectors')}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block w-2 h-2 rounded-full bg-[#a78bfa]" />
+                <span>{t('实验装置与方法', 'Methods & Facilities')}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block w-2 h-2 rotate-45 bg-[#f59e0b]" />
+                <span className="font-medium text-amber-600 dark:text-amber-400">
+                  {t('ENPG 顶层成果', 'ENPG Crown Papers')}
                 </span>
-              ))}
+              </span>
             </div>
           </div>
         </div>
