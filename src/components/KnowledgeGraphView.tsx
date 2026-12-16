@@ -10,11 +10,14 @@ import {
   Award,
   BookOpen,
   Compass,
+  Download,
   ExternalLink,
   Focus,
   GitBranch,
   Layers,
   Maximize,
+  Maximize2,
+  Minimize2,
   Search,
   Sparkles,
   X,
@@ -339,6 +342,30 @@ export const KnowledgeGraphView: React.FC = () => {
   const [activeProbeIds, setActiveProbeIds] = useState<string[] | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [labels, setLabels] = useState<ScreenLabel[]>([]);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  // Track native browser fullscreen state for true full-bleed presentation
+  useEffect(() => {
+    const onFsChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    const el = containerRef.current;
+    if (!el) return;
+    try {
+      if (!document.fullscreenElement) {
+        await el.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // Ignore browser fullscreen restriction
+    }
+  };
 
   // Three.js scene refs
   const threeRef = useRef<{
@@ -348,7 +375,8 @@ export const KnowledgeGraphView: React.FC = () => {
     controls: OrbitControls;
     nodeMeshes: Map<string, THREE.Mesh>;
     nodeRings: Map<string, THREE.Mesh>;
-    edgeLines: Array<{ edge: KnowledgeEdgeData; line: THREE.Line }>;
+    edgeLines: Array<{ edge: KnowledgeEdgeData; line: THREE.Line; curve: THREE.CubicBezierCurve3 }>;
+    activeBranchGroup: THREE.Group;
     envelopeGroup: THREE.Group;
     flyTargetPos: THREE.Vector3 | null;
     flyTargetLook: THREE.Vector3 | null;
@@ -617,7 +645,11 @@ export const KnowledgeGraphView: React.FC = () => {
     }
 
     // Build 3D Organic Tree Branches (CubicBezierCurve3, calm & non-strobing)
-    const edgeLines: Array<{ edge: KnowledgeEdgeData; line: THREE.Line }> = [];
+    const edgeLines: Array<{
+      edge: KnowledgeEdgeData;
+      line: THREE.Line;
+      curve: THREE.CubicBezierCurve3;
+    }> = [];
     for (const e of knowledgeEdges) {
       const p1 = FOREST_3D.get(e.source)?.pos;
       const p2 = FOREST_3D.get(e.target)?.pos;
@@ -639,8 +671,12 @@ export const KnowledgeGraphView: React.FC = () => {
       });
       const line = new THREE.Line(geo, mat);
       scene.add(line);
-      edgeLines.push({ edge: e, line });
+      edgeLines.push({ edge: e, line, curve });
     }
+
+    // Thick 3D Tube Branches Group for active mother-network paths (clearly visible in WebGL)
+    const activeBranchGroup = new THREE.Group();
+    scene.add(activeBranchGroup);
 
     // Dynamic 3D Domain Envelope Group (rebuilt whenever domain selection changes)
     const envelopeGroup = new THREE.Group();
@@ -654,6 +690,7 @@ export const KnowledgeGraphView: React.FC = () => {
       nodeMeshes,
       nodeRings,
       edgeLines,
+      activeBranchGroup,
       envelopeGroup,
       flyTargetPos: null,
       flyTargetLook: null,
@@ -962,7 +999,7 @@ export const KnowledgeGraphView: React.FC = () => {
   useEffect(() => {
     const ctx = threeRef.current;
     if (!ctx) return;
-    const { nodeMeshes, nodeRings, edgeLines, envelopeGroup } = ctx;
+    const { nodeMeshes, nodeRings, edgeLines, activeBranchGroup, envelopeGroup } = ctx;
 
     // 1. Update node & ring opacities / emissive intensities
     for (const n of knowledgeNodes) {
@@ -995,8 +1032,18 @@ export const KnowledgeGraphView: React.FC = () => {
       }
     }
 
-    // 2. Update 3D branch opacities & colors
-    for (const { edge, line } of edgeLines) {
+    // 2. Rebuild thick 3D glowing TubeGeometry branches for active mother-network paths
+    while (activeBranchGroup.children.length > 0) {
+      const child = activeBranchGroup.children.pop()!;
+      if (child instanceof THREE.Mesh) {
+        child.geometry.dispose();
+        if (Array.isArray(child.material)) child.material.forEach((m) => m.dispose());
+        else child.material.dispose();
+      }
+    }
+
+    // Update thin background lines & build thick 3D tubes for active paths (node -> mother -> grandmother -> root)
+    for (const { edge, line, curve } of edgeLines) {
       const mat = line.material as THREE.LineBasicMaterial;
       const sAct = activationMap.get(edge.source) || 0;
       const tAct = activationMap.get(edge.target) || 0;
@@ -1007,8 +1054,24 @@ export const KnowledgeGraphView: React.FC = () => {
 
       if (hasActiveFocus) {
         if (edgeActive) {
-          mat.color.set(isDirect ? '#f0abfc' : CATEGORY_META[NODE_MAP.get(edge.target)!.category].color);
-          mat.opacity = isDirect ? 0.92 : 0.62;
+          mat.opacity = 0.0; // Replaced by crisp 3D TubeGeometry branch
+          const targetCat = NODE_MAP.get(edge.target)?.category ?? 'quantum';
+          const branchColor = isDirect
+            ? '#f0abfc'
+            : targetCat === 'paper'
+            ? '#fbbf24'
+            : CATEGORY_META[targetCat].color;
+          const tubeRadius = isDirect ? 0.145 : 0.092;
+          const tubeGeo = new THREE.TubeGeometry(curve, 22, tubeRadius, 7, false);
+          const tubeMat = new THREE.MeshStandardMaterial({
+            color: branchColor,
+            emissive: branchColor,
+            emissiveIntensity: isDirect ? 0.65 : 0.38,
+            roughness: 0.35,
+            transparent: true,
+            opacity: isDirect ? 0.95 : 0.78,
+          });
+          activeBranchGroup.add(new THREE.Mesh(tubeGeo, tubeMat));
         } else {
           mat.color.set('#334155');
           mat.opacity = 0.08;
@@ -1017,7 +1080,7 @@ export const KnowledgeGraphView: React.FC = () => {
         mat.color.set(
           isDirect ? '#f0abfc' : CATEGORY_META[NODE_MAP.get(edge.target)!.category].color
         );
-        mat.opacity = isDirect ? 0.88 : 0.26;
+        mat.opacity = isDirect ? 0.88 : 0.28;
       }
     }
 
@@ -1132,13 +1195,116 @@ export const KnowledgeGraphView: React.FC = () => {
     []
   );
 
+  // Export selected node + full mother-network (ancestors + edges) as an AI-ready learning-path prompt .txt
+  const handleExportMotherNetworkTxt = useCallback(() => {
+    if (!selectedNode) return;
+
+    const motherAct = computeNodeActivation(selectedNode.id, 'ancestors');
+    const motherIds = new Set(motherAct.keys());
+    const orderedNodes = Array.from(motherIds)
+      .map((id) => ({
+        node: NODE_MAP.get(id)!,
+        depth: DEPTH_MAP.get(id) ?? 0,
+        weight: motherAct.get(id) ?? 1,
+      }))
+      .filter((x) => Boolean(x.node))
+      .sort((a, b) => a.depth - b.depth || b.weight - a.weight);
+
+    const subEdges = knowledgeEdges.filter(
+      (e) => motherIds.has(e.source) && motherIds.has(e.target)
+    );
+
+    const lines: string[] = [];
+    lines.push('====================================================================');
+    lines.push('给 AI 助手的提示词（可直接全文复制或上传给 ChatGPT / Claude / Gemini / DeepSeek）');
+    lines.push('====================================================================');
+    lines.push(
+      `你是一位资深的实验核物理与量子力学导师。我希望系统掌握目标知识点「${selectedNode.titleZh}（${selectedNode.titleEn}）」。`
+    );
+    lines.push(
+      '下方附带了清华大学实验核物理组（ENPG）第一性原理知识森林中，与该目标直接及间接相关的完整“母知识网络”（从底层量子力学与核物理根基，逐级推演至目标前沿知识点/论文的 DAG 依赖结构）。'
+    );
+    lines.push('请你基于这份母知识网络，为我规划一份量身定制的自学路线：');
+    lines.push('1. 用通俗直觉概括从最底层根基一路走到该目标知识点的核心物理主线；');
+    lines.push('2. 按由浅入深的阶段（建议 3–5 个阶段），说明每个阶段必须掌握的关键概念、核心公式与物理图像；');
+    lines.push('3. 指出推导链路中最容易混淆或卡壳的难点（避坑指南）；');
+    lines.push('4. 结合下方列出的经典教材章节与论文 DOI，给出具体的阅读先后顺序与自测思考题。');
+    lines.push('');
+    lines.push('====================================================================');
+    lines.push('一、目标知识点详情');
+    lines.push('====================================================================');
+    lines.push(`名称：${selectedNode.titleZh} / ${selectedNode.titleEn}`);
+    lines.push(`分类：${CATEGORY_META[selectedNode.category].zh} · ${TRACK_META[selectedNode.track].zh}`);
+    lines.push(`物理概述：${selectedNode.summaryZh}`);
+    if (selectedNode.formula) {
+      lines.push(`核心方程（LaTeX）：${selectedNode.formula}`);
+    }
+    if (selectedNode.paperMeta) {
+      lines.push(
+        `发表文献：${selectedNode.paperMeta.journal}${
+          selectedNode.paperMeta.doi ? ` | DOI: https://doi.org/${selectedNode.paperMeta.doi}` : ''
+        }`
+      );
+    }
+    lines.push('');
+    lines.push('====================================================================');
+    lines.push(`二、完整母知识网络节点清单（共 ${orderedNodes.length} 个节点，按基础 → 前沿排序）`);
+    lines.push('====================================================================');
+    orderedNodes.forEach(({ node, depth, weight }, idx) => {
+      const tag = node.id === selectedNode.id ? '【目标节点】' : `[前置深度 ${depth} | 关联度 ${weight.toFixed(2)}]`;
+      lines.push(`${idx + 1}. ${node.titleZh}（${node.titleEn}） ${tag}`);
+      lines.push(`   - 摘要：${node.summaryZh}`);
+      if (node.formula) {
+        lines.push(`   - 方程：${node.formula}`);
+      }
+      if (node.references.length > 0) {
+        const refs = node.references
+          .map((r) => (r.url && r.url.startsWith('http') ? `${r.labelZh} (${r.url})` : r.labelZh))
+          .join('；');
+        lines.push(`   - 参考来源：${refs}`);
+      }
+      lines.push('');
+    });
+
+    lines.push('====================================================================');
+    lines.push(`三、知识点之间的推演依赖边（共 ${subEdges.length} 条，前置母节点 --> 衍生子节点）`);
+    lines.push('====================================================================');
+    subEdges.forEach((e) => {
+      const s = NODE_MAP.get(e.source);
+      const tg = NODE_MAP.get(e.target);
+      if (!s || !tg) return;
+      const rel = e.relationZh ? ` [${e.relationZh} | 权重 ${(e.weight ?? 0.85).toFixed(2)}]` : '';
+      lines.push(`- ${s.titleZh} --> ${tg.titleZh}${rel}`);
+    });
+    lines.push('');
+    lines.push('--- 来源：清华大学实验核物理组 ENPG 3D 知识森林 (https://haojie-thu.github.io/enpg-website/#/knowledge) ---');
+
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const safeName = selectedNode.titleZh
+      .replace(/[\\/:*?"<>|\s·]+/g, '_')
+      .replace(/^_+|_+$/g, '');
+    a.href = url;
+    a.download = `ENPG_学习路径_${safeName}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, [selectedNode]);
+
   return (
     <div
       ref={containerRef}
-      className="flex flex-col border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-950 overflow-hidden"
+      className={`flex flex-col bg-white dark:bg-slate-950 overflow-hidden ${
+        isFullscreen
+          ? 'h-screen w-screen rounded-none border-0'
+          : 'border border-slate-200 dark:border-slate-800 rounded-xl'
+      }`}
     >
-      {/* Top Toolbar */}
-      <div className="border-b border-slate-200 dark:border-slate-800 px-4 py-3 space-y-2.5">
+      {/* Top Toolbar (auto-hidden in immersive fullscreen for maximum presentation space) */}
+      {!isFullscreen && (
+        <div className="border-b border-slate-200 dark:border-slate-800 px-4 py-3 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-1.5">
             {TRACK_FILTERS.map((tr) => {
@@ -1352,11 +1518,41 @@ export const KnowledgeGraphView: React.FC = () => {
           </div>
         </div>
       </div>
+      )}
 
       {/* Main Split Workspace: 3D Knowledge Forest + Right Inspector */}
-      <div className="flex flex-col lg:flex-row h-[75vh] min-h-[600px] max-h-[880px]">
+      <div
+        className={`flex flex-col lg:flex-row ${
+          isFullscreen ? 'flex-1 min-h-0 h-full' : 'h-[75vh] min-h-[600px] max-h-[880px]'
+        }`}
+      >
         <div className="relative flex-1 min-h-[420px] bg-[#070b15] overflow-hidden select-none">
           <div ref={mountRef} className="w-full h-full" />
+
+          {/* Top-Right Floating Fullscreen Presentation Button */}
+          <div className="absolute top-3 right-3 z-20 flex items-center gap-2">
+            {isFullscreen && (
+              <button
+                onClick={handleFitAll}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-slate-950/88 border border-slate-700/80 text-xs font-medium text-slate-200 hover:border-purple-400 transition"
+              >
+                <Maximize className="h-3.5 w-3.5" />
+                <span>{t('森林全景', 'Forest View')}</span>
+              </button>
+            )}
+            <button
+              onClick={toggleFullscreen}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-slate-950/88 border border-slate-700/80 text-xs font-medium text-slate-100 hover:border-purple-400 transition"
+              title={isFullscreen ? t('退出全屏演示', 'Exit Fullscreen') : t('进入全屏演示', 'Fullscreen Presentation')}
+            >
+              {isFullscreen ? (
+                <Minimize2 className="h-3.5 w-3.5 text-purple-300" />
+              ) : (
+                <Maximize2 className="h-3.5 w-3.5 text-purple-300" />
+              )}
+              <span>{isFullscreen ? t('退出全屏', 'Exit Fullscreen') : t('全屏演示', 'Fullscreen')}</span>
+            </button>
+          </div>
 
           {/* Crisp 2D Projected HTML Labels */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -1457,6 +1653,22 @@ export const KnowledgeGraphView: React.FC = () => {
                     )}
                   </div>
                 )}
+
+                {/* Export Mother Network + AI Learning Prompt (.txt) */}
+                <div className="pt-2">
+                  <button
+                    onClick={handleExportMotherNetworkTxt}
+                    className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-md bg-[#660874] hover:bg-[#52065d] text-white text-xs font-medium transition"
+                  >
+                    <Download className="h-3.5 w-3.5 shrink-0" />
+                    <span>
+                      {t(
+                        '下载母知识网络与 AI 学习路线提示词 (.txt)',
+                        'Download Mother Network & AI Study Prompt (.txt)'
+                      )}
+                    </span>
+                  </button>
+                </div>
               </div>
 
               {/* Physical Intuition & Formula */}
