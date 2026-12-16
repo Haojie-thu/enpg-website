@@ -13,12 +13,12 @@ export const KnowledgePage: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
         <div className="space-y-2 max-w-3xl">
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-            {t('核物理第一性原理 3D 知识森林', '3D First-Principles Nuclear Physics Forest')}
+            {t('核物理第一性原理知识森林', 'First-Principles Nuclear Physics Knowledge Forest')}
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
             {t(
-              '以 3D 森林形态从量子力学与基本相互作用根基自下而上自然生长，树冠顶端以菱晶星标重点高亮 ENPG 课题组发表成果。点击任意知识点，系统自动将其与母知识点关联并绘制 3D 半透明领域包络面，清晰呈现该领域的完整知识脉络与 DOI 考证来源。',
-              'A 3D knowledge forest growing bottom-up from textbook quantum foundations to highlighted ENPG crown publications. Click any concept to connect it with its mother concepts inside a live 3D translucent domain envelope with KaTeX formulas and verified DOIs.'
+              '从量子力学、散射理论与原子核结构等教材根基自下而上自然生长，将 ENPG 课题组发表成果整齐置顶高亮。点击任意知识点即可展开清晰的母知识树枝与领域包络面，并支持一键下载母网络与 AI 学习路线提示词 (.txt)。',
+              'Growing bottom-up from textbook quantum mechanics, scattering, and nuclear structure with ENPG publications highlighted along the top crown. Click any concept to inspect its mother branches, domain envelope, and download an AI study-path prompt (.txt).'
             )}
           </p>
         </div>

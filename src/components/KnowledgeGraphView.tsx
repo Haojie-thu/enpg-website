@@ -1,7 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import * as THREE from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { ConvexGeometry } from 'three/examples/jsm/geometries/ConvexGeometry.js';
+import dagre from '@dagrejs/dagre';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import {
@@ -21,6 +19,8 @@ import {
   Search,
   Sparkles,
   X,
+  ZoomIn,
+  ZoomOut,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { FullscreenButton } from './FullscreenButton';
@@ -79,123 +79,116 @@ function computeNaturalDepths(): Map<string, number> {
 }
 
 const DEPTH_MAP = computeNaturalDepths();
-const MAX_DEPTH = Math.max(1, ...Array.from(DEPTH_MAP.values()));
 
-// Deterministic hash for natural organic jitter
-function seededUnit(seed: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < seed.length; i++) {
-    h ^= seed.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return ((h >>> 0) % 10000) / 10000;
+interface NodePos {
+  x: number;
+  y: number;
+  r: number;
 }
 
-// Track sector angles in 3D Knowledge Forest (XZ plane)
-const TRACK_SECTOR: Record<KnowledgeTrack, { angle: number; spread: number; baseR: number }> = {
-  fundamental: { angle: 0, spread: Math.PI * 2, baseR: 4.5 },
-  symmetry: { angle: 0.35, spread: 1.05, baseR: 13 },
-  femtoscopy: { angle: 1.85, spread: 1.35, baseR: 15 },
-  src: { angle: 3.35, spread: 0.72, baseR: 13.5 },
-  detector: { angle: 4.55, spread: 0.95, baseR: 14 },
-  neutrino: { angle: 5.55, spread: 0.65, baseR: 14.5 },
-};
+// 2D Organic Bottom-to-Top Tree Layout with ALL ENPG Papers cleanly aligned on the Top Crown
+function compute2DTreeLayout(): {
+  positions: Map<string, NodePos>;
+  bounds: { minX: number; maxX: number; minY: number; maxY: number };
+} {
+  const g = new dagre.graphlib.Graph();
+  g.setDefaultEdgeLabel(() => ({}));
+  g.setGraph({
+    rankdir: 'BT',
+    ranker: 'tight-tree',
+    nodesep: 88,
+    ranksep: 118,
+    edgesep: 30,
+    marginx: 80,
+    marginy: 80,
+  });
 
-interface ForestNode3D {
-  id: string;
-  pos: THREE.Vector3;
-  radius: number;
-}
-
-// Compute organic 3D Knowledge Forest coordinates (roots at bottom center -> canopies branching upward)
-function compute3DForestLayout(): Map<string, ForestNode3D> {
-  const map = new Map<string, ForestNode3D>();
-
-  // Group by track for clean angular ordering within each tree
-  const byTrack = new Map<KnowledgeTrack, KnowledgeNodeData[]>();
   for (const n of knowledgeNodes) {
-    if (!byTrack.has(n.track)) byTrack.set(n.track, []);
-    byTrack.get(n.track)!.push(n);
+    g.setNode(n.id, { width: 152, height: 50 });
+  }
+  for (const e of knowledgeEdges) {
+    g.setEdge(e.source, e.target, { weight: Math.round((e.weight ?? 0.85) * 10) });
+  }
+  dagre.layout(g);
+
+  const positions = new Map<string, NodePos>();
+  let minNonPaperY = Infinity;
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+
+  // First pass: place all non-paper concept nodes at their organic multi-depth tree positions
+  for (const n of knowledgeNodes) {
+    if (n.category === 'paper') continue;
+    const pos = g.node(n.id);
+    if (!pos) continue;
+    const deg = DEGREE_MAP.get(n.id) || 1;
+    const r = Math.min(17.5, Math.max(8.5, 7.5 + Math.sqrt(deg) * 2.5));
+    positions.set(n.id, { x: pos.x, y: pos.y, r });
+    if (pos.y < minNonPaperY) minNonPaperY = pos.y;
+    if (pos.x < minX) minX = pos.x;
+    if (pos.x > maxX) maxX = pos.x;
+    if (pos.y > maxY) maxY = pos.y;
   }
 
-  for (const [track, nodes] of byTrack.entries()) {
-    const sector = TRACK_SECTOR[track];
-    nodes.sort((a, b) => (DEPTH_MAP.get(a.id) ?? 0) - (DEPTH_MAP.get(b.id) ?? 0));
+  // Second pass: place ALL ENPG papers cleanly across the Top Crown row, sorted by their Dagre X
+  const papers = knowledgeNodes
+    .filter((n) => n.category === 'paper')
+    .sort((a, b) => (g.node(a.id)?.x ?? 0) - (g.node(b.id)?.x ?? 0));
 
-    nodes.forEach((n, idx) => {
-      const depth = DEPTH_MAP.get(n.id) ?? 0;
-      const tNorm = depth / MAX_DEPTH; // 0 (root) -> 1 (crown)
-      const deg = DEGREE_MAP.get(n.id) || 1;
-      const isPaper = n.category === 'paper';
+  const crownY = (Number.isFinite(minNonPaperY) ? minNonPaperY : 0) - 165;
+  const centerX = Number.isFinite(minX) && Number.isFinite(maxX) ? (minX + maxX) / 2 : 0;
+  const paperSpacing = 205;
+  const crownWidth = (papers.length - 1) * paperSpacing;
 
-      // Vertical elevation: roots at y ≈ -16, crown papers at y ≈ +22
-      const jitterY = (seededUnit(n.id + 'y') - 0.5) * 2.2;
-      const y = isPaper
-        ? 19.5 + seededUnit(n.id + 'py') * 4.5
-        : -16 + tNorm * 34 + jitterY;
+  papers.forEach((p, idx) => {
+    const x = centerX - crownWidth / 2 + idx * paperSpacing;
+    // Slight gentle arch so the crown reads cleanly without label collisions
+    const y = crownY + (idx % 2 === 0 ? -12 : 12);
+    positions.set(p.id, { x, y, r: 13.5 });
+    if (x < minX) minX = x;
+    if (x > maxX) maxX = x;
+  });
 
-      let x = 0;
-      let z = 0;
-      if (track === 'fundamental') {
-        const theta = (idx / Math.max(1, nodes.length)) * Math.PI * 2 + 0.4;
-        const rad = 4.2 + tNorm * 10.5 + (seededUnit(n.id + 'r') - 0.5) * 2.5;
-        x = Math.cos(theta) * rad;
-        z = Math.sin(theta) * rad;
-      } else {
-        const frac = nodes.length > 1 ? idx / (nodes.length - 1) - 0.5 : 0;
-        const theta =
-          sector.angle +
-          frac * sector.spread +
-          (seededUnit(n.id + 'a') - 0.5) * 0.18;
-        // Trees widen naturally as they rise from trunk to canopy
-        const canopyFlare = 0.65 + tNorm * 1.15;
-        const rad =
-          sector.baseR * canopyFlare +
-          (isPaper ? 4.2 : 0) +
-          (seededUnit(n.id + 'r') - 0.5) * 3.2;
-        x = Math.cos(theta) * rad;
-        z = Math.sin(theta) * rad;
-      }
-
-      const radius = isPaper
-        ? 1.18
-        : Math.min(1.22, Math.max(0.62, 0.54 + Math.sqrt(deg) * 0.19));
-
-      map.set(n.id, {
-        id: n.id,
-        pos: new THREE.Vector3(x, y, z),
-        radius,
-      });
-    });
-  }
-
-  // Gentle 3D repulsion relaxation so no two nodes ever crowd or overlap
-  const all = Array.from(map.values());
-  const minDist = 6.2;
-  for (let iter = 0; iter < 42; iter++) {
-    for (let i = 0; i < all.length; i++) {
-      for (let j = i + 1; j < all.length; j++) {
-        const a = all[i];
-        const b = all[j];
-        const dx = b.pos.x - a.pos.x;
-        const dy = (b.pos.y - a.pos.y) * 1.15;
-        const dz = b.pos.z - a.pos.z;
-        const dist = Math.sqrt(dx * dx + dy * dy + dz * dz) || 0.001;
-        if (dist < minDist) {
-          const push = ((minDist - dist) / dist) * 0.32;
-          a.pos.x -= dx * push;
-          a.pos.z -= dz * push;
-          b.pos.x += dx * push;
-          b.pos.z += dz * push;
-        }
-      }
-    }
-  }
-
-  return map;
+  return {
+    positions,
+    bounds: {
+      minX: minX - 180,
+      maxX: maxX + 180,
+      minY: crownY - 120,
+      maxY: maxY + 120,
+    },
+  };
 }
 
-const FOREST_3D = compute3DForestLayout();
+const LAYOUT = compute2DTreeLayout();
+
+// 2D Convex Hull (Monotone Chain) for drawing a smooth Domain Envelope around active nodes
+function computeConvexHull2D(pts: Array<{ x: number; y: number }>): Array<{ x: number; y: number }> {
+  if (pts.length <= 2) return pts;
+  const sorted = [...pts].sort((a, b) => (a.x !== b.x ? a.x - b.x : a.y - b.y));
+  const cross = (o: { x: number; y: number }, a: { x: number; y: number }, b: { x: number; y: number }) =>
+    (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+
+  const lower: Array<{ x: number; y: number }> = [];
+  for (const p of sorted) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) {
+      lower.pop();
+    }
+    lower.push(p);
+  }
+  const upper: Array<{ x: number; y: number }> = [];
+  for (let i = sorted.length - 1; i >= 0; i--) {
+    const p = sorted[i];
+    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) {
+      upper.pop();
+    }
+    upper.push(p);
+  }
+  lower.pop();
+  upper.pop();
+  return lower.concat(upper);
+}
 
 // Weighted multi-hop activation
 function computeNodeActivation(
@@ -293,16 +286,10 @@ const FormulaBlock: React.FC<{ latex: string }> = ({ latex }) => {
   );
 };
 
-interface ScreenLabel {
-  id: string;
+interface CameraState {
   x: number;
   y: number;
-  text: string;
-  sub?: string;
-  isSelected: boolean;
-  isPaper: boolean;
-  isDirect: boolean;
-  color: string;
+  zoom: number;
 }
 
 const TRACK_FILTERS: Array<'all' | KnowledgeTrack> = [
@@ -329,8 +316,8 @@ const LEGEND_CATEGORIES: KnowledgeCategory[] = [
 export const KnowledgeGraphView: React.FC = () => {
   const { lang, t } = useApp();
   const containerRef = useRef<HTMLDivElement>(null);
-  const mountRef = useRef<HTMLDivElement>(null);
-  const radarRef = useRef<HTMLCanvasElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const miniMapRef = useRef<HTMLCanvasElement>(null);
 
   const [selectedId, setSelectedId] = useState<string | null>('paper-prl-2025-nn');
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -341,14 +328,10 @@ export const KnowledgeGraphView: React.FC = () => {
   const [probeQuery, setProbeQuery] = useState('');
   const [activeProbeIds, setActiveProbeIds] = useState<string[] | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [labels, setLabels] = useState<ScreenLabel[]>([]);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
-  // Track native browser fullscreen state for true full-bleed presentation
   useEffect(() => {
-    const onFsChange = () => {
-      setIsFullscreen(Boolean(document.fullscreenElement));
-    };
+    const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
     document.addEventListener('fullscreenchange', onFsChange);
     return () => document.removeEventListener('fullscreenchange', onFsChange);
   }, []);
@@ -357,32 +340,21 @@ export const KnowledgeGraphView: React.FC = () => {
     const el = containerRef.current;
     if (!el) return;
     try {
-      if (!document.fullscreenElement) {
-        await el.requestFullscreen();
-      } else {
-        await document.exitFullscreen();
-      }
+      if (!document.fullscreenElement) await el.requestFullscreen();
+      else await document.exitFullscreen();
     } catch {
       // Ignore browser fullscreen restriction
     }
   };
 
-  // Three.js scene refs
-  const threeRef = useRef<{
-    scene: THREE.Scene;
-    camera: THREE.PerspectiveCamera;
-    renderer: THREE.WebGLRenderer;
-    controls: OrbitControls;
-    nodeMeshes: Map<string, THREE.Mesh>;
-    nodeRings: Map<string, THREE.Mesh>;
-    edgeLines: Array<{ edge: KnowledgeEdgeData; line: THREE.Line; curve: THREE.CubicBezierCurve3 }>;
-    activeBranchGroup: THREE.Group;
-    envelopeGroup: THREE.Group;
-    flyTargetPos: THREE.Vector3 | null;
-    flyTargetLook: THREE.Vector3 | null;
-  } | null>(null);
+  // Camera refs for smooth 60fps pan & zoom
+  const camRef = useRef<CameraState>({ x: 0, y: 400, zoom: 0.58 });
+  const targetCamRef = useRef<CameraState>({ x: 0, y: 400, zoom: 0.58 });
+  const isDraggingRef = useRef(false);
+  const dragMovedRef = useRef(false);
+  const dragStartRef = useRef({ mx: 0, my: 0, cx: 0, cy: 0 });
+  const hoveredRef = useRef<string | null>(null);
 
-  // Active domain map (nodeId -> score)
   const activationMap = useMemo<Map<string, number>>(() => {
     if (highlightPapersOnly) {
       const m = new Map<string, number>();
@@ -417,41 +389,59 @@ export const KnowledgeGraphView: React.FC = () => {
 
   const hasActiveFocus = activationMap.size > 0;
 
-  // Smoothly fly 3D camera to frame a set of node IDs
-  const flyCameraToIds = useCallback((ids: string[], distanceMultiplier = 1.65) => {
-    const ctx = threeRef.current;
-    if (!ctx || ids.length === 0) return;
-
-    const box = new THREE.Box3();
-    for (const id of ids) {
-      const fn = FOREST_3D.get(id);
-      if (fn) box.expandByPoint(fn.pos);
+  // Precompute smooth 2D convex hull envelope polygon whenever active domain changes
+  const envelopeHull = useMemo(() => {
+    if (!showEnvelope || !hasActiveFocus || highlightPapersOnly || activationMap.size < 2) {
+      return [];
     }
-    if (box.isEmpty()) return;
+    const pts: Array<{ x: number; y: number }> = [];
+    const pad = 54;
+    for (const id of activationMap.keys()) {
+      const p = LAYOUT.positions.get(id);
+      if (!p) continue;
+      // 8-direction padding around each active node for a smooth organic capsule hull
+      for (let k = 0; k < 8; k++) {
+        const ang = (k / 8) * Math.PI * 2;
+        pts.push({
+          x: p.x + Math.cos(ang) * pad,
+          y: p.y + Math.sin(ang) * pad,
+        });
+      }
+    }
+    return computeConvexHull2D(pts);
+  }, [activationMap, hasActiveFocus, highlightPapersOnly, showEnvelope]);
 
-    const center = new THREE.Vector3();
-    const size = new THREE.Vector3();
-    box.getCenter(center);
-    box.getSize(size);
-    const radius = Math.max(9, size.length() * 0.5);
+  const flyToNodes = useCallback((ids: string[], maxZoom = 1.15) => {
+    const canvas = canvasRef.current;
+    if (!canvas || ids.length === 0) return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return;
 
-    // Keep camera slightly elevated and angled outward from forest center for clear depth
-    const radial = new THREE.Vector3(center.x, 0, center.z);
-    if (radial.lengthSq() < 4) radial.set(1, 0, 1);
-    radial.normalize();
-    // Side offset for organic 3/4 view
-    const side = new THREE.Vector3(-radial.z, 0, radial.x).multiplyScalar(0.35);
-    const viewDir = radial.add(side).normalize();
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    for (const id of ids) {
+      const p = LAYOUT.positions.get(id);
+      if (!p) continue;
+      if (p.x < minX) minX = p.x;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.y > maxY) maxY = p.y;
+    }
+    if (!Number.isFinite(minX)) return;
 
-    const dist = Math.min(72, Math.max(20, radius * distanceMultiplier));
-    const camPos = new THREE.Vector3(
-      center.x + viewDir.x * dist,
-      center.y + Math.min(18, radius * 0.42 + 5),
-      center.z + viewDir.z * dist
-    );
+    const padX = 240;
+    const padY = 180;
+    const spanX = Math.max(260, maxX - minX + padX);
+    const spanY = Math.max(220, maxY - minY + padY);
+    const zoom = Math.min(maxZoom, Math.max(0.22, Math.min(rect.width / spanX, rect.height / spanY)));
 
-    ctx.flyTargetLook = center;
-    ctx.flyTargetPos = camPos;
+    targetCamRef.current = {
+      x: (minX + maxX) / 2,
+      y: (minY + maxY) / 2,
+      zoom,
+    };
   }, []);
 
   const selectAndFocus = useCallback(
@@ -462,10 +452,26 @@ export const KnowledgeGraphView: React.FC = () => {
       setSearchOpen(false);
       const actMode = overrideMode ?? mode;
       const act = computeNodeActivation(nodeId, actMode);
-      flyCameraToIds(Array.from(act.keys()), 1.55);
+      const ids = Array.from(act.keys());
+      if (ids.length <= 10) {
+        flyToNodes(ids, 1.12);
+      } else {
+        // Fit the entire mother network comfortably so user sees the full envelope & branches
+        flyToNodes(ids, 0.96);
+      }
     },
-    [flyCameraToIds, mode]
+    [flyToNodes, mode]
   );
+
+  // Initial mount focus on default ENPG paper + its mother network
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      const act = computeNodeActivation('paper-prl-2025-nn', 'ancestors');
+      flyToNodes(Array.from(act.keys()), 0.95);
+    }, 80);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleHighlightEnpgPapers = () => {
     setSelectedId(null);
@@ -474,7 +480,7 @@ export const KnowledgeGraphView: React.FC = () => {
     setTrackFilter('all');
     setHighlightPapersOnly(true);
     const paperIds = knowledgeNodes.filter((n) => n.category === 'paper').map((n) => n.id);
-    flyCameraToIds(paperIds, 1.45);
+    flyToNodes(paperIds, 0.95);
   };
 
   const handleFitAll = () => {
@@ -482,11 +488,7 @@ export const KnowledgeGraphView: React.FC = () => {
     setHighlightPapersOnly(false);
     setActiveProbeIds(null);
     setTrackFilter('all');
-    const ctx = threeRef.current;
-    if (ctx) {
-      ctx.flyTargetLook = new THREE.Vector3(0, 3, 0);
-      ctx.flyTargetPos = new THREE.Vector3(44, 24, 52);
-    }
+    flyToNodes(knowledgeNodes.map((n) => n.id), 0.65);
   };
 
   const handleTrackFilter = (tr: 'all' | KnowledgeTrack) => {
@@ -499,7 +501,7 @@ export const KnowledgeGraphView: React.FC = () => {
       handleFitAll();
     } else {
       const ids = knowledgeNodes.filter((n) => n.track === tr).map((n) => n.id);
-      flyCameraToIds(ids, 1.6);
+      flyToNodes(ids, 0.95);
     }
   };
 
@@ -511,646 +513,566 @@ export const KnowledgeGraphView: React.FC = () => {
     setActiveProbeIds(preset.seedIds);
     setSearchOpen(false);
     const act = computeProbeActivation(preset.queryZh, preset.seedIds);
-    flyCameraToIds(Array.from(act.keys()), 1.5);
+    flyToNodes(Array.from(act.keys()), 0.95);
   };
 
-  // Ref for animation loop state
-  const liveStateRef = useRef({
+  const handleZoomBy = (factor: number) => {
+    targetCamRef.current = {
+      ...targetCamRef.current,
+      zoom: Math.min(2.1, Math.max(0.2, targetCamRef.current.zoom * factor)),
+    };
+  };
+
+  const stateRef = useRef({
     selectedId,
-    hoveredId,
     activationMap,
     hasActiveFocus,
     lang,
     highlightPapersOnly,
-    showEnvelope,
+    envelopeHull,
   });
-  liveStateRef.current = {
+  stateRef.current = {
     selectedId,
-    hoveredId,
     activationMap,
     hasActiveFocus,
     lang,
     highlightPapersOnly,
-    showEnvelope,
+    envelopeHull,
   };
 
   // =========================================================================
-  // Initialize Three.js 3D Knowledge Forest Scene
+  // 2D Organic Tree Canvas + Soft 2D Domain Envelope + Clear Branches + MiniMap
   // =========================================================================
   useEffect(() => {
-    const container = mountRef.current;
-    if (!container) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#070b15');
-    scene.fog = new THREE.FogExp2('#070b15', 0.0062);
-
-    const w = container.clientWidth || 800;
-    const h = container.clientHeight || 600;
-    const camera = new THREE.PerspectiveCamera(46, w / h, 0.5, 300);
-    camera.position.set(38, 22, 46);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(w, h);
-    container.innerHTML = '';
-    container.appendChild(renderer.domElement);
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.07;
-    controls.minDistance = 12;
-    controls.maxDistance = 115;
-    controls.maxPolarAngle = Math.PI * 0.85;
-    controls.target.set(0, 3, 0);
-
-    // Stop camera auto-fly if user manually drags/zooms
-    const cancelFly = () => {
-      if (threeRef.current) {
-        threeRef.current.flyTargetPos = null;
-        threeRef.current.flyTargetLook = null;
-      }
-    };
-    controls.addEventListener('start', cancelFly);
-
-    // Soft studio lighting
-    scene.add(new THREE.AmbientLight('#cbd5e1', 0.72));
-    const keyLight = new THREE.DirectionalLight('#ffffff', 1.05);
-    keyLight.position.set(35, 55, 30);
-    scene.add(keyLight);
-    const fillLight = new THREE.DirectionalLight('#a855f7', 0.45);
-    fillLight.position.set(-40, 15, -30);
-    scene.add(fillLight);
-
-    // Minimalist Forest Ground Reference Rings (calm, no busy grid)
-    const groundY = -19.5;
-    for (const rad of [12, 24, 36]) {
-      const ringGeo = new THREE.RingGeometry(rad - 0.06, rad + 0.06, 96);
-      const ringMat = new THREE.MeshBasicMaterial({
-        color: '#334155',
-        side: THREE.DoubleSide,
-        transparent: true,
-        opacity: rad === 24 ? 0.25 : 0.16,
-      });
-      const ring = new THREE.Mesh(ringGeo, ringMat);
-      ring.rotation.x = -Math.PI / 2;
-      ring.position.y = groundY;
-      scene.add(ring);
-    }
-
-    // Build 3D Knowledge Nodes (Spheres for concepts, Highlighted Octahedron Jewels for ENPG Papers)
-    const sphereGeo = new THREE.SphereGeometry(1, 24, 24);
-    const paperGeo = new THREE.OctahedronGeometry(1.22, 0);
-    const ringGeo = new THREE.TorusGeometry(1.65, 0.045, 10, 48);
-
-    const nodeMeshes = new Map<string, THREE.Mesh>();
-    const nodeRings = new Map<string, THREE.Mesh>();
-
-    for (const n of knowledgeNodes) {
-      const fn = FOREST_3D.get(n.id);
-      if (!fn) continue;
-      const isPaper = n.category === 'paper';
-      const baseColor = isPaper ? '#f59e0b' : CATEGORY_META[n.category].color;
-
-      const mat = new THREE.MeshStandardMaterial({
-        color: baseColor,
-        emissive: isPaper ? '#a855f7' : baseColor,
-        emissiveIntensity: isPaper ? 0.55 : 0.22,
-        roughness: isPaper ? 0.22 : 0.38,
-        metalness: isPaper ? 0.45 : 0.15,
-        transparent: true,
-        opacity: 1,
-      });
-
-      const mesh = new THREE.Mesh(isPaper ? paperGeo : sphereGeo, mat);
-      mesh.position.copy(fn.pos);
-      if (!isPaper) mesh.scale.setScalar(fn.radius);
-      mesh.userData = { nodeId: n.id };
-      scene.add(mesh);
-      nodeMeshes.set(n.id, mesh);
-
-      // ENPG Paper nodes get a permanent refined highlight halo ring
-      if (isPaper) {
-        const rMat = new THREE.MeshBasicMaterial({
-          color: '#e879f9',
-          transparent: true,
-          opacity: 0.72,
-        });
-        const halo = new THREE.Mesh(ringGeo, rMat);
-        halo.position.copy(fn.pos);
-        halo.rotation.x = Math.PI * 0.38;
-        scene.add(halo);
-        nodeRings.set(n.id, halo);
-      }
-    }
-
-    // Build 3D Organic Tree Branches (CubicBezierCurve3, calm & non-strobing)
-    const edgeLines: Array<{
-      edge: KnowledgeEdgeData;
-      line: THREE.Line;
-      curve: THREE.CubicBezierCurve3;
-    }> = [];
-    for (const e of knowledgeEdges) {
-      const p1 = FOREST_3D.get(e.source)?.pos;
-      const p2 = FOREST_3D.get(e.target)?.pos;
-      if (!p1 || !p2) continue;
-
-      const dy = p2.y - p1.y;
-      const c1 = new THREE.Vector3(p1.x, p1.y + dy * 0.46, p1.z);
-      const c2 = new THREE.Vector3(p2.x, p2.y - dy * 0.46, p2.z);
-      const curve = new THREE.CubicBezierCurve3(p1, c1, c2, p2);
-      const pts = curve.getPoints(20);
-      const geo = new THREE.BufferGeometry().setFromPoints(pts);
-
-      const targetNode = NODE_MAP.get(e.target);
-      const col = targetNode ? CATEGORY_META[targetNode.category].color : '#64748b';
-      const mat = new THREE.LineBasicMaterial({
-        color: col,
-        transparent: true,
-        opacity: 0.22,
-      });
-      const line = new THREE.Line(geo, mat);
-      scene.add(line);
-      edgeLines.push({ edge: e, line, curve });
-    }
-
-    // Thick 3D Tube Branches Group for active mother-network paths (clearly visible in WebGL)
-    const activeBranchGroup = new THREE.Group();
-    scene.add(activeBranchGroup);
-
-    // Dynamic 3D Domain Envelope Group (rebuilt whenever domain selection changes)
-    const envelopeGroup = new THREE.Group();
-    scene.add(envelopeGroup);
-
-    threeRef.current = {
-      scene,
-      camera,
-      renderer,
-      controls,
-      nodeMeshes,
-      nodeRings,
-      edgeLines,
-      activeBranchGroup,
-      envelopeGroup,
-      flyTargetPos: null,
-      flyTargetLook: null,
-    };
-
-    // Raycaster for crisp hover & click
-    const raycaster = new THREE.Raycaster();
-    const pointer = new THREE.Vector2();
-    let pointerDownPos = { x: 0, y: 0 };
-
-    const getHitNodeId = (clientX: number, clientY: number): string | null => {
-      const rect = renderer.domElement.getBoundingClientRect();
-      pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
-      raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(Array.from(nodeMeshes.values()), false);
-      if (hits.length > 0) {
-        return (hits[0].object.userData?.nodeId as string) || null;
-      }
-      return null;
-    };
-
-    const onPointerDown = (ev: PointerEvent) => {
-      pointerDownPos = { x: ev.clientX, y: ev.clientY };
-      setSearchOpen(false);
-    };
-
-    const onPointerMove = (ev: PointerEvent) => {
-      const hit = getHitNodeId(ev.clientX, ev.clientY);
-      setHoveredId(hit);
-      renderer.domElement.style.cursor = hit ? 'pointer' : 'grab';
-    };
-
-    const onPointerUp = (ev: PointerEvent) => {
-      const dx = ev.clientX - pointerDownPos.x;
-      const dy = ev.clientY - pointerDownPos.y;
-      if (dx * dx + dy * dy < 25) {
-        const hit = getHitNodeId(ev.clientX, ev.clientY);
-        if (hit) {
-          selectAndFocus(hit);
-        }
-      }
-    };
-
-    renderer.domElement.addEventListener('pointerdown', onPointerDown);
-    renderer.domElement.addEventListener('pointermove', onPointerMove);
-    renderer.domElement.addEventListener('pointerup', onPointerUp);
-
-    // Resize observer
-    const onResize = () => {
-      if (!container) return;
-      const nw = container.clientWidth || 800;
-      const nh = container.clientHeight || 600;
-      camera.aspect = nw / nh;
-      camera.updateProjectionMatrix();
-      renderer.setSize(nw, nh);
-    };
-    const resizeObs = new ResizeObserver(onResize);
-    resizeObs.observe(container);
-
-    // 60fps calm render loop + screen-projected crisp HTML labels + XZ radar
     let rafId = 0;
-    let lastLabelSync = 0;
-    const tmpV = new THREE.Vector3();
 
-    const animate = (now: number) => {
-      const ctx = threeRef.current;
-      if (!ctx) return;
+    const render = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(1, Math.floor(rect.width));
+      const h = Math.max(1, Math.floor(rect.height));
 
-      // Smooth camera fly-to
-      if (ctx.flyTargetPos && ctx.flyTargetLook) {
-        camera.position.lerp(ctx.flyTargetPos, 0.085);
-        controls.target.lerp(ctx.flyTargetLook, 0.095);
-        if (
-          camera.position.distanceTo(ctx.flyTargetPos) < 0.25 &&
-          controls.target.distanceTo(ctx.flyTargetLook) < 0.15
-        ) {
-          ctx.flyTargetPos = null;
-          ctx.flyTargetLook = null;
-        }
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
       }
 
-      controls.update();
+      const cam = camRef.current;
+      const tgt = targetCamRef.current;
+      const lerp = isDraggingRef.current ? 0.55 : 0.12;
+      cam.x += (tgt.x - cam.x) * lerp;
+      cam.y += (tgt.y - cam.y) * lerp;
+      cam.zoom += (tgt.zoom - cam.zoom) * lerp;
 
-      // Subtle slow rotation of ENPG paper diamond crystals only (calm & dignified)
-      for (const [id, mesh] of nodeMeshes.entries()) {
-        if (NODE_MAP.get(id)?.category === 'paper') {
-          mesh.rotation.y = now * 0.00035;
+      const {
+        selectedId: curSel,
+        activationMap: actMap,
+        hasActiveFocus: hasFocus,
+        lang: curLang,
+        highlightPapersOnly: papersOnly,
+        envelopeHull: hull,
+      } = stateRef.current;
+      const curHover = hoveredRef.current;
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      // 1. Clean deep-slate background (zero grid, zero distracting noise)
+      const bgGrad = ctx.createRadialGradient(
+        w * 0.5,
+        h * 0.45,
+        60,
+        w * 0.5,
+        h * 0.5,
+        Math.max(w, h) * 0.88
+      );
+      bgGrad.addColorStop(0, '#0f1629');
+      bgGrad.addColorStop(1, '#080c17');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.save();
+      ctx.translate(w / 2, h / 2);
+      ctx.scale(cam.zoom, cam.zoom);
+      ctx.translate(-cam.x, -cam.y);
+
+      // 2. Soft 2D Domain Envelope (wraps selected node + mother/grandmother network)
+      if (hull.length >= 3) {
+        const selNode = curSel ? NODE_MAP.get(curSel) : null;
+        const envColor = selNode
+          ? selNode.category === 'paper'
+            ? '#c084fc'
+            : CATEGORY_META[selNode.category].color
+          : '#a78bfa';
+
+        ctx.save();
+        ctx.beginPath();
+        // Smooth closed quadratic curve through hull edge midpoints
+        const firstMidX = (hull[hull.length - 1].x + hull[0].x) / 2;
+        const firstMidY = (hull[hull.length - 1].y + hull[0].y) / 2;
+        ctx.moveTo(firstMidX, firstMidY);
+        for (let i = 0; i < hull.length; i++) {
+          const cur = hull[i];
+          const next = hull[(i + 1) % hull.length];
+          const midX = (cur.x + next.x) / 2;
+          const midY = (cur.y + next.y) / 2;
+          ctx.quadraticCurveTo(cur.x, cur.y, midX, midY);
         }
+        ctx.closePath();
+
+        ctx.fillStyle = `${envColor}14`;
+        ctx.fill();
+        ctx.strokeStyle = `${envColor}66`;
+        ctx.lineWidth = 1.6 / Math.max(0.55, Math.min(1.2, cam.zoom));
+        ctx.setLineDash([7 / cam.zoom, 5 / cam.zoom]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
       }
 
-      renderer.render(scene, camera);
+      // 3. Tree Branches: Dim inactive branches first, then crisp thickened active mother branches on top
+      const drawEdge = (e: KnowledgeEdgeData, activePass: boolean) => {
+        const p1 = LAYOUT.positions.get(e.source);
+        const p2 = LAYOUT.positions.get(e.target);
+        if (!p1 || !p2) return;
 
-      // Update crisp projected HTML labels (~20fps is buttery smooth and low overhead)
-      if (now - lastLabelSync > 48) {
-        lastLabelSync = now;
-        const st = liveStateRef.current;
-        const rect = renderer.domElement.getBoundingClientRect();
-        const directSet = new Set<string>();
-        if (st.selectedId) {
-          directSet.add(st.selectedId);
-          for (const e of IN_EDGES.get(st.selectedId) || []) directSet.add(e.source);
-          for (const e of OUT_EDGES.get(st.selectedId) || []) directSet.add(e.target);
+        const wgt = e.weight ?? 0.85;
+        const sAct = actMap.get(e.source) || 0;
+        const tAct = actMap.get(e.target) || 0;
+        const edgeActive = sAct > 0 && tAct > 0;
+        const isDirect =
+          (curSel !== null && (e.source === curSel || e.target === curSel)) ||
+          (curHover !== null && (e.source === curHover || e.target === curHover));
+
+        const isHighlightedEdge = hasFocus ? edgeActive : isDirect;
+        if (activePass !== isHighlightedEdge) return;
+
+        const dy = p2.y - p1.y;
+        const cx1 = p1.x;
+        const cy1 = p1.y + dy * 0.48;
+        const cx2 = p2.x;
+        const cy2 = p2.y - dy * 0.48;
+
+        const targetNode = NODE_MAP.get(e.target);
+        const branchColor =
+          targetNode?.category === 'paper'
+            ? '#fbbf24'
+            : targetNode
+            ? CATEGORY_META[targetNode.category].color
+            : '#94a3b8';
+
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.bezierCurveTo(cx1, cy1, cx2, cy2, p2.x, p2.y);
+
+        const zoomNorm = Math.max(0.58, Math.min(1.15, cam.zoom));
+        if (activePass) {
+          ctx.strokeStyle = isDirect ? '#f0abfc' : branchColor;
+          ctx.globalAlpha = isDirect ? 0.96 : 0.84;
+          ctx.lineWidth = (isDirect ? 2.8 : 1.9 + wgt * 0.4) / zoomNorm;
+        } else {
+          ctx.strokeStyle = hasFocus ? '#334155' : '#475569';
+          ctx.globalAlpha = hasFocus ? 0.11 : 0.28;
+          ctx.lineWidth = (hasFocus ? 0.85 : 1.05) / zoomNorm;
+        }
+        ctx.stroke();
+
+        // Crisp directional arrowhead on active mother/grandmother branches
+        if (activePass) {
+          const tEnd = 0.87;
+          const inv = 1 - tEnd;
+          const ax =
+            inv * inv * inv * p1.x +
+            3 * inv * inv * tEnd * cx1 +
+            3 * inv * tEnd * tEnd * cx2 +
+            tEnd * tEnd * tEnd * p2.x;
+          const ay =
+            inv * inv * inv * p1.y +
+            3 * inv * inv * tEnd * cy1 +
+            3 * inv * tEnd * tEnd * cy2 +
+            tEnd * tEnd * tEnd * p2.y;
+          const tx =
+            3 * inv * inv * (cx1 - p1.x) +
+            6 * inv * tEnd * (cx2 - cx1) +
+            3 * tEnd * tEnd * (p2.x - cx2);
+          const ty =
+            3 * inv * inv * (cy1 - p1.y) +
+            6 * inv * tEnd * (cy2 - cy1) +
+            3 * tEnd * tEnd * (p2.y - cy2);
+          const angle = Math.atan2(ty, tx);
+          const arrowLen = (isDirect ? 7.5 : 6.0) / zoomNorm;
+
+          ctx.fillStyle = isDirect ? '#f0abfc' : branchColor;
+          ctx.globalAlpha = isDirect ? 0.96 : 0.82;
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(
+            ax - arrowLen * Math.cos(angle - Math.PI / 6),
+            ay - arrowLen * Math.sin(angle - Math.PI / 6)
+          );
+          ctx.lineTo(
+            ax - arrowLen * Math.cos(angle + Math.PI / 6),
+            ay - arrowLen * Math.sin(angle + Math.PI / 6)
+          );
+          ctx.closePath();
+          ctx.fill();
         }
 
-        const nextLabels: ScreenLabel[] = [];
-        const occupied: Array<{ x: number; y: number }> = [];
+        // Physical semantic relation pill on direct branches when zoomed in
+        if (isDirect && cam.zoom >= 0.7 && (e.relationZh || e.relationEn)) {
+          const mx = 0.125 * p1.x + 0.375 * cx1 + 0.375 * cx2 + 0.125 * p2.x;
+          const my = 0.125 * p1.y + 0.375 * cy1 + 0.375 * cy2 + 0.125 * p2.y;
+          const relText = `${curLang === 'zh' ? e.relationZh : e.relationEn} · ${wgt.toFixed(2)}`;
+          ctx.globalAlpha = 0.96;
+          ctx.font = '500 10px ui-sans-serif, system-ui, -apple-system, sans-serif';
+          const tw = ctx.measureText(relText).width;
+          ctx.fillStyle = 'rgba(8, 12, 23, 0.92)';
+          ctx.strokeStyle = 'rgba(240, 171, 252, 0.5)';
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.roundRect(mx - tw / 2 - 6, my - 9, tw + 12, 18, 4);
+          ctx.fill();
+          ctx.stroke();
 
-        // Prioritize: Selected -> Hovered -> ENPG Papers -> Direct Neighbors -> High Activation
-        const ordered = [...knowledgeNodes].sort((a, b) => {
-          const score = (n: KnowledgeNodeData) =>
-            (n.id === st.selectedId ? 100 : 0) +
-            (n.id === st.hoveredId ? 90 : 0) +
-            (n.category === 'paper' ? 60 : 0) +
-            (directSet.has(n.id) ? 40 : 0) +
-            (st.activationMap.get(n.id) || 0) * 20;
-          return score(b) - score(a);
-        });
+          ctx.fillStyle = '#f5d0fe';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(relText, mx, my);
+        }
+      };
 
-        for (const n of ordered) {
-          const isSel = n.id === st.selectedId;
-          const isHov = n.id === st.hoveredId;
-          const isPaper = n.category === 'paper';
-          const isDirect = directSet.has(n.id);
-          const act = st.activationMap.get(n.id) || 0;
+      for (const e of knowledgeEdges) drawEdge(e, false);
+      for (const e of knowledgeEdges) drawEdge(e, true);
+      ctx.globalAlpha = 1;
 
-          const shouldShow =
-            isSel ||
-            isHov ||
-            isDirect ||
-            (isPaper && (!st.hasActiveFocus || act > 0 || st.highlightPapersOnly)) ||
-            act >= 0.72;
+      // 4. Knowledge Nodes (Spheres for concepts, Highlighted Golden Diamonds for Top-Crown ENPG Papers)
+      for (const n of knowledgeNodes) {
+        const pos = LAYOUT.positions.get(n.id);
+        if (!pos) continue;
 
-          if (!shouldShow) continue;
+        const isSel = n.id === curSel;
+        const isHov = n.id === curHover;
+        const isPaper = n.category === 'paper';
+        const act = actMap.get(n.id) || 0;
+        const isDimmed = hasFocus && act <= 0 && !isHov;
+        const color = isPaper ? '#f59e0b' : CATEGORY_META[n.category].color;
+        const soft = isPaper ? '#fde68a' : CATEGORY_META[n.category].soft;
+        const r = pos.r;
 
-          const fn = FOREST_3D.get(n.id);
-          if (!fn) continue;
-          tmpV.copy(fn.pos);
-          tmpV.y += fn.radius + 0.9;
-          tmpV.project(camera);
-          if (tmpV.z > 1) continue; // behind camera
+        // Soft aura for selected, hovered, or active ENPG crown papers
+        if (isSel || isHov || (isPaper && !isDimmed)) {
+          const auraR = r * (isSel ? 2.5 : isPaper ? 2.1 : 2.0);
+          const gGrad = ctx.createRadialGradient(pos.x, pos.y, r * 0.3, pos.x, pos.y, auraR);
+          gGrad.addColorStop(0, `${color}48`);
+          gGrad.addColorStop(1, 'rgba(8, 12, 23, 0)');
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = gGrad;
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, auraR, 0, Math.PI * 2);
+          ctx.fill();
+        }
 
-          const sx = (tmpV.x * 0.5 + 0.5) * rect.width;
-          const sy = (-tmpV.y * 0.5 + 0.5) * rect.height;
-          if (sx < 18 || sx > rect.width - 18 || sy < 18 || sy > rect.height - 18) continue;
+        ctx.globalAlpha = isDimmed ? (isPaper ? 0.35 : 0.16) : 1;
 
-          // Simple collision avoidance so labels never stack unreadably
-          if (!isSel && !isHov) {
-            const overlaps = occupied.some(
-              (o) => Math.abs(o.x - sx) < 92 && Math.abs(o.y - sy) < 22
-            );
-            if (overlaps) continue;
+        if (isPaper) {
+          // Crown ENPG Paper: Golden Diamond + Purple Outer Halo
+          ctx.strokeStyle = isSel ? '#ffffff' : '#e879f9';
+          ctx.lineWidth = isSel ? 1.8 : 1.1;
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, r + 5, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.moveTo(pos.x, pos.y - r);
+          ctx.lineTo(pos.x + r, pos.y);
+          ctx.lineTo(pos.x, pos.y + r);
+          ctx.lineTo(pos.x - r, pos.y);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = '#fef3c7';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        } else {
+          // Concept Node: Clean Refined Sphere
+          if (isSel || isHov) {
+            ctx.strokeStyle = isSel ? '#f8fafc' : soft;
+            ctx.lineWidth = isSel ? 1.6 : 1.0;
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, r + 4.5, 0, Math.PI * 2);
+            ctx.stroke();
           }
-          occupied.push({ x: sx, y: sy });
 
-          const rawTitle = st.lang === 'zh' ? n.titleZh : n.titleEn;
-          const shortTitle =
-            isPaper && !isSel && !isHov
-              ? rawTitle.split('·')[0].trim()
-              : rawTitle.length > 16
-              ? rawTitle.slice(0, 15) + '…'
-              : rawTitle;
-
-          nextLabels.push({
-            id: n.id,
-            x: sx,
-            y: sy,
-            text: shortTitle,
-            sub: isPaper && (isSel || isHov) ? n.paperMeta?.journal : undefined,
-            isSelected: isSel,
-            isPaper,
-            isDirect,
-            color: isPaper ? '#f59e0b' : CATEGORY_META[n.category].color,
-          });
+          const sphereGrad = ctx.createRadialGradient(
+            pos.x - r * 0.3,
+            pos.y - r * 0.3,
+            r * 0.1,
+            pos.x,
+            pos.y,
+            r
+          );
+          sphereGrad.addColorStop(0, '#f8fafc');
+          sphereGrad.addColorStop(0.38, soft);
+          sphereGrad.addColorStop(1, color);
+          ctx.fillStyle = sphereGrad;
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, r, 0, Math.PI * 2);
+          ctx.fill();
         }
-        setLabels(nextLabels);
 
-        // Draw XZ Forest Top-Down Radar MiniMap
-        const radar = radarRef.current;
-        if (radar) {
-          const rctx = radar.getContext('2d');
-          if (rctx) {
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            const rw = 168;
-            const rh = 168;
-            if (radar.width !== rw * dpr || radar.height !== rh * dpr) {
-              radar.width = rw * dpr;
-              radar.height = rh * dpr;
-            }
-            rctx.save();
-            rctx.scale(dpr, dpr);
-            rctx.fillStyle = 'rgba(7, 11, 21, 0.92)';
-            rctx.fillRect(0, 0, rw, rh);
+        // Crisp Node Label (ENPG Crown Papers always prominent; active mother chain always readable)
+        const showLabel = isSel || isHov || isPaper || !isDimmed || cam.zoom >= 0.75;
+        if (showLabel) {
+          const title = curLang === 'zh' ? n.titleZh : n.titleEn;
+          const displayTitle = title.length > 18 ? title.slice(0, 17) + '…' : title;
+          ctx.globalAlpha = isDimmed ? (isPaper ? 0.45 : 0.18) : 0.96;
+          ctx.font = `${isSel || isHov || isPaper ? '600' : '500'} 11.5px ui-sans-serif, system-ui, -apple-system, sans-serif`;
+          const tw = ctx.measureText(displayTitle).width;
 
-            const cx = rw / 2;
-            const cy = rh / 2;
-            const scale = 1.95;
+          const labelY = isPaper ? pos.y - r - 18 : pos.y + r + 15;
+          ctx.fillStyle = isSel
+            ? 'rgba(102, 8, 116, 0.94)'
+            : isPaper
+            ? 'rgba(120, 53, 15, 0.88)'
+            : 'rgba(8, 12, 23, 0.82)';
+          ctx.beginPath();
+          ctx.roundRect(pos.x - tw / 2 - 6, labelY - 10, tw + 12, 20, 4);
+          ctx.fill();
 
-            // Concentric radar rings
-            rctx.strokeStyle = 'rgba(100, 116, 139, 0.22)';
-            rctx.lineWidth = 0.8;
-            for (const rr of [24, 48, 72]) {
-              rctx.beginPath();
-              rctx.arc(cx, cy, rr, 0, Math.PI * 2);
-              rctx.stroke();
-            }
-
-            // Active domain envelope 2D footprint on radar
-            if (st.hasActiveFocus && st.activationMap.size >= 2) {
-              let sxSum = 0;
-              let szSum = 0;
-              let cnt = 0;
-              let maxR = 8;
-              for (const id of st.activationMap.keys()) {
-                const p = FOREST_3D.get(id)?.pos;
-                if (!p) continue;
-                sxSum += p.x;
-                szSum += p.z;
-                cnt++;
-              }
-              if (cnt > 0) {
-                const mx = sxSum / cnt;
-                const mz = szSum / cnt;
-                for (const id of st.activationMap.keys()) {
-                  const p = FOREST_3D.get(id)?.pos;
-                  if (!p) continue;
-                  const d = Math.hypot(p.x - mx, p.z - mz);
-                  if (d > maxR) maxR = d;
-                }
-                rctx.fillStyle = 'rgba(192, 132, 252, 0.14)';
-                rctx.strokeStyle = 'rgba(216, 180, 254, 0.55)';
-                rctx.lineWidth = 1;
-                rctx.beginPath();
-                rctx.arc(cx + mx * scale, cy + mz * scale, Math.min(68, (maxR + 3) * scale), 0, Math.PI * 2);
-                rctx.fill();
-                rctx.stroke();
-              }
-            }
-
-            // Nodes on radar
-            for (const n of knowledgeNodes) {
-              const p = FOREST_3D.get(n.id)?.pos;
-              if (!p) continue;
-              const isSel = n.id === st.selectedId;
-              const isPaper = n.category === 'paper';
-              const active = !st.hasActiveFocus || (st.activationMap.get(n.id) || 0) > 0;
-              rctx.fillStyle = isSel
-                ? '#ffffff'
-                : isPaper
-                ? '#fbbf24'
-                : active
-                ? CATEGORY_META[n.category].color
-                : 'rgba(71, 85, 105, 0.4)';
-              rctx.beginPath();
-              rctx.arc(cx + p.x * scale, cy + p.z * scale, isSel ? 3.2 : isPaper ? 2.6 : 1.9, 0, Math.PI * 2);
-              rctx.fill();
-            }
-
-            // Camera position indicator
-            const camRx = Math.max(8, Math.min(rw - 8, cx + camera.position.x * scale * 0.7));
-            const camRy = Math.max(8, Math.min(rh - 8, cy + camera.position.z * scale * 0.7));
-            rctx.strokeStyle = 'rgba(248, 250, 252, 0.65)';
-            rctx.beginPath();
-            rctx.moveTo(camRx, camRy);
-            rctx.lineTo(cx + controls.target.x * scale, cy + controls.target.z * scale);
-            rctx.stroke();
-            rctx.fillStyle = '#f8fafc';
-            rctx.beginPath();
-            rctx.arc(camRx, camRy, 2.5, 0, Math.PI * 2);
-            rctx.fill();
-
-            rctx.restore();
+          if (isSel || (isPaper && (!hasFocus || act > 0 || papersOnly))) {
+            ctx.strokeStyle = isSel ? 'rgba(240, 171, 252, 0.9)' : 'rgba(251, 191, 36, 0.65)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
           }
+
+          ctx.fillStyle = isSel || isHov ? '#ffffff' : isPaper ? '#fef3c7' : '#e2e8f0';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(displayTitle, pos.x, labelY);
         }
       }
 
-      rafId = requestAnimationFrame(animate);
+      ctx.restore();
+      ctx.restore();
+
+      // 5. Interactive MiniMap (Bottom-Left)
+      const mm = miniMapRef.current;
+      if (mm) {
+        const mctx = mm.getContext('2d');
+        if (mctx) {
+          const mw = 196;
+          const mh = 126;
+          if (mm.width !== mw * dpr || mm.height !== mh * dpr) {
+            mm.width = mw * dpr;
+            mm.height = mh * dpr;
+          }
+          mctx.save();
+          mctx.scale(dpr, dpr);
+          mctx.fillStyle = 'rgba(8, 12, 23, 0.92)';
+          mctx.fillRect(0, 0, mw, mh);
+
+          const { minX, maxX, minY, maxY } = LAYOUT.bounds;
+          const worldW = maxX - minX;
+          const worldH = maxY - minY;
+          const scale = Math.min((mw - 16) / worldW, (mh - 16) / worldH);
+          const ox = (mw - worldW * scale) / 2 - minX * scale;
+          const oy = (mh - worldH * scale) / 2 - minY * scale;
+
+          // Envelope footprint on minimap
+          if (hull.length >= 3) {
+            mctx.fillStyle = 'rgba(192, 132, 252, 0.16)';
+            mctx.strokeStyle = 'rgba(216, 180, 254, 0.55)';
+            mctx.lineWidth = 0.8;
+            mctx.beginPath();
+            hull.forEach((pt, idx) => {
+              const x = pt.x * scale + ox;
+              const y = pt.y * scale + oy;
+              if (idx === 0) mctx.moveTo(x, y);
+              else mctx.lineTo(x, y);
+            });
+            mctx.closePath();
+            mctx.fill();
+            mctx.stroke();
+          }
+
+          for (const e of knowledgeEdges) {
+            const p1 = LAYOUT.positions.get(e.source);
+            const p2 = LAYOUT.positions.get(e.target);
+            if (!p1 || !p2) continue;
+            const active = hasFocus && (actMap.get(e.source) || 0) > 0 && (actMap.get(e.target) || 0) > 0;
+            mctx.strokeStyle = active ? 'rgba(240, 171, 252, 0.78)' : 'rgba(100, 116, 139, 0.2)';
+            mctx.lineWidth = active ? 1.1 : 0.5;
+            mctx.beginPath();
+            mctx.moveTo(p1.x * scale + ox, p1.y * scale + oy);
+            mctx.lineTo(p2.x * scale + ox, p2.y * scale + oy);
+            mctx.stroke();
+          }
+
+          for (const n of knowledgeNodes) {
+            const p = LAYOUT.positions.get(n.id);
+            if (!p) continue;
+            const isSel = n.id === curSel;
+            const isPaper = n.category === 'paper';
+            const act = actMap.get(n.id) || 0;
+            mctx.fillStyle = isSel
+              ? '#ffffff'
+              : isPaper
+              ? '#fbbf24'
+              : !hasFocus || act > 0
+              ? CATEGORY_META[n.category].color
+              : 'rgba(71, 85, 105, 0.45)';
+            mctx.beginPath();
+            mctx.arc(p.x * scale + ox, p.y * scale + oy, isSel ? 3.2 : isPaper ? 2.4 : 1.7, 0, Math.PI * 2);
+            mctx.fill();
+          }
+
+          const halfW = w / (2 * cam.zoom);
+          const halfH = h / (2 * cam.zoom);
+          const vx = (cam.x - halfW) * scale + ox;
+          const vy = (cam.y - halfH) * scale + oy;
+          const vw = halfW * 2 * scale;
+          const vh = halfH * 2 * scale;
+          mctx.strokeStyle = 'rgba(248, 250, 252, 0.75)';
+          mctx.fillStyle = 'rgba(248, 250, 252, 0.08)';
+          mctx.lineWidth = 1;
+          mctx.fillRect(vx, vy, vw, vh);
+          mctx.strokeRect(vx, vy, vw, vh);
+
+          mctx.restore();
+        }
+      }
+
+      rafId = requestAnimationFrame(render);
     };
 
-    rafId = requestAnimationFrame(animate);
-
-    // Initial smooth fly-in to default ENPG frontier paper domain
-    const initTimer = window.setTimeout(() => {
-      const act = computeNodeActivation('paper-prl-2025-nn', 'ancestors');
-      flyCameraToIds(Array.from(act.keys()), 1.55);
-    }, 100);
-
-    return () => {
-      window.clearTimeout(initTimer);
-      cancelAnimationFrame(rafId);
-      resizeObs.disconnect();
-      controls.removeEventListener('start', cancelFly);
-      renderer.domElement.removeEventListener('pointerdown', onPointerDown);
-      renderer.domElement.removeEventListener('pointermove', onPointerMove);
-      renderer.domElement.removeEventListener('pointerup', onPointerUp);
-      controls.dispose();
-      renderer.dispose();
-      threeRef.current = null;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    rafId = requestAnimationFrame(render);
+    return () => cancelAnimationFrame(rafId);
   }, []);
 
-  // =========================================================================
-  // Sync Visual Highlighting & Rebuild Dynamic 3D Domain Envelope Hull
-  // =========================================================================
+  // Pointer handlers
+  const screenToWorld = (clientX: number, clientY: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return { wx: 0, wy: 0 };
+    const rect = canvas.getBoundingClientRect();
+    const sx = clientX - rect.left;
+    const sy = clientY - rect.top;
+    const cam = camRef.current;
+    return {
+      wx: (sx - rect.width / 2) / cam.zoom + cam.x,
+      wy: (sy - rect.height / 2) / cam.zoom + cam.y,
+    };
+  };
+
+  const hitTestNode = (wx: number, wy: number): string | null => {
+    const cam = camRef.current;
+    const extra = 10 / Math.max(0.45, cam.zoom);
+    for (let i = knowledgeNodes.length - 1; i >= 0; i--) {
+      const n = knowledgeNodes[i];
+      const p = LAYOUT.positions.get(n.id);
+      if (!p) continue;
+      const dx = wx - p.x;
+      const dy = wy - p.y;
+      if (dx * dx + dy * dy <= (p.r + extra) * (p.r + extra)) {
+        return n.id;
+      }
+    }
+    return null;
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    setSearchOpen(false);
+    isDraggingRef.current = true;
+    dragMovedRef.current = false;
+    dragStartRef.current = {
+      mx: e.clientX,
+      my: e.clientY,
+      cx: targetCamRef.current.x,
+      cy: targetCamRef.current.y,
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (isDraggingRef.current) {
+      const dx = e.clientX - dragStartRef.current.mx;
+      const dy = e.clientY - dragStartRef.current.my;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragMovedRef.current = true;
+      const z = camRef.current.zoom;
+      targetCamRef.current = {
+        ...targetCamRef.current,
+        x: dragStartRef.current.cx - dx / z,
+        y: dragStartRef.current.cy - dy / z,
+      };
+      return;
+    }
+    const { wx, wy } = screenToWorld(e.clientX, e.clientY);
+    const hit = hitTestNode(wx, wy);
+    if (hit !== hoveredRef.current) {
+      hoveredRef.current = hit;
+      setHoveredId(hit);
+    }
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!isDraggingRef.current) return;
+    isDraggingRef.current = false;
+    e.currentTarget.releasePointerCapture(e.pointerId);
+    if (!dragMovedRef.current) {
+      const { wx, wy } = screenToWorld(e.clientX, e.clientY);
+      const hit = hitTestNode(wx, wy);
+      if (hit) selectAndFocus(hit);
+    }
+  };
+
   useEffect(() => {
-    const ctx = threeRef.current;
-    if (!ctx) return;
-    const { nodeMeshes, nodeRings, edgeLines, activeBranchGroup, envelopeGroup } = ctx;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const sx = e.clientX - rect.left;
+      const sy = e.clientY - rect.top;
+      const cur = targetCamRef.current;
+      const factor = e.deltaY < 0 ? 1.14 : 0.88;
+      const nextZoom = Math.min(2.1, Math.max(0.2, cur.zoom * factor));
+      const worldX = (sx - rect.width / 2) / cur.zoom + cur.x;
+      const worldY = (sy - rect.height / 2) / cur.zoom + cur.y;
+      targetCamRef.current = {
+        zoom: nextZoom,
+        x: worldX - (sx - rect.width / 2) / nextZoom,
+        y: worldY - (sy - rect.height / 2) / nextZoom,
+      };
+    };
+    canvas.addEventListener('wheel', onWheel, { passive: false });
+    return () => canvas.removeEventListener('wheel', onWheel);
+  }, []);
 
-    // 1. Update node & ring opacities / emissive intensities
-    for (const n of knowledgeNodes) {
-      const mesh = nodeMeshes.get(n.id);
-      if (!mesh) continue;
-      const mat = mesh.material as THREE.MeshStandardMaterial;
-      const isSel = n.id === selectedId;
-      const isHov = n.id === hoveredId;
-      const isPaper = n.category === 'paper';
-      const act = activationMap.get(n.id) || 0;
-      const active = !hasActiveFocus || act > 0 || isHov;
+  const jumpFromMiniMap = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const mm = miniMapRef.current;
+    if (!mm) return;
+    const rect = mm.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    const mw = rect.width;
+    const mh = rect.height;
+    const { minX, maxX, minY, maxY } = LAYOUT.bounds;
+    const worldW = maxX - minX;
+    const worldH = maxY - minY;
+    const scale = Math.min((mw - 16) / worldW, (mh - 16) / worldH);
+    const ox = (mw - worldW * scale) / 2 - minX * scale;
+    const oy = (mh - worldH * scale) / 2 - minY * scale;
 
-      mat.opacity = active ? 1.0 : isPaper ? 0.45 : 0.16;
-      mat.emissiveIntensity = isSel
-        ? 0.95
-        : isHov
-        ? 0.72
-        : isPaper
-        ? active
-          ? 0.65
-          : 0.25
-        : active
-        ? 0.34
-        : 0.05;
-
-      const ring = nodeRings.get(n.id);
-      if (ring) {
-        const rMat = ring.material as THREE.MeshBasicMaterial;
-        rMat.opacity = isSel ? 0.95 : active ? 0.72 : 0.22;
-      }
-    }
-
-    // 2. Rebuild thick 3D glowing TubeGeometry branches for active mother-network paths
-    while (activeBranchGroup.children.length > 0) {
-      const child = activeBranchGroup.children.pop()!;
-      if (child instanceof THREE.Mesh) {
-        child.geometry.dispose();
-        if (Array.isArray(child.material)) child.material.forEach((m) => m.dispose());
-        else child.material.dispose();
-      }
-    }
-
-    // Update thin background lines & build thick 3D tubes for active paths (node -> mother -> grandmother -> root)
-    for (const { edge, line, curve } of edgeLines) {
-      const mat = line.material as THREE.LineBasicMaterial;
-      const sAct = activationMap.get(edge.source) || 0;
-      const tAct = activationMap.get(edge.target) || 0;
-      const edgeActive = sAct > 0 && tAct > 0;
-      const isDirect =
-        (selectedId !== null && (edge.source === selectedId || edge.target === selectedId)) ||
-        (hoveredId !== null && (edge.source === hoveredId || edge.target === hoveredId));
-
-      if (hasActiveFocus) {
-        if (edgeActive) {
-          mat.opacity = 0.0; // Replaced by crisp 3D TubeGeometry branch
-          const targetCat = NODE_MAP.get(edge.target)?.category ?? 'quantum';
-          const branchColor = isDirect
-            ? '#f0abfc'
-            : targetCat === 'paper'
-            ? '#fbbf24'
-            : CATEGORY_META[targetCat].color;
-          const tubeRadius = isDirect ? 0.145 : 0.092;
-          const tubeGeo = new THREE.TubeGeometry(curve, 22, tubeRadius, 7, false);
-          const tubeMat = new THREE.MeshStandardMaterial({
-            color: branchColor,
-            emissive: branchColor,
-            emissiveIntensity: isDirect ? 0.65 : 0.38,
-            roughness: 0.35,
-            transparent: true,
-            opacity: isDirect ? 0.95 : 0.78,
-          });
-          activeBranchGroup.add(new THREE.Mesh(tubeGeo, tubeMat));
-        } else {
-          mat.color.set('#334155');
-          mat.opacity = 0.08;
-        }
-      } else {
-        mat.color.set(
-          isDirect ? '#f0abfc' : CATEGORY_META[NODE_MAP.get(edge.target)!.category].color
-        );
-        mat.opacity = isDirect ? 0.88 : 0.28;
-      }
-    }
-
-    // 3. Rebuild 3D Convex Hull Domain Envelope around selected node + parent concepts
-    while (envelopeGroup.children.length > 0) {
-      const child = envelopeGroup.children.pop()!;
-      if (child instanceof THREE.Mesh || child instanceof THREE.LineSegments) {
-        child.geometry.dispose();
-        if (Array.isArray(child.material)) child.material.forEach((m) => m.dispose());
-        else child.material.dispose();
-      }
-    }
-
-    if (showEnvelope && hasActiveFocus && !highlightPapersOnly && activationMap.size >= 1) {
-      const pts: THREE.Vector3[] = [];
-      const pad = 2.85;
-      for (const id of activationMap.keys()) {
-        const fn = FOREST_3D.get(id);
-        if (!fn) continue;
-        const p = fn.pos;
-        // Expand each concept node with 6 cardinal padding points so the convex hull smoothly wraps all nodes
-        pts.push(
-          new THREE.Vector3(p.x + pad, p.y, p.z),
-          new THREE.Vector3(p.x - pad, p.y, p.z),
-          new THREE.Vector3(p.x, p.y + pad, p.z),
-          new THREE.Vector3(p.x, p.y - pad, p.z),
-          new THREE.Vector3(p.x, p.y, p.z + pad),
-          new THREE.Vector3(p.x, p.y, p.z - pad)
-        );
-      }
-
-      if (pts.length >= 6) {
-        try {
-          const hullGeo = new ConvexGeometry(pts);
-          const selNode = selectedId ? NODE_MAP.get(selectedId) : null;
-          const envColor = selNode
-            ? selNode.category === 'paper'
-              ? '#c084fc'
-              : CATEGORY_META[selNode.category].color
-            : '#a78bfa';
-
-          // Translucent frosted glass domain shell
-          const hullMat = new THREE.MeshPhongMaterial({
-            color: envColor,
-            emissive: envColor,
-            emissiveIntensity: 0.14,
-            transparent: true,
-            opacity: 0.11,
-            side: THREE.DoubleSide,
-            depthWrite: false,
-            shininess: 35,
-          });
-          const hullMesh = new THREE.Mesh(hullGeo, hullMat);
-          envelopeGroup.add(hullMesh);
-
-          // Crisp geometric boundary wireframe for clear domain delineation
-          const edgesGeo = new THREE.EdgesGeometry(hullGeo, 16);
-          const edgesMat = new THREE.LineBasicMaterial({
-            color: envColor,
-            transparent: true,
-            opacity: 0.36,
-          });
-          const hullEdges = new THREE.LineSegments(edgesGeo, edgesMat);
-          envelopeGroup.add(hullEdges);
-        } catch {
-          // Safe fallback if degenerate hull
-        }
-      }
-    }
-  }, [activationMap, hasActiveFocus, highlightPapersOnly, hoveredId, selectedId, showEnvelope]);
+    targetCamRef.current = {
+      ...targetCamRef.current,
+      x: (mx - ox) / scale,
+      y: (my - oy) / scale,
+    };
+  };
 
   // Search dropdown matches
   const searchResults = useMemo(() => {
@@ -1195,7 +1117,7 @@ export const KnowledgeGraphView: React.FC = () => {
     []
   );
 
-  // Export selected node + full mother-network (ancestors + edges) as an AI-ready learning-path prompt .txt
+  // Export selected node + full mother-network as AI learning-path prompt .txt
   const handleExportMotherNetworkTxt = useCallback(() => {
     if (!selectedNode) return;
 
@@ -1222,7 +1144,7 @@ export const KnowledgeGraphView: React.FC = () => {
       `你是一位资深的实验核物理与量子力学导师。我希望系统掌握目标知识点「${selectedNode.titleZh}（${selectedNode.titleEn}）」。`
     );
     lines.push(
-      '下方附带了清华大学实验核物理组（ENPG）第一性原理知识森林中，与该目标直接及间接相关的完整“母知识网络”（从底层量子力学与核物理根基，逐级推演至目标前沿知识点/论文的 DAG 依赖结构）。'
+      '下方附带了清华大学实验核物理组（ENPG）第一性原理知识树中，与该目标直接及间接相关的完整“母知识网络”（从底层量子力学与核物理根基，逐级推演至目标前沿知识点/论文的 DAG 依赖结构）。'
     );
     lines.push('请你基于这份母知识网络，为我规划一份量身定制的自学路线：');
     lines.push('1. 用通俗直觉概括从最底层根基一路走到该目标知识点的核心物理主线；');
@@ -1236,9 +1158,7 @@ export const KnowledgeGraphView: React.FC = () => {
     lines.push(`名称：${selectedNode.titleZh} / ${selectedNode.titleEn}`);
     lines.push(`分类：${CATEGORY_META[selectedNode.category].zh} · ${TRACK_META[selectedNode.track].zh}`);
     lines.push(`物理概述：${selectedNode.summaryZh}`);
-    if (selectedNode.formula) {
-      lines.push(`核心方程（LaTeX）：${selectedNode.formula}`);
-    }
+    if (selectedNode.formula) lines.push(`核心方程（LaTeX）：${selectedNode.formula}`);
     if (selectedNode.paperMeta) {
       lines.push(
         `发表文献：${selectedNode.paperMeta.journal}${
@@ -1254,9 +1174,7 @@ export const KnowledgeGraphView: React.FC = () => {
       const tag = node.id === selectedNode.id ? '【目标节点】' : `[前置深度 ${depth} | 关联度 ${weight.toFixed(2)}]`;
       lines.push(`${idx + 1}. ${node.titleZh}（${node.titleEn}） ${tag}`);
       lines.push(`   - 摘要：${node.summaryZh}`);
-      if (node.formula) {
-        lines.push(`   - 方程：${node.formula}`);
-      }
+      if (node.formula) lines.push(`   - 方程：${node.formula}`);
       if (node.references.length > 0) {
         const refs = node.references
           .map((r) => (r.url && r.url.startsWith('http') ? `${r.labelZh} (${r.url})` : r.labelZh))
@@ -1277,7 +1195,7 @@ export const KnowledgeGraphView: React.FC = () => {
       lines.push(`- ${s.titleZh} --> ${tg.titleZh}${rel}`);
     });
     lines.push('');
-    lines.push('--- 来源：清华大学实验核物理组 ENPG 3D 知识森林 (https://haojie-thu.github.io/enpg-website/#/knowledge) ---');
+    lines.push('--- 来源：清华大学实验核物理组 ENPG 核物理知识森林 (https://haojie-thu.github.io/enpg-website/#/knowledge) ---');
 
     const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -1302,234 +1220,263 @@ export const KnowledgeGraphView: React.FC = () => {
           : 'border border-slate-200 dark:border-slate-800 rounded-xl'
       }`}
     >
-      {/* Top Toolbar (auto-hidden in immersive fullscreen for maximum presentation space) */}
+      {/* Top Toolbar (auto-hidden in immersive fullscreen) */}
       {!isFullscreen && (
         <div className="border-b border-slate-200 dark:border-slate-800 px-4 py-3 space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {TRACK_FILTERS.map((tr) => {
-              const active =
-                trackFilter === tr && selectedId === null && !highlightPapersOnly && !activeProbeIds;
-              return (
-                <button
-                  key={tr}
-                  onClick={() => handleTrackFilter(tr)}
-                  className={`px-2.5 py-1 rounded-md text-xs font-medium transition ${
-                    active
-                      ? 'bg-[#660874] text-white'
-                      : 'text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600'
-                  }`}
-                >
-                  {tr === 'all'
-                    ? t('整片森林', 'All Forest')
-                    : lang === 'zh'
-                    ? TRACK_META[tr].zh
-                    : TRACK_META[tr].en}
-                </button>
-              );
-            })}
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {TRACK_FILTERS.map((tr) => {
+                const active =
+                  trackFilter === tr && selectedId === null && !highlightPapersOnly && !activeProbeIds;
+                return (
+                  <button
+                    key={tr}
+                    onClick={() => handleTrackFilter(tr)}
+                    className={`px-2.5 py-1 rounded-md text-xs font-medium transition ${
+                      active
+                        ? 'bg-[#660874] text-white'
+                        : 'text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600'
+                    }`}
+                  >
+                    {tr === 'all'
+                      ? t('全部知识', 'All')
+                      : lang === 'zh'
+                      ? TRACK_META[tr].zh
+                      : TRACK_META[tr].en}
+                  </button>
+                );
+              })}
 
-            <button
-              onClick={handleHighlightEnpgPapers}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition ${
-                highlightPapersOnly
-                  ? 'bg-amber-500 text-slate-950'
-                  : 'border border-amber-500/50 text-amber-700 dark:text-amber-300 hover:bg-amber-500/10'
-              }`}
-            >
-              <Award className="h-3.5 w-3.5" />
-              <span>{t('高亮 ENPG 成果', 'ENPG Publications')}</span>
-            </button>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <div className="relative w-60 sm:w-76">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
-              <input
-                type="text"
-                value={probeQuery}
-                onFocus={() => setSearchOpen(true)}
-                onChange={(e) => {
-                  const v = e.target.value;
-                  setProbeQuery(v);
-                  setActiveProbeIds(null);
-                  setHighlightPapersOnly(false);
-                  setSearchOpen(true);
-                  if (v.trim().length >= 2) setSelectedId(null);
-                }}
-                placeholder={t('定位知识点或输入物理探针...', 'Search or probe physics concept...')}
-                className="w-full rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 pl-8 pr-7 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:border-[#660874] dark:focus:border-purple-400 focus:outline-none"
-              />
-              {probeQuery && (
-                <button
-                  onClick={() => {
-                    setProbeQuery('');
-                    setActiveProbeIds(null);
-                    setSearchOpen(false);
-                  }}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-                  aria-label="Clear search"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
-
-              {searchOpen && (
-                <div className="absolute right-0 left-0 top-full mt-1 z-30 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 divide-y divide-slate-100 dark:divide-slate-800 max-h-72 overflow-y-auto">
-                  {searchResults.length > 0 ? (
-                    searchResults.map((n) => (
-                      <button
-                        key={n.id}
-                        onClick={() => {
-                          setProbeQuery('');
-                          selectAndFocus(n.id);
-                        }}
-                        className="w-full px-3 py-2 text-left hover:bg-slate-50 dark:hover:bg-slate-800 transition flex items-start justify-between gap-2"
-                      >
-                        <div className="min-w-0">
-                          <div className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
-                            {lang === 'zh' ? n.titleZh : n.titleEn}
-                          </div>
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                            {lang === 'zh' ? n.shortZh : n.shortEn}
-                          </div>
-                        </div>
-                        <span
-                          className="shrink-0 text-[10px] font-medium"
-                          style={{
-                            color:
-                              n.category === 'paper'
-                                ? '#d97706'
-                                : CATEGORY_META[n.category].color,
-                          }}
-                        >
-                          {lang === 'zh'
-                            ? CATEGORY_META[n.category].zh
-                            : CATEGORY_META[n.category].en}
-                        </span>
-                      </button>
-                    ))
-                  ) : (
-                    <div className="p-2.5 space-y-1.5">
-                      <div className="px-1 text-[11px] font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                        <Sparkles className="h-3 w-3" />
-                        <span>{t('示例物理领域探针', 'Example Domain Probes')}</span>
-                      </div>
-                      {KNOWLEDGE_PROBES.map((pr) => (
-                        <button
-                          key={pr.id}
-                          onClick={() => handleRunProbePreset(pr)}
-                          className="w-full px-2 py-1.5 rounded text-left text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-                        >
-                          {lang === 'zh' ? pr.queryZh : pr.queryEn}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )}
+              <button
+                onClick={handleHighlightEnpgPapers}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition ${
+                  highlightPapersOnly
+                    ? 'bg-amber-500 text-slate-950'
+                    : 'border border-amber-500/50 text-amber-700 dark:text-amber-300 hover:bg-amber-500/10'
+                }`}
+              >
+                <Award className="h-3.5 w-3.5" />
+                <span>{t('高亮 ENPG 顶层成果', 'ENPG Crown Papers')}</span>
+              </button>
             </div>
 
-            <FullscreenButton targetRef={containerRef} />
-          </div>
-        </div>
-
-        {/* Row 2: Domain Mode + 3D Envelope Toggle + Category Legend */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-900">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mr-1 inline-flex items-center gap-1">
-              <GitBranch className="h-3.5 w-3.5" />
-              {t('包络领域', 'Domain')}:
-            </span>
-            {(
-              [
-                { id: 'ancestors', zh: '含母知识点', en: 'With Roots', icon: ArrowDown },
-                { id: 'neighbors', zh: '直接邻域', en: '1-Hop', icon: Focus },
-                { id: 'descendants', zh: '衍生前沿', en: 'Derivatives', icon: ArrowUp },
-              ] as const
-            ).map((m) => {
-              const Icon = m.icon;
-              const active = mode === m.id;
-              return (
-                <button
-                  key={m.id}
-                  onClick={() => {
-                    setMode(m.id);
-                    if (selectedId) selectAndFocus(selectedId, m.id);
+            <div className="flex items-center gap-2">
+              <div className="relative w-60 sm:w-76">
+                <Search className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                <input
+                  type="text"
+                  value={probeQuery}
+                  onFocus={() => setSearchOpen(true)}
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    setProbeQuery(v);
+                    setActiveProbeIds(null);
+                    setHighlightPapersOnly(false);
+                    setSearchOpen(true);
+                    if (v.trim().length >= 2) setSelectedId(null);
                   }}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium transition ${
-                    active
-                      ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950'
-                      : 'text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600'
-                  }`}
-                >
-                  <Icon className="h-3.5 w-3.5" />
-                  <span>{lang === 'zh' ? m.zh : m.en}</span>
-                </button>
-              );
-            })}
-
-            <div className="h-4 w-px bg-slate-200 dark:bg-slate-800 mx-1 hidden sm:block" />
-
-            <button
-              onClick={() => setShowEnvelope((v) => !v)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium transition ${
-                showEnvelope
-                  ? 'border border-[#660874]/60 text-[#660874] dark:text-purple-300 bg-[#660874]/8'
-                  : 'text-slate-500 border border-slate-200 dark:border-slate-800'
-              }`}
-            >
-              <Layers className="h-3.5 w-3.5" />
-              <span>{t('3D 包络面', '3D Envelope')}</span>
-            </button>
-
-            <button
-              onClick={() => {
-                if (activationMap.size > 0) flyCameraToIds(Array.from(activationMap.keys()), 1.5);
-              }}
-              disabled={!hasActiveFocus}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-400 disabled:opacity-40 transition"
-            >
-              <Compass className="h-3.5 w-3.5" />
-              <span>{t('对焦领域', 'Focus Domain')}</span>
-            </button>
-
-            <button
-              onClick={handleFitAll}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-400 transition"
-            >
-              <Maximize className="h-3.5 w-3.5" />
-              <span>{t('森林全景', 'Forest View')}</span>
-            </button>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5 text-[11px] text-slate-500 dark:text-slate-400">
-            {LEGEND_CATEGORIES.map((cat) => (
-              <span key={cat} className="inline-flex items-center gap-1.5">
-                <span
-                  className={`inline-block w-2 h-2 ${cat === 'paper' ? 'rotate-45' : 'rounded-full'}`}
-                  style={{
-                    backgroundColor: cat === 'paper' ? '#f59e0b' : CATEGORY_META[cat].color,
-                  }}
+                  placeholder={t('定位知识点或输入物理探针...', 'Search or probe physics concept...')}
+                  className="w-full rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 pl-8 pr-7 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:border-[#660874] dark:focus:border-purple-400 focus:outline-none"
                 />
-                <span>{lang === 'zh' ? CATEGORY_META[cat].zh : CATEGORY_META[cat].en}</span>
+                {probeQuery && (
+                  <button
+                    onClick={() => {
+                      setProbeQuery('');
+                      setActiveProbeIds(null);
+                      setSearchOpen(false);
+                    }}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                    aria-label="Clear search"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+
+                {searchOpen && (
+                  <div className="absolute right-0 left-0 top-full mt-1 z-30 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 divide-y divide-slate-100 dark:divide-slate-800 max-h-72 overflow-y-auto">
+                    {searchResults.length > 0 ? (
+                      searchResults.map((n) => (
+                        <button
+                          key={n.id}
+                          onClick={() => {
+                            setProbeQuery('');
+                            selectAndFocus(n.id);
+                          }}
+                          className="w-full px-3 py-2 text-left hover:bg-slate-50 dark:hover:bg-slate-800 transition flex items-start justify-between gap-2"
+                        >
+                          <div className="min-w-0">
+                            <div className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
+                              {lang === 'zh' ? n.titleZh : n.titleEn}
+                            </div>
+                            <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                              {lang === 'zh' ? n.shortZh : n.shortEn}
+                            </div>
+                          </div>
+                          <span
+                            className="shrink-0 text-[10px] font-medium"
+                            style={{
+                              color:
+                                n.category === 'paper'
+                                  ? '#d97706'
+                                  : CATEGORY_META[n.category].color,
+                            }}
+                          >
+                            {lang === 'zh'
+                              ? CATEGORY_META[n.category].zh
+                              : CATEGORY_META[n.category].en}
+                          </span>
+                        </button>
+                      ))
+                    ) : (
+                      <div className="p-2.5 space-y-1.5">
+                        <div className="px-1 text-[11px] font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                          <Sparkles className="h-3 w-3" />
+                          <span>{t('示例物理领域探针', 'Example Domain Probes')}</span>
+                        </div>
+                        {KNOWLEDGE_PROBES.map((pr) => (
+                          <button
+                            key={pr.id}
+                            onClick={() => handleRunProbePreset(pr)}
+                            className="w-full px-2 py-1.5 rounded text-left text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                          >
+                            {lang === 'zh' ? pr.queryZh : pr.queryEn}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <FullscreenButton targetRef={containerRef} />
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-900">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mr-1 inline-flex items-center gap-1">
+                <GitBranch className="h-3.5 w-3.5" />
+                {t('关联范围', 'Scope')}:
               </span>
-            ))}
+              {(
+                [
+                  { id: 'ancestors', zh: '母知识网络', en: 'Mother Network', icon: ArrowDown },
+                  { id: 'neighbors', zh: '直接关联', en: '1-Hop', icon: Focus },
+                  { id: 'descendants', zh: '衍生前沿', en: 'Derivatives', icon: ArrowUp },
+                ] as const
+              ).map((m) => {
+                const Icon = m.icon;
+                const active = mode === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    onClick={() => {
+                      setMode(m.id);
+                      if (selectedId) selectAndFocus(selectedId, m.id);
+                    }}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium transition ${
+                      active
+                        ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950'
+                        : 'text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600'
+                    }`}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                    <span>{lang === 'zh' ? m.zh : m.en}</span>
+                  </button>
+                );
+              })}
+
+              <div className="h-4 w-px bg-slate-200 dark:bg-slate-800 mx-1 hidden sm:block" />
+
+              <button
+                onClick={() => setShowEnvelope((v) => !v)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium transition ${
+                  showEnvelope
+                    ? 'border border-[#660874]/60 text-[#660874] dark:text-purple-300 bg-[#660874]/8'
+                    : 'text-slate-500 border border-slate-200 dark:border-slate-800'
+                }`}
+              >
+                <Layers className="h-3.5 w-3.5" />
+                <span>{t('领域包络面', 'Domain Envelope')}</span>
+              </button>
+
+              <button
+                onClick={() => {
+                  if (activationMap.size > 0) flyToNodes(Array.from(activationMap.keys()), 1.0);
+                }}
+                disabled={!hasActiveFocus}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-400 disabled:opacity-40 transition"
+              >
+                <Compass className="h-3.5 w-3.5" />
+                <span>{t('聚焦领域', 'Focus Domain')}</span>
+              </button>
+
+              <button
+                onClick={handleFitAll}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-400 transition"
+              >
+                <Maximize className="h-3.5 w-3.5" />
+                <span>{t('全景', 'Fit All')}</span>
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 text-[11px] text-slate-500 dark:text-slate-400">
+              {LEGEND_CATEGORIES.map((cat) => (
+                <span key={cat} className="inline-flex items-center gap-1.5">
+                  <span
+                    className={`inline-block w-2 h-2 ${cat === 'paper' ? 'rotate-45' : 'rounded-full'}`}
+                    style={{
+                      backgroundColor: cat === 'paper' ? '#f59e0b' : CATEGORY_META[cat].color,
+                    }}
+                  />
+                  <span>{lang === 'zh' ? CATEGORY_META[cat].zh : CATEGORY_META[cat].en}</span>
+                </span>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
       )}
 
-      {/* Main Split Workspace: 3D Knowledge Forest + Right Inspector */}
+      {/* Main Split Workspace: 2D Organic Knowledge Tree + Right Inspector */}
       <div
         className={`flex flex-col lg:flex-row ${
           isFullscreen ? 'flex-1 min-h-0 h-full' : 'h-[75vh] min-h-[600px] max-h-[880px]'
         }`}
       >
-        <div className="relative flex-1 min-h-[420px] bg-[#070b15] overflow-hidden select-none">
-          <div ref={mountRef} className="w-full h-full" />
+        <div className="relative flex-1 min-h-[420px] bg-[#080c17] overflow-hidden select-none">
+          <canvas
+            ref={canvasRef}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerLeave={() => {
+              hoveredRef.current = null;
+              setHoveredId(null);
+            }}
+            className={`w-full h-full block touch-none ${
+              hoveredId ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing'
+            }`}
+          />
 
-          {/* Top-Right Floating Fullscreen Presentation Button */}
+          {/* Top-Left Zoom Micro Controls */}
+          <div className="absolute top-3 left-3 flex flex-col gap-1">
+            <button
+              onClick={() => handleZoomBy(1.25)}
+              className="p-1.5 rounded bg-slate-900/90 border border-slate-700/80 text-slate-200 hover:border-purple-400 transition"
+              title={t('放大', 'Zoom In')}
+            >
+              <ZoomIn className="h-3.5 w-3.5" />
+            </button>
+            <button
+              onClick={() => handleZoomBy(0.8)}
+              className="p-1.5 rounded bg-slate-900/90 border border-slate-700/80 text-slate-200 hover:border-purple-400 transition"
+              title={t('缩小', 'Zoom Out')}
+            >
+              <ZoomOut className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          {/* Top-Right Floating Fullscreen Presentation Controls */}
           <div className="absolute top-3 right-3 z-20 flex items-center gap-2">
             {isFullscreen && (
               <button
@@ -1537,7 +1484,7 @@ export const KnowledgeGraphView: React.FC = () => {
                 className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-slate-950/88 border border-slate-700/80 text-xs font-medium text-slate-200 hover:border-purple-400 transition"
               >
                 <Maximize className="h-3.5 w-3.5" />
-                <span>{t('森林全景', 'Forest View')}</span>
+                <span>{t('全景', 'Fit All')}</span>
               </button>
             )}
             <button
@@ -1554,50 +1501,33 @@ export const KnowledgeGraphView: React.FC = () => {
             </button>
           </div>
 
-          {/* Crisp 2D Projected HTML Labels */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            {labels.map((lb) => (
-              <button
-                key={lb.id}
-                onClick={() => selectAndFocus(lb.id)}
-                style={{
-                  left: lb.x,
-                  top: lb.y,
-                  transform: 'translate(-50%, -100%)',
-                }}
-                className={`pointer-events-auto absolute px-2 py-0.5 rounded text-[11px] leading-tight whitespace-nowrap transition-colors ${
-                  lb.isSelected
-                    ? 'bg-[#660874] text-white font-semibold border border-purple-300/80 z-20'
-                    : lb.isPaper
-                    ? 'bg-amber-500/18 text-amber-200 font-semibold border border-amber-400/55 hover:bg-amber-500/30 z-10'
-                    : lb.isDirect
-                    ? 'bg-slate-950/88 text-slate-100 font-medium border border-slate-600/80 hover:border-purple-400 z-10'
-                    : 'bg-slate-950/75 text-slate-300 border border-slate-800/80 hover:text-white'
-                }`}
-              >
-                {lb.text}
-              </button>
-            ))}
-          </div>
-
-          {/* Bottom-Left 2D Forest Top-Down Radar */}
+          {/* Bottom-Left Interactive MiniMap */}
           <div className="absolute bottom-3 left-3 rounded-md overflow-hidden border border-slate-700/80">
-            <canvas ref={radarRef} style={{ width: 168, height: 168 }} className="block" />
-            <div className="pointer-events-none absolute top-1.5 left-2 text-[9px] font-mono text-slate-400 uppercase">
-              {t('森林俯视雷达', 'Forest Radar')}
-            </div>
+            <canvas
+              ref={miniMapRef}
+              style={{ width: 196, height: 126 }}
+              onPointerDown={(e) => {
+                e.currentTarget.setPointerCapture(e.pointerId);
+                jumpFromMiniMap(e);
+              }}
+              onPointerMove={(e) => {
+                if (e.buttons === 1) jumpFromMiniMap(e);
+              }}
+              className="block cursor-crosshair"
+              title={t('拖动或点击小地图快速导航', 'Click or drag MiniMap to navigate')}
+            />
           </div>
 
-          {/* Bottom-Right Subtle Controls Guide */}
+          {/* Bottom-Right Subtle Navigation Hint */}
           <div className="pointer-events-none absolute right-3 bottom-3 px-2.5 py-1 rounded bg-slate-950/85 border border-slate-800 text-[11px] font-mono text-slate-400">
             {t(
-              '左键旋转 360° · 滚轮缩放 · 点击节点生成 3D 领域包络面',
-              'Drag to orbit 360° · Scroll zoom · Click node to build 3D domain envelope'
+              '滚轮缩放 · 拖拽漫游 · 点击节点展示母知识树枝与领域包络面',
+              'Scroll zoom · Drag pan · Click node for mother branches & envelope'
             )}
           </div>
         </div>
 
-        {/* Right: Concept, 3D Domain Envelope Contents & DOI Inspector */}
+        {/* Right: Concept, AI Export & DOI Inspector */}
         <aside className="w-full lg:w-[395px] xl:w-[425px] shrink-0 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-y-auto">
           {selectedNode ? (
             <div className="divide-y divide-slate-200 dark:divide-slate-800">
@@ -1654,7 +1584,7 @@ export const KnowledgeGraphView: React.FC = () => {
                   </div>
                 )}
 
-                {/* Export Mother Network + AI Learning Prompt (.txt) */}
+                {/* Export Mother Network + AI Study Prompt (.txt) */}
                 <div className="pt-2">
                   <button
                     onClick={handleExportMotherNetworkTxt}
@@ -1721,7 +1651,7 @@ export const KnowledgeGraphView: React.FC = () => {
                     </div>
                   ) : (
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      {t('已抵达知识森林最底层的量子/物理根基。', 'Reached foundational root of the forest.')}
+                      {t('已抵达最底层基础物理根基概念。', 'Reached foundational root concept.')}
                     </p>
                   )}
                 </div>
@@ -1763,19 +1693,19 @@ export const KnowledgeGraphView: React.FC = () => {
                     </div>
                   ) : (
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      {t('当前为森林树冠层的 ENPG 代表论文。', 'Crown ENPG publication in the forest.')}
+                      {t('当前为顶层 ENPG 代表论文。', 'Top-crown ENPG publication.')}
                     </p>
                   )}
                 </div>
               </div>
 
-              {/* Envelope Domain Members List */}
+              {/* Domain Envelope Members List */}
               {domainNodes.length > 0 && (
                 <div className="p-5 space-y-2">
                   <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                     {t(
-                      `当前 3D 包络领域内主要知识点（${domainNodes.length} 项）`,
-                      `Concepts Inside 3D Envelope (${domainNodes.length})`
+                      `当前包络领域内主要知识点（${domainNodes.length} 项）`,
+                      `Concepts Inside Domain Envelope (${domainNodes.length})`
                     )}
                   </div>
                   <ol className="space-y-1">
@@ -1845,7 +1775,7 @@ export const KnowledgeGraphView: React.FC = () => {
               <div className="space-y-2.5">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-600 dark:text-amber-400">
                   <Award className="h-3.5 w-3.5" />
-                  <span>{t('ENPG 课题组代表性成果（森林树冠）', 'ENPG Frontier Publications (Crown)')}</span>
+                  <span>{t('ENPG 课题组代表性成果（顶层冠层）', 'ENPG Frontier Publications (Top Crown)')}</span>
                 </div>
                 <div className="space-y-1.5">
                   {enpgPapers.map((p) => (
