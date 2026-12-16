@@ -22,27 +22,18 @@ import {
 import { useApp } from '../context/AppContext';
 import { FullscreenButton } from './FullscreenButton';
 import {
+  CATEGORY_META,
   KNOWLEDGE_PROBES,
+  KnowledgeCategory,
   knowledgeEdges,
   KnowledgeEdgeData,
-  KnowledgeLayer,
   KnowledgeNodeData,
   knowledgeNodes,
   KnowledgeTrack,
-  LAYER_META,
   TRACK_META,
 } from '../data/knowledgeGraph';
 
 type TraversalMode = 'ancestors' | 'neighbors' | 'descendants';
-
-// High-luminance neon-academic palette tailored for the deep-space neural canvas
-const LAYER_GLOW: Record<KnowledgeLayer, { core: string; glow: string; soft: string }> = {
-  0: { core: '#38bdf8', glow: 'rgba(56, 189, 248, 0.45)', soft: '#7dd3fc' }, // L0 Primitives: Cyan-Blue
-  1: { core: '#2dd4bf', glow: 'rgba(45, 212, 191, 0.45)', soft: '#5eead4' }, // L1 Core Theory: Teal
-  2: { core: '#a78bfa', glow: 'rgba(167, 139, 250, 0.48)', soft: '#c4b5fd' }, // L2 Methods: Violet
-  3: { core: '#fbbf24', glow: 'rgba(251, 191, 36, 0.48)', soft: '#fde68a' }, // L3 Detectors: Amber
-  4: { core: '#e879f9', glow: 'rgba(232, 121, 249, 0.55)', soft: '#f5d0fe' }, // L4 ENPG Papers: Tsinghua Orchid Neon
-};
 
 const NODE_MAP = new Map<string, KnowledgeNodeData>(
   knowledgeNodes.map((n) => [n.id, n])
@@ -66,58 +57,59 @@ for (const e of knowledgeEdges) {
   }
 }
 
+// Compute natural topological depth from roots (unbounded depth, NOT capped at 4)
+function computeNaturalDepths(): Map<string, number> {
+  const depthMap = new Map<string, number>();
+  const getDepth = (id: string, visiting = new Set<string>()): number => {
+    if (depthMap.has(id)) return depthMap.get(id)!;
+    if (visiting.has(id)) return 0;
+    visiting.add(id);
+    const parents = IN_EDGES.get(id) || [];
+    let d = 0;
+    for (const e of parents) {
+      d = Math.max(d, getDepth(e.source, visiting) + 1);
+    }
+    depthMap.set(id, d);
+    return d;
+  };
+  for (const n of knowledgeNodes) {
+    getDepth(n.id);
+  }
+  return depthMap;
+}
+
+const DEPTH_MAP = computeNaturalDepths();
+
 interface NodePos {
   x: number;
   y: number;
   r: number;
 }
 
-// Compute organic Bottom-to-Top 5-level neural coordinates via Dagre BT + clean layer bands
-function computeNeuralLayout(): {
+// Pure organic Bottom-to-Top Tree Layout via Dagre (unbounded natural depth, no rigid grid)
+function computeTreeLayout(): {
   positions: Map<string, NodePos>;
   bounds: { minX: number; maxX: number; minY: number; maxY: number };
-  layerY: Record<KnowledgeLayer, number>;
 } {
   const g = new dagre.graphlib.Graph();
   g.setDefaultEdgeLabel(() => ({}));
   g.setGraph({
     rankdir: 'BT',
-    ranker: 'network-simplex',
-    nodesep: 96,
-    ranksep: 145,
+    ranker: 'tight-tree',
+    nodesep: 82,
+    ranksep: 112,
+    edgesep: 28,
     marginx: 80,
     marginy: 80,
   });
 
   for (const n of knowledgeNodes) {
-    g.setNode(n.id, { width: 120, height: 60 });
+    g.setNode(n.id, { width: 148, height: 48 });
   }
   for (const e of knowledgeEdges) {
-    g.setEdge(e.source, e.target);
+    g.setEdge(e.source, e.target, { weight: Math.round((e.weight ?? 0.85) * 10) });
   }
   dagre.layout(g);
-
-  // Align each layer onto a clean horizontal energy band (L4 top -> L0 bottom)
-  // while preserving Dagre's crossing-minimized horizontal X order
-  const layerY: Record<KnowledgeLayer, number> = {
-    4: 0,
-    3: 205,
-    2: 410,
-    1: 615,
-    0: 820,
-  };
-
-  // Group by layer and spread nicely without overlap
-  const byLayer: Record<KnowledgeLayer, KnowledgeNodeData[]> = {
-    0: [],
-    1: [],
-    2: [],
-    3: [],
-    4: [],
-  };
-  for (const n of knowledgeNodes) {
-    byLayer[n.layer].push(n);
-  }
 
   const positions = new Map<string, NodePos>();
   let minX = Infinity;
@@ -125,26 +117,16 @@ function computeNeuralLayout(): {
   let minY = Infinity;
   let maxY = -Infinity;
 
-  const layers: KnowledgeLayer[] = [0, 1, 2, 3, 4];
-  for (const lv of layers) {
-    const list = byLayer[lv];
-    list.sort((a, b) => (g.node(a.id)?.x ?? 0) - (g.node(b.id)?.x ?? 0));
-    const count = list.length;
-    const spacing = count > 10 ? 185 : count > 7 ? 205 : 235;
-    const totalW = (count - 1) * spacing;
-    list.forEach((n, idx) => {
-      const deg = DEGREE_MAP.get(n.id) || 1;
-      const r = Math.min(22, Math.max(10.5, 9.5 + Math.sqrt(deg) * 3.1));
-      const x = -totalW / 2 + idx * spacing;
-      // Subtle organic stagger so horizontal edges never collide with neighbor labels
-      const staggerY = ((idx % 2 === 0 ? -1 : 1) * 16) + (lv === 4 ? (idx % 3 - 1) * 10 : 0);
-      const y = layerY[lv] + staggerY;
-      positions.set(n.id, { x, y, r });
-      if (x < minX) minX = x;
-      if (x > maxX) maxX = x;
-      if (y < minY) minY = y;
-      if (y > maxY) maxY = y;
-    });
+  for (const n of knowledgeNodes) {
+    const pos = g.node(n.id);
+    if (!pos) continue;
+    const deg = DEGREE_MAP.get(n.id) || 1;
+    const r = Math.min(18, Math.max(8.5, 7.5 + Math.sqrt(deg) * 2.7));
+    positions.set(n.id, { x: pos.x, y: pos.y, r });
+    if (pos.x < minX) minX = pos.x;
+    if (pos.x > maxX) maxX = pos.x;
+    if (pos.y < minY) minY = pos.y;
+    if (pos.y > maxY) maxY = pos.y;
   }
 
   return {
@@ -155,13 +137,12 @@ function computeNeuralLayout(): {
       minY: minY - 120,
       maxY: maxY + 120,
     },
-    layerY,
   };
 }
 
-const LAYOUT = computeNeuralLayout();
+const LAYOUT = computeTreeLayout();
 
-// LLM-style Spreading Activation from a single node (weighted multi-hop decay)
+// Weighted multi-hop spreading activation
 function computeNodeActivation(
   startId: string,
   mode: TraversalMode
@@ -185,8 +166,8 @@ function computeNodeActivation(
     const edges = mode === 'ancestors' ? IN_EDGES.get(id) || [] : OUT_EDGES.get(id) || [];
     for (const e of edges) {
       const nextId = mode === 'ancestors' ? e.source : e.target;
-      const decayed = score * (e.weight ?? 0.85) * 0.88;
-      if (decayed > (scores.get(nextId) || 0) && decayed > 0.14) {
+      const decayed = score * (e.weight ?? 0.85) * 0.9;
+      if (decayed > (scores.get(nextId) || 0) && decayed > 0.12) {
         scores.set(nextId, decayed);
         queue.push({ id: nextId, score: decayed });
       }
@@ -195,7 +176,7 @@ function computeNodeActivation(
   return scores;
 }
 
-// LLM-style Semantic Probe Activation: matches query tokens + spreads 2 hops across the graph
+// LLM-style semantic probe activation
 function computeProbeActivation(query: string, seedIds?: string[]): Map<string, number> {
   const scores = new Map<string, number>();
   const q = query.trim().toLowerCase();
@@ -205,7 +186,6 @@ function computeProbeActivation(query: string, seedIds?: string[]): Map<string, 
       scores.set(id, Math.max(0.75, 1.0 - i * 0.06));
     });
   } else if (q.length > 0) {
-    // Tokenize both Latin words and CJK bigrams/chunks
     const rawTokens = q
       .split(/[\s,，。？?、/·\-+]+/)
       .filter((t) => t.length > 0);
@@ -213,39 +193,33 @@ function computeProbeActivation(query: string, seedIds?: string[]): Map<string, 
     for (const n of knowledgeNodes) {
       const hay = `${n.titleZh} ${n.titleEn} ${n.shortZh} ${n.shortEn} ${n.summaryZh} ${n.summaryEn}`.toLowerCase();
       let hit = 0;
-      if (hay.includes(q)) {
-        hit += 1.0;
-      }
+      if (hay.includes(q)) hit += 1.0;
       for (const tk of rawTokens) {
         if (tk.length >= 2 && hay.includes(tk)) {
           hit += 0.45;
         } else if (tk.length >= 3) {
-          // CJK sliding 2-gram fallback
           for (let i = 0; i < tk.length - 1; i++) {
             const bi = tk.slice(i, i + 2);
             if (hay.includes(bi)) hit += 0.18;
           }
         }
       }
-      if (hit > 0) {
-        scores.set(n.id, Math.min(1.0, hit));
-      }
+      if (hit > 0) scores.set(n.id, Math.min(1.0, hit));
     }
   }
 
-  // Spread activation 2 hops along weighted physics edges
   for (let hop = 0; hop < 2; hop++) {
     const snapshot = Array.from(scores.entries());
     for (const [id, sc] of snapshot) {
       if (sc < 0.35) continue;
       for (const e of IN_EDGES.get(id) || []) {
-        const next = sc * (e.weight ?? 0.85) * 0.62;
+        const next = sc * (e.weight ?? 0.85) * 0.65;
         if (next > (scores.get(e.source) || 0) && next > 0.22) {
           scores.set(e.source, next);
         }
       }
       for (const e of OUT_EDGES.get(id) || []) {
-        const next = sc * (e.weight ?? 0.85) * 0.58;
+        const next = sc * (e.weight ?? 0.85) * 0.6;
         if (next > (scores.get(e.target) || 0) && next > 0.22) {
           scores.set(e.target, next);
         }
@@ -278,18 +252,30 @@ const FormulaBlock: React.FC<{ latex: string }> = ({ latex }) => {
 };
 
 interface CameraState {
-  x: number; // world center X
-  y: number; // world center Y
+  x: number;
+  y: number;
   zoom: number;
 }
 
 const TRACK_FILTERS: Array<'all' | KnowledgeTrack> = [
   'all',
+  'fundamental',
   'symmetry',
   'femtoscopy',
   'src',
   'detector',
   'neutrino',
+];
+
+const LEGEND_CATEGORIES: KnowledgeCategory[] = [
+  'quantum',
+  'scattering',
+  'structure',
+  'reaction',
+  'femtoscopy',
+  'detector',
+  'facility',
+  'paper',
 ];
 
 export const KnowledgeGraphView: React.FC = () => {
@@ -306,19 +292,17 @@ export const KnowledgeGraphView: React.FC = () => {
   const [activeProbeIds, setActiveProbeIds] = useState<string[] | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
 
-  // Reasoning Trace Playback state (step-by-step L0 -> L4 activation)
+  // Calm step-by-step reasoning playback along natural tree depth
   const [isPlayingTrace, setIsPlayingTrace] = useState(false);
-  const [traceMaxLayer, setTraceMaxLayer] = useState<KnowledgeLayer | null>(null);
+  const [traceMaxDepth, setTraceMaxDepth] = useState<number | null>(null);
 
-  // Camera refs for smooth 60fps interpolation without React re-renders
-  const camRef = useRef<CameraState>({ x: 0, y: 380, zoom: 0.65 });
-  const targetCamRef = useRef<CameraState>({ x: 0, y: 380, zoom: 0.65 });
+  const camRef = useRef<CameraState>({ x: 0, y: 400, zoom: 0.65 });
+  const targetCamRef = useRef<CameraState>({ x: 0, y: 400, zoom: 0.65 });
   const isDraggingRef = useRef(false);
   const dragMovedRef = useRef(false);
   const dragStartRef = useRef({ mx: 0, my: 0, cx: 0, cy: 0 });
   const hoveredRef = useRef<string | null>(null);
 
-  // Compute LLM-style activation map: nodeId -> score in [0, 1]
   const activationMap = useMemo<Map<string, number>>(() => {
     if (activeProbeIds && activeProbeIds.length > 0) {
       return computeProbeActivation(probeQuery, activeProbeIds);
@@ -332,7 +316,7 @@ export const KnowledgeGraphView: React.FC = () => {
     if (trackFilter !== 'all') {
       const m = new Map<string, number>();
       for (const n of knowledgeNodes) {
-        if (n.track === trackFilter) m.set(n.id, 0.95);
+        if (n.track === trackFilter) m.set(n.id, 0.92);
       }
       return m;
     }
@@ -341,8 +325,7 @@ export const KnowledgeGraphView: React.FC = () => {
 
   const hasActiveFocus = activationMap.size > 0;
 
-  // Camera helper: smoothly fly to fit a set of node IDs
-  const flyToNodes = useCallback((ids: string[], maxZoom = 1.25) => {
+  const flyToNodes = useCallback((ids: string[], maxZoom = 1.2) => {
     const canvas = canvasRef.current;
     if (!canvas || ids.length === 0) return;
     const rect = canvas.getBoundingClientRect();
@@ -366,7 +349,7 @@ export const KnowledgeGraphView: React.FC = () => {
     const padY = 170;
     const spanX = Math.max(260, maxX - minX + padX);
     const spanY = Math.max(220, maxY - minY + padY);
-    const zoom = Math.min(maxZoom, Math.max(0.28, Math.min(rect.width / spanX, rect.height / spanY)));
+    const zoom = Math.min(maxZoom, Math.max(0.22, Math.min(rect.width / spanX, rect.height / spanY)));
 
     targetCamRef.current = {
       x: (minX + maxX) / 2,
@@ -378,7 +361,7 @@ export const KnowledgeGraphView: React.FC = () => {
   const selectAndFocus = useCallback(
     (nodeId: string, overrideMode?: TraversalMode) => {
       setIsPlayingTrace(false);
-      setTraceMaxLayer(null);
+      setTraceMaxDepth(null);
       setActiveProbeIds(null);
       setSelectedId(nodeId);
       setSearchOpen(false);
@@ -386,22 +369,21 @@ export const KnowledgeGraphView: React.FC = () => {
       const act = computeNodeActivation(nodeId, activeMode);
       const ids = Array.from(act.keys());
 
-      if (ids.length <= 9) {
-        flyToNodes(ids, 1.18);
+      if (ids.length <= 8) {
+        flyToNodes(ids, 1.15);
       } else {
-        // Focus node + 1-hop context so user sees crisp relations immediately
         const oneHop = [
           nodeId,
           ...(IN_EDGES.get(nodeId) || []).map((e) => e.source),
           ...(OUT_EDGES.get(nodeId) || []).map((e) => e.target),
         ];
-        flyToNodes(oneHop, 1.22);
+        flyToNodes(oneHop, 1.18);
       }
     },
     [flyToNodes, mode]
   );
 
-  // Initial mount fly-to default node
+  // Initial mount focus on default paper + its immediate parents
   useEffect(() => {
     const timer = window.setTimeout(() => {
       if (selectedId) {
@@ -416,41 +398,44 @@ export const KnowledgeGraphView: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Reasoning Trace Playback timer (animates L0 -> L1 -> L2 -> L3 -> L4 smoothly)
+  // Calm step-by-step reasoning playback along natural tree depth (root -> target)
   useEffect(() => {
     if (!isPlayingTrace || !selectedId) return;
-    const targetNode = NODE_MAP.get(selectedId);
-    if (!targetNode) return;
-    const targetLayer = targetNode.layer;
-
-    // Gather all ancestor nodes grouped by layer
     const act = computeNodeActivation(selectedId, 'ancestors');
-    let currentLayer: number = 0;
-    setTraceMaxLayer(0);
+    const depths = Array.from(
+      new Set(Array.from(act.keys()).map((id) => DEPTH_MAP.get(id) ?? 0))
+    ).sort((a, b) => a - b);
 
-    const stepFocus = (lv: number) => {
-      const layerIds = Array.from(act.keys()).filter((id) => {
-        const n = NODE_MAP.get(id);
-        return n && n.layer <= lv && n.layer >= Math.max(0, lv - 1);
+    if (depths.length === 0) {
+      setIsPlayingTrace(false);
+      return;
+    }
+
+    let stepIdx = 0;
+    const applyStep = (d: number) => {
+      setTraceMaxDepth(d);
+      const stepNodes = Array.from(act.keys()).filter((id) => {
+        const nd = DEPTH_MAP.get(id) ?? 0;
+        return nd <= d && nd >= Math.max(0, d - 1);
       });
-      if (layerIds.length > 0) {
-        flyToNodes(layerIds, 1.15);
+      if (stepNodes.length > 0) {
+        flyToNodes(stepNodes, 1.1);
       }
     };
-    stepFocus(0);
+
+    applyStep(depths[0]);
 
     const interval = window.setInterval(() => {
-      currentLayer += 1;
-      if (currentLayer > targetLayer) {
+      stepIdx += 1;
+      if (stepIdx >= depths.length) {
         window.clearInterval(interval);
         setIsPlayingTrace(false);
-        setTraceMaxLayer(null);
-        flyToNodes(Array.from(act.keys()), 0.92);
+        setTraceMaxDepth(null);
+        flyToNodes(Array.from(act.keys()), 0.85);
         return;
       }
-      setTraceMaxLayer(currentLayer as KnowledgeLayer);
-      stepFocus(currentLayer);
-    }, 1250);
+      applyStep(depths[stepIdx]);
+    }, 1150);
 
     return () => window.clearInterval(interval);
   }, [flyToNodes, isPlayingTrace, selectedId]);
@@ -459,7 +444,7 @@ export const KnowledgeGraphView: React.FC = () => {
     if (!selectedId) return;
     if (isPlayingTrace) {
       setIsPlayingTrace(false);
-      setTraceMaxLayer(null);
+      setTraceMaxDepth(null);
     } else {
       setMode('ancestors');
       setActiveProbeIds(null);
@@ -469,7 +454,7 @@ export const KnowledgeGraphView: React.FC = () => {
 
   const handleRunProbePreset = (preset: (typeof KNOWLEDGE_PROBES)[number]) => {
     setIsPlayingTrace(false);
-    setTraceMaxLayer(null);
+    setTraceMaxDepth(null);
     setSelectedId(preset.seedIds[0]);
     setMode('ancestors');
     setProbeQuery(lang === 'zh' ? preset.queryZh : preset.queryEn);
@@ -480,31 +465,31 @@ export const KnowledgeGraphView: React.FC = () => {
       .sort((a, b) => b[1] - a[1])
       .slice(0, 8)
       .map(([id]) => id);
-    flyToNodes(topIds, 1.05);
+    flyToNodes(topIds, 1.02);
   };
 
   const handleTrackFilter = (tr: 'all' | KnowledgeTrack) => {
     setIsPlayingTrace(false);
-    setTraceMaxLayer(null);
+    setTraceMaxDepth(null);
     setActiveProbeIds(null);
     setProbeQuery('');
     setTrackFilter(tr);
     setSelectedId(null);
     if (tr === 'all') {
-      flyToNodes(knowledgeNodes.map((n) => n.id), 0.72);
+      flyToNodes(knowledgeNodes.map((n) => n.id), 0.65);
     } else {
       const ids = knowledgeNodes.filter((n) => n.track === tr).map((n) => n.id);
-      flyToNodes(ids, 1.02);
+      flyToNodes(ids, 0.98);
     }
   };
 
   const handleFitAll = () => {
     setIsPlayingTrace(false);
-    setTraceMaxLayer(null);
+    setTraceMaxDepth(null);
     setActiveProbeIds(null);
     setSelectedId(null);
     setTrackFilter('all');
-    flyToNodes(knowledgeNodes.map((n) => n.id), 0.72);
+    flyToNodes(knowledgeNodes.map((n) => n.id), 0.65);
   };
 
   const handleFitChain = () => {
@@ -512,17 +497,16 @@ export const KnowledgeGraphView: React.FC = () => {
       handleFitAll();
       return;
     }
-    flyToNodes(Array.from(activationMap.keys()), 1.05);
+    flyToNodes(Array.from(activationMap.keys()), 1.02);
   };
 
   const handleZoomBy = (factor: number) => {
     targetCamRef.current = {
       ...targetCamRef.current,
-      zoom: Math.min(2.0, Math.max(0.24, targetCamRef.current.zoom * factor)),
+      zoom: Math.min(2.0, Math.max(0.2, targetCamRef.current.zoom * factor)),
     };
   };
 
-  // Search dropdown matches
   const searchResults = useMemo(() => {
     const q = probeQuery.trim().toLowerCase();
     if (!q) return [];
@@ -534,29 +518,27 @@ export const KnowledgeGraphView: React.FC = () => {
           n.shortZh.toLowerCase().includes(q) ||
           n.shortEn.toLowerCase().includes(q)
       )
-      .slice(0, 7);
+      .slice(0, 8);
   }, [probeQuery]);
 
-  // Keep latest render state in ref for 60fps animation loop
   const stateRef = useRef({
     selectedId,
     activationMap,
     hasActiveFocus,
     lang,
-    mode,
-    traceMaxLayer,
+    traceMaxDepth,
   });
   stateRef.current = {
     selectedId,
     activationMap,
     hasActiveFocus,
     lang,
-    mode,
-    traceMaxLayer,
+    traceMaxDepth,
   };
 
   // =========================================================================
-  // 60fps Deep-Space Neural Canvas + Radar MiniMap Animation Loop
+  // Calm, Refined Organic Tree Canvas + Interactive Radar MiniMap
+  // (No flashing dots, no grid lines, no layer labels on canvas)
   // =========================================================================
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -566,16 +548,7 @@ export const KnowledgeGraphView: React.FC = () => {
 
     let rafId = 0;
 
-    // Pre-generate subtle background starfield / neural dust
-    const dust = Array.from({ length: 85 }, (_, i) => ({
-      x: ((i * 7919) % 2800) - 1400,
-      y: ((i * 3571) % 1400) - 250,
-      r: 0.7 + (i % 3) * 0.45,
-      phase: i * 0.7,
-    }));
-
-    const render = (now: number) => {
-      const tSec = now * 0.001;
+    const render = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
       const w = Math.max(1, Math.floor(rect.width));
@@ -599,18 +572,24 @@ export const KnowledgeGraphView: React.FC = () => {
         activationMap: actMap,
         hasActiveFocus: hasFocus,
         lang: curLang,
-        mode: curMode,
-        traceMaxLayer: maxLv,
+        traceMaxDepth: maxD,
       } = stateRef.current;
       const curHover = hoveredRef.current;
 
       ctx.save();
       ctx.scale(dpr, dpr);
 
-      // 1. Deep-space scientific canvas background
-      const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.45, 40, w * 0.5, h * 0.5, Math.max(w, h) * 0.85);
-      bgGrad.addColorStop(0, '#0d1326');
-      bgGrad.addColorStop(1, '#050812');
+      // 1. Clean, calm deep-slate scientific canvas (no grid, no busy starfield)
+      const bgGrad = ctx.createRadialGradient(
+        w * 0.5,
+        h * 0.48,
+        60,
+        w * 0.5,
+        h * 0.5,
+        Math.max(w, h) * 0.88
+      );
+      bgGrad.addColorStop(0, '#0f1629');
+      bgGrad.addColorStop(1, '#080c17');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, w, h);
 
@@ -620,53 +599,13 @@ export const KnowledgeGraphView: React.FC = () => {
       ctx.scale(cam.zoom, cam.zoom);
       ctx.translate(-cam.x, -cam.y);
 
-      // 2. Subtle cosmic dust
-      for (const d of dust) {
-        const alpha = 0.14 + 0.1 * Math.sin(tSec * 0.8 + d.phase);
-        ctx.fillStyle = `rgba(148, 163, 184, ${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, d.r / Math.max(0.5, cam.zoom), 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // 3. Five horizontal physical layer bands (L0 bottom -> L4 top)
-      const layers: KnowledgeLayer[] = [0, 1, 2, 3, 4];
-      for (const lv of layers) {
-        const y = LAYOUT.layerY[lv];
-        const isTraceActiveBand = maxLv !== null && lv === maxLv;
-        ctx.strokeStyle = isTraceActiveBand
-          ? LAYER_GLOW[lv].glow
-          : 'rgba(148, 163, 184, 0.08)';
-        ctx.lineWidth = (isTraceActiveBand ? 1.5 : 1) / cam.zoom;
-        ctx.setLineDash([6 / cam.zoom, 8 / cam.zoom]);
-        ctx.beginPath();
-        ctx.moveTo(LAYOUT.bounds.minX, y);
-        ctx.lineTo(LAYOUT.bounds.maxX, y);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // Left-edge layer label in world space
-        ctx.font = `600 ${Math.round(12 / Math.max(0.55, Math.min(1.1, cam.zoom)))}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-        ctx.fillStyle = isTraceActiveBand ? LAYER_GLOW[lv].soft : 'rgba(148, 163, 184, 0.45)';
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'bottom';
-        ctx.fillText(
-          curLang === 'zh' ? LAYER_META[lv].zh : LAYER_META[lv].en,
-          LAYOUT.bounds.minX + 20,
-          y - 8
-        );
-      }
-
-      // Helper to check if a node passes traceMaxLayer filter during playback
-      const isNodeVisibleInTrace = (id: string) => {
-        if (maxLv === null) return true;
-        const n = NODE_MAP.get(id);
-        return n ? n.layer <= maxLv : true;
+      const isVisibleInTrace = (id: string) => {
+        if (maxD === null) return true;
+        return (DEPTH_MAP.get(id) ?? 0) <= maxD;
       };
 
-      // 4. Organic Bezier Synaptic Edges + Directional Activation Pulses
-      for (let i = 0; i < knowledgeEdges.length; i++) {
-        const e = knowledgeEdges[i];
+      // 2. Organic Tree Branches (smooth cubic bezier curves, calm & non-flickering)
+      for (const e of knowledgeEdges) {
         const p1 = LAYOUT.positions.get(e.source);
         const p2 = LAYOUT.positions.get(e.target);
         if (!p1 || !p2) continue;
@@ -674,21 +613,21 @@ export const KnowledgeGraphView: React.FC = () => {
         const wgt = e.weight ?? 0.85;
         const sAct = actMap.get(e.source) || 0;
         const tAct = actMap.get(e.target) || 0;
-        const traceOk = isNodeVisibleInTrace(e.source) && isNodeVisibleInTrace(e.target);
+        const traceOk = isVisibleInTrace(e.source) && isVisibleInTrace(e.target);
         const edgeAct = traceOk ? Math.min(sAct, tAct) : 0;
         const isDirectTouch =
           (curSel !== null && (e.source === curSel || e.target === curSel)) ||
           (curHover !== null && (e.source === curHover || e.target === curHover));
 
-        // Smooth vertical-biased cubic bezier control points
+        // Organic tree-branch bezier curve (exits vertically upward from parent, enters vertically from below)
         const dy = p2.y - p1.y;
         const cx1 = p1.x;
-        const cy1 = p1.y + dy * 0.42;
+        const cy1 = p1.y + dy * 0.48;
         const cx2 = p2.x;
-        const cy2 = p2.y - dy * 0.42;
+        const cy2 = p2.y - dy * 0.48;
 
         const targetNode = NODE_MAP.get(e.target);
-        const accent = targetNode ? LAYER_GLOW[targetNode.layer].core : '#a78bfa';
+        const branchColor = targetNode ? CATEGORY_META[targetNode.category].color : '#94a3b8';
 
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y);
@@ -696,76 +635,77 @@ export const KnowledgeGraphView: React.FC = () => {
 
         if (hasFocus) {
           if (edgeAct > 0) {
-            ctx.strokeStyle = isDirectTouch ? '#f0abfc' : accent;
-            ctx.globalAlpha = Math.min(0.95, 0.35 + edgeAct * 0.6);
-            ctx.lineWidth = (isDirectTouch ? 2.6 : 1.1 + wgt * 1.1) / Math.max(0.65, Math.min(1.2, cam.zoom));
+            ctx.strokeStyle = isDirectTouch ? '#e879f9' : branchColor;
+            ctx.globalAlpha = isDirectTouch ? 0.9 : Math.min(0.78, 0.32 + edgeAct * 0.45);
+            ctx.lineWidth =
+              (isDirectTouch ? 2.2 : 1.0 + wgt * 0.9) /
+              Math.max(0.65, Math.min(1.2, cam.zoom));
           } else {
             ctx.strokeStyle = '#334155';
-            ctx.globalAlpha = 0.1;
-            ctx.lineWidth = 0.8 / Math.max(0.65, cam.zoom);
+            ctx.globalAlpha = 0.12;
+            ctx.lineWidth = 0.8 / Math.max(0.65, Math.min(1.2, cam.zoom));
           }
         } else {
-          ctx.strokeStyle = isDirectTouch ? accent : '#475569';
-          ctx.globalAlpha = isDirectTouch ? 0.85 : 0.24;
-          ctx.lineWidth = (isDirectTouch ? 2.0 : 1.0) / Math.max(0.65, cam.zoom);
+          ctx.strokeStyle = isDirectTouch ? branchColor : '#475569';
+          ctx.globalAlpha = isDirectTouch ? 0.82 : 0.28;
+          ctx.lineWidth = (isDirectTouch ? 1.9 : 1.0) / Math.max(0.65, Math.min(1.2, cam.zoom));
         }
         ctx.stroke();
 
-        // Directional neural pulse particles along active edges (or gentle ambient drift if unfocused)
-        const shouldPulse = (hasFocus && edgeAct > 0) || (!hasFocus && i % 3 === 0);
-        if (shouldPulse) {
-          const pulseCount = isDirectTouch ? 2 : 1;
-          const speed = hasFocus ? 0.32 + wgt * 0.35 : 0.14;
-          // Reverse pulse direction only when user is in ancestors trace mode & not playing forward trace
-          const reverseDir = curMode === 'ancestors' && maxLv === null && hasFocus && !activeProbeIds;
+        // Subtle static directional arrowhead near target node for active/hovered branches
+        if ((hasFocus && edgeAct > 0) || isDirectTouch) {
+          const tEnd = 0.88;
+          const inv = 1 - tEnd;
+          const ax =
+            inv * inv * inv * p1.x +
+            3 * inv * inv * tEnd * cx1 +
+            3 * inv * tEnd * tEnd * cx2 +
+            tEnd * tEnd * tEnd * p2.x;
+          const ay =
+            inv * inv * inv * p1.y +
+            3 * inv * inv * tEnd * cy1 +
+            3 * inv * tEnd * tEnd * cy2 +
+            tEnd * tEnd * tEnd * p2.y;
+          const tx =
+            3 * inv * inv * (cx1 - p1.x) +
+            6 * inv * tEnd * (cx2 - cx1) +
+            3 * tEnd * tEnd * (p2.x - cx2);
+          const ty =
+            3 * inv * inv * (cy1 - p1.y) +
+            6 * inv * tEnd * (cy2 - cy1) +
+            3 * tEnd * tEnd * (p2.y - cy2);
+          const angle = Math.atan2(ty, tx);
+          const arrowLen = 6 / Math.max(0.7, Math.min(1.2, cam.zoom));
 
-          for (let k = 0; k < pulseCount; k++) {
-            let u = (tSec * speed + i * 0.17 + k * 0.5) % 1;
-            if (reverseDir) u = 1 - u;
-
-            const inv = 1 - u;
-            const px =
-              inv * inv * inv * p1.x +
-              3 * inv * inv * u * cx1 +
-              3 * inv * u * u * cx2 +
-              u * u * u * p2.x;
-            const py =
-              inv * inv * inv * p1.y +
-              3 * inv * inv * u * cy1 +
-              3 * inv * u * u * cy2 +
-              u * u * u * p2.y;
-
-            const pr = (isDirectTouch ? 3.4 : 2.3) / Math.max(0.7, Math.min(1.25, cam.zoom));
-            ctx.globalAlpha = hasFocus ? Math.min(1, 0.55 + edgeAct * 0.45) : 0.4;
-            ctx.fillStyle = isDirectTouch ? '#ffffff' : accent;
-            ctx.beginPath();
-            ctx.arc(px, py, pr, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Halo around pulse
-            ctx.globalAlpha = hasFocus ? 0.28 : 0.12;
-            ctx.fillStyle = accent;
-            ctx.beginPath();
-            ctx.arc(px, py, pr * 2.4, 0, Math.PI * 2);
-            ctx.fill();
-          }
+          ctx.fillStyle = isDirectTouch ? '#e879f9' : branchColor;
+          ctx.globalAlpha = isDirectTouch ? 0.9 : 0.65;
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(
+            ax - arrowLen * Math.cos(angle - Math.PI / 6),
+            ay - arrowLen * Math.sin(angle - Math.PI / 6)
+          );
+          ctx.lineTo(
+            ax - arrowLen * Math.cos(angle + Math.PI / 6),
+            ay - arrowLen * Math.sin(angle + Math.PI / 6)
+          );
+          ctx.closePath();
+          ctx.fill();
         }
 
-        // Render physical semantic relation label + attention weight on direct touched edges when zoomed in
-        if (isDirectTouch && cam.zoom >= 0.72 && (e.relationZh || e.relationEn)) {
+        // Physical semantic relation tag on direct touched edges when zoomed in
+        if (isDirectTouch && cam.zoom >= 0.7 && (e.relationZh || e.relationEn)) {
           const mx = 0.125 * p1.x + 0.375 * cx1 + 0.375 * cx2 + 0.125 * p2.x;
           const my = 0.125 * p1.y + 0.375 * cy1 + 0.375 * cy2 + 0.125 * p2.y;
           const relText = `${curLang === 'zh' ? e.relationZh : e.relationEn} · ${wgt.toFixed(2)}`;
-          ctx.globalAlpha = 0.94;
-          ctx.font = `500 10px ui-sans-serif, system-ui, -apple-system, sans-serif`;
+          ctx.globalAlpha = 0.95;
+          ctx.font = '500 10px ui-sans-serif, system-ui, -apple-system, sans-serif';
           const tw = ctx.measureText(relText).width;
-          ctx.fillStyle = 'rgba(6, 9, 20, 0.86)';
-          ctx.strokeStyle = 'rgba(232, 121, 249, 0.45)';
+          ctx.fillStyle = 'rgba(8, 12, 23, 0.9)';
+          ctx.strokeStyle = 'rgba(217, 70, 239, 0.42)';
           ctx.lineWidth = 0.8;
-          const bx = mx - tw / 2 - 6;
-          const by = my - 9;
           ctx.beginPath();
-          ctx.roundRect(bx, by, tw + 12, 18, 4);
+          ctx.roundRect(mx - tw / 2 - 6, my - 9, tw + 12, 18, 4);
           ctx.fill();
           ctx.stroke();
 
@@ -778,98 +718,77 @@ export const KnowledgeGraphView: React.FC = () => {
 
       ctx.globalAlpha = 1;
 
-      // 5. Glowing Neural Concept Nodes
+      // 3. Refined Knowledge Nodes (calm, crisp, zero strobing)
       for (const n of knowledgeNodes) {
         const pos = LAYOUT.positions.get(n.id);
         if (!pos) continue;
 
         const rawAct = actMap.get(n.id) || 0;
-        const traceVisible = isNodeVisibleInTrace(n.id);
+        const traceVisible = isVisibleInTrace(n.id);
         const act = traceVisible ? rawAct : 0;
         const isSel = n.id === curSel;
         const isHov = n.id === curHover;
         const isDimmed = hasFocus && act <= 0 && !isHov;
-        const palette = LAYER_GLOW[n.layer];
+        const cat = CATEGORY_META[n.category];
+        const r = pos.r;
 
-        const baseR = pos.r;
-        const pulseScale = isSel ? 1 + 0.06 * Math.sin(tSec * 3.2) : 1;
-        const r = baseR * pulseScale;
-
-        // Ambient radial glow (driven by attention score)
-        if (!isDimmed) {
-          const glowR = r * (isSel ? 3.2 : isHov ? 2.6 : 2.1);
-          const gGrad = ctx.createRadialGradient(pos.x, pos.y, r * 0.2, pos.x, pos.y, glowR);
-          gGrad.addColorStop(0, palette.glow);
-          gGrad.addColorStop(1, 'rgba(6, 9, 20, 0)');
-          ctx.globalAlpha = isSel ? 0.9 : hasFocus ? 0.35 + act * 0.55 : 0.48;
+        // Soft, restrained aura only for selected or hovered node
+        if (isSel || isHov) {
+          const auraR = r * 2.3;
+          const gGrad = ctx.createRadialGradient(pos.x, pos.y, r * 0.4, pos.x, pos.y, auraR);
+          gGrad.addColorStop(0, `${cat.color}44`);
+          gGrad.addColorStop(1, 'rgba(8, 12, 23, 0)');
+          ctx.globalAlpha = 1;
           ctx.fillStyle = gGrad;
           ctx.beginPath();
-          ctx.arc(pos.x, pos.y, glowR, 0, Math.PI * 2);
+          ctx.arc(pos.x, pos.y, auraR, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // Precision orbital ring for selected / hovered / L4 frontier paper nodes
-        if ((isSel || isHov || n.layer === 4) && !isDimmed) {
-          ctx.save();
-          ctx.translate(pos.x, pos.y);
-          ctx.rotate(tSec * (isSel ? 0.65 : 0.25));
-          ctx.strokeStyle = isSel ? '#ffffff' : palette.soft;
-          ctx.globalAlpha = isSel ? 0.85 : 0.42;
-          ctx.lineWidth = isSel ? 1.5 : 1;
-          ctx.setLineDash([5, 4]);
+        // Clean outer hairline ring for selected / frontier paper nodes
+        if ((isSel || isHov || n.category === 'paper') && !isDimmed) {
+          ctx.strokeStyle = isSel ? '#f8fafc' : cat.soft;
+          ctx.globalAlpha = isSel ? 0.85 : 0.4;
+          ctx.lineWidth = isSel ? 1.4 : 0.9;
           ctx.beginPath();
-          ctx.arc(0, 0, r + (isSel ? 7 : 4.5), 0, Math.PI * 2);
+          ctx.arc(pos.x, pos.y, r + (isSel ? 5 : 3.5), 0, Math.PI * 2);
           ctx.stroke();
-          ctx.setLineDash([]);
-          ctx.restore();
         }
 
-        // Core sphere with 3D-like specular highlight
+        // Solid refined sphere core
         ctx.globalAlpha = isDimmed ? 0.16 : 1;
         const sphereGrad = ctx.createRadialGradient(
-          pos.x - r * 0.32,
-          pos.y - r * 0.32,
-          r * 0.1,
+          pos.x - r * 0.3,
+          pos.y - r * 0.3,
+          r * 0.12,
           pos.x,
           pos.y,
           r
         );
-        sphereGrad.addColorStop(0, '#ffffff');
-        sphereGrad.addColorStop(0.35, palette.soft);
-        sphereGrad.addColorStop(1, palette.core);
+        sphereGrad.addColorStop(0, '#f8fafc');
+        sphereGrad.addColorStop(0.38, cat.soft);
+        sphereGrad.addColorStop(1, cat.color);
         ctx.fillStyle = sphereGrad;
         ctx.beginPath();
         ctx.arc(pos.x, pos.y, r, 0, Math.PI * 2);
         ctx.fill();
 
-        // Attention score badge for highly activated nodes during focus/probe
-        if (hasFocus && act > 0.3 && cam.zoom >= 0.68 && (isSel || isHov || act >= 0.72)) {
-          const scoreLabel = act.toFixed(2);
-          ctx.globalAlpha = 0.9;
-          ctx.font = '600 9px ui-monospace, SFMono-Regular, Menlo, monospace';
-          ctx.fillStyle = '#e2e8f0';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'bottom';
-          ctx.fillText(scoreLabel, pos.x, pos.y - r - 5);
-        }
-
-        // Node Title Label (always crisp for active/selected/hovered nodes; uncluttered at wide zoom)
-        const showLabel = isSel || isHov || !isDimmed || cam.zoom >= 0.82;
+        // Crisp node label
+        const showLabel = isSel || isHov || !isDimmed || cam.zoom >= 0.78;
         if (showLabel) {
           const title = curLang === 'zh' ? n.titleZh : n.titleEn;
           const displayTitle = title.length > 18 ? title.slice(0, 17) + '…' : title;
-          ctx.globalAlpha = isDimmed ? 0.22 : isSel || isHov ? 1 : 0.88;
-          ctx.font = `${isSel || isHov ? '700' : '500'} 12px ui-sans-serif, system-ui, -apple-system, sans-serif`;
+          ctx.globalAlpha = isDimmed ? 0.2 : isSel || isHov ? 1 : 0.9;
+          ctx.font = `${isSel || isHov ? '600' : '500'} 11.5px ui-sans-serif, system-ui, -apple-system, sans-serif`;
           const tw = ctx.measureText(displayTitle).width;
 
-          // Subtle dark pill behind label for effortless legibility over edges
-          ctx.fillStyle = isSel ? 'rgba(102, 8, 116, 0.85)' : 'rgba(6, 9, 20, 0.76)';
+          ctx.fillStyle = isSel ? 'rgba(102, 8, 116, 0.9)' : 'rgba(8, 12, 23, 0.78)';
           ctx.beginPath();
-          ctx.roundRect(pos.x - tw / 2 - 6, pos.y + r + 5, tw + 12, 20, 4);
+          ctx.roundRect(pos.x - tw / 2 - 6, pos.y + r + 5, tw + 12, 19, 4);
           ctx.fill();
 
           if (isSel) {
-            ctx.strokeStyle = 'rgba(232, 121, 249, 0.75)';
+            ctx.strokeStyle = 'rgba(217, 70, 239, 0.75)';
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -877,16 +796,14 @@ export const KnowledgeGraphView: React.FC = () => {
           ctx.fillStyle = isSel || isHov ? '#ffffff' : '#e2e8f0';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(displayTitle, pos.x, pos.y + r + 15);
+          ctx.fillText(displayTitle, pos.x, pos.y + r + 14.5);
         }
       }
 
-      ctx.restore(); // exit world space
-      ctx.restore(); // exit dpr scale
+      ctx.restore();
+      ctx.restore();
 
-      // =====================================================================
-      // 6. Render Interactive Radar MiniMap (Bottom-Left)
-      // =====================================================================
+      // 4. Interactive Radar MiniMap (Bottom-Left)
       const mm = miniMapRef.current;
       if (mm) {
         const mctx = mm.getContext('2d');
@@ -899,7 +816,7 @@ export const KnowledgeGraphView: React.FC = () => {
           }
           mctx.save();
           mctx.scale(dpr, dpr);
-          mctx.fillStyle = 'rgba(5, 8, 18, 0.92)';
+          mctx.fillStyle = 'rgba(8, 12, 23, 0.92)';
           mctx.fillRect(0, 0, mw, mh);
 
           const { minX, maxX, minY, maxY } = LAYOUT.bounds;
@@ -909,13 +826,12 @@ export const KnowledgeGraphView: React.FC = () => {
           const ox = (mw - worldW * scale) / 2 - minX * scale;
           const oy = (mh - worldH * scale) / 2 - minY * scale;
 
-          // Edges on minimap
           for (const e of knowledgeEdges) {
             const p1 = LAYOUT.positions.get(e.source);
             const p2 = LAYOUT.positions.get(e.target);
             if (!p1 || !p2) continue;
             const active = hasFocus && (actMap.get(e.source) || 0) > 0 && (actMap.get(e.target) || 0) > 0;
-            mctx.strokeStyle = active ? 'rgba(232, 121, 249, 0.65)' : 'rgba(100, 116, 139, 0.2)';
+            mctx.strokeStyle = active ? 'rgba(217, 70, 239, 0.65)' : 'rgba(100, 116, 139, 0.2)';
             mctx.lineWidth = active ? 1 : 0.5;
             mctx.beginPath();
             mctx.moveTo(p1.x * scale + ox, p1.y * scale + oy);
@@ -923,7 +839,6 @@ export const KnowledgeGraphView: React.FC = () => {
             mctx.stroke();
           }
 
-          // Nodes on minimap
           for (const n of knowledgeNodes) {
             const p = LAYOUT.positions.get(n.id);
             if (!p) continue;
@@ -932,14 +847,13 @@ export const KnowledgeGraphView: React.FC = () => {
             mctx.fillStyle = isSel
               ? '#ffffff'
               : !hasFocus || act > 0
-              ? LAYER_GLOW[n.layer].core
+              ? CATEGORY_META[n.category].color
               : 'rgba(71, 85, 105, 0.45)';
             mctx.beginPath();
-            mctx.arc(p.x * scale + ox, p.y * scale + oy, isSel ? 3.2 : 2, 0, Math.PI * 2);
+            mctx.arc(p.x * scale + ox, p.y * scale + oy, isSel ? 3 : 1.8, 0, Math.PI * 2);
             mctx.fill();
           }
 
-          // Current Viewport Rectangle on minimap
           const halfW = w / (2 * cam.zoom);
           const halfH = h / (2 * cam.zoom);
           const vx = (cam.x - halfW) * scale + ox;
@@ -961,11 +875,9 @@ export const KnowledgeGraphView: React.FC = () => {
 
     rafId = requestAnimationFrame(render);
     return () => cancelAnimationFrame(rafId);
-  }, [activeProbeIds]);
+  }, []);
 
-  // =========================================================================
-  // Pointer Interaction on Main Neural Canvas (Zoom, Pan, Hover, Click)
-  // =========================================================================
+  // Pointer handlers
   const screenToWorld = (clientX: number, clientY: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return { wx: 0, wy: 0 };
@@ -1046,7 +958,6 @@ export const KnowledgeGraphView: React.FC = () => {
     }
   };
 
-  // Native non-passive wheel listener for smooth pointer-anchored zoom
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -1057,7 +968,7 @@ export const KnowledgeGraphView: React.FC = () => {
       const sy = e.clientY - rect.top;
       const cur = targetCamRef.current;
       const factor = e.deltaY < 0 ? 1.14 : 0.88;
-      const nextZoom = Math.min(2.1, Math.max(0.24, cur.zoom * factor));
+      const nextZoom = Math.min(2.1, Math.max(0.2, cur.zoom * factor));
       const worldX = (sx - rect.width / 2) / cur.zoom + cur.x;
       const worldY = (sy - rect.height / 2) / cur.zoom + cur.y;
       targetCamRef.current = {
@@ -1070,7 +981,6 @@ export const KnowledgeGraphView: React.FC = () => {
     return () => canvas.removeEventListener('wheel', onWheel);
   }, []);
 
-  // MiniMap click/drag jump
   const jumpFromMiniMap = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const mm = miniMapRef.current;
     if (!mm) return;
@@ -1093,7 +1003,7 @@ export const KnowledgeGraphView: React.FC = () => {
     };
   };
 
-  // Inspector derived data
+  // Inspector data
   const selectedNode = selectedId ? NODE_MAP.get(selectedId) ?? null : null;
   const directInEdges = useMemo(
     () => (selectedId ? IN_EDGES.get(selectedId) || [] : []),
@@ -1108,9 +1018,13 @@ export const KnowledgeGraphView: React.FC = () => {
     const act = computeNodeActivation(selectedId, 'ancestors');
     return Array.from(act.entries())
       .filter(([id]) => id !== selectedId)
-      .map(([id, score]) => ({ node: NODE_MAP.get(id)!, score }))
+      .map(([id, score]) => ({
+        node: NODE_MAP.get(id)!,
+        score,
+        depth: DEPTH_MAP.get(id) ?? 0,
+      }))
       .filter((x) => Boolean(x.node))
-      .sort((a, b) => a.node.layer - b.node.layer || b.score - a.score);
+      .sort((a, b) => a.depth - b.depth || b.score - a.score);
   }, [selectedId]);
 
   const topActivatedList = useMemo(() => {
@@ -1129,7 +1043,6 @@ export const KnowledgeGraphView: React.FC = () => {
     >
       {/* Top Control Bar */}
       <div className="border-b border-slate-200 dark:border-slate-800 px-4 py-3 space-y-2.5">
-        {/* Row 1: LLM Attention Probe Input + Track Filters + Fullscreen */}
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-1.5">
             {TRACK_FILTERS.map((tr) => {
@@ -1171,7 +1084,7 @@ export const KnowledgeGraphView: React.FC = () => {
                     setSelectedId(null);
                   }
                 }}
-                placeholder={t('输入物理问题或概念激活网络...', 'Probe physics question or concept...')}
+                placeholder={t('输入物理问题或概念激活知识树...', 'Probe physics question or concept...')}
                 className="w-full rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 pl-8 pr-7 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:border-[#660874] dark:focus:border-purple-400 focus:outline-none"
               />
               {probeQuery && (
@@ -1209,10 +1122,12 @@ export const KnowledgeGraphView: React.FC = () => {
                           </div>
                         </div>
                         <span
-                          className="shrink-0 text-[10px] font-mono font-semibold"
-                          style={{ color: LAYER_META[n.layer].accent }}
+                          className="shrink-0 text-[10px] font-medium"
+                          style={{ color: CATEGORY_META[n.category].color }}
                         >
-                          L{n.layer}
+                          {lang === 'zh'
+                            ? CATEGORY_META[n.category].zh
+                            : CATEGORY_META[n.category].en}
                         </span>
                       </button>
                     ))
@@ -1220,7 +1135,7 @@ export const KnowledgeGraphView: React.FC = () => {
                     <div className="p-2.5 space-y-1.5">
                       <div className="px-1 text-[11px] font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1">
                         <Sparkles className="h-3 w-3" />
-                        <span>{t('示例物理探针（点击触发注意力激活）', 'Example Physics Probes')}</span>
+                        <span>{t('示例物理探针', 'Example Physics Probes')}</span>
                       </div>
                       {KNOWLEDGE_PROBES.map((pr) => (
                         <button
@@ -1241,18 +1156,18 @@ export const KnowledgeGraphView: React.FC = () => {
           </div>
         </div>
 
-        {/* Row 2: Traversal Modes + Reasoning Playback + Zoom Controls */}
+        {/* Row 2: Flow Direction + Trace Playback + Category Color Key */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-900">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mr-1 inline-flex items-center gap-1">
               <GitBranch className="h-3.5 w-3.5" />
-              {t('激活方向', 'Flow')}:
+              {t('探索方向', 'Flow')}:
             </span>
             {(
               [
-                { id: 'ancestors', zh: '反向溯源', en: 'Trace Back', icon: ArrowDown },
-                { id: 'neighbors', zh: '直接关联', en: '1-Hop', icon: Focus },
-                { id: 'descendants', zh: '正向推演', en: 'Forward', icon: ArrowUp },
+                { id: 'ancestors', zh: '向下溯源至根基', en: 'Trace to Roots', icon: ArrowDown },
+                { id: 'neighbors', zh: '直接关联', en: 'Direct Links', icon: Focus },
+                { id: 'descendants', zh: '向上推演至前沿', en: 'Grow to Frontier', icon: ArrowUp },
               ] as const
             ).map((m) => {
               const Icon = m.icon;
@@ -1288,7 +1203,7 @@ export const KnowledgeGraphView: React.FC = () => {
               }`}
             >
               {isPlayingTrace ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-              <span>{isPlayingTrace ? t('停止推演', 'Stop Trace') : t('播放推理流', 'Play Reasoning')}</span>
+              <span>{isPlayingTrace ? t('停止推演', 'Stop') : t('播放推演路径', 'Play Path')}</span>
             </button>
 
             <button
@@ -1309,25 +1224,24 @@ export const KnowledgeGraphView: React.FC = () => {
             </button>
           </div>
 
-          {/* 5-Layer Neon Legend */}
-          <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
-            {([0, 1, 2, 3, 4] as KnowledgeLayer[]).map((lv) => (
-              <span key={lv} className="inline-flex items-center gap-1.5">
+          {/* Semantic Category Legend (no layer numbers) */}
+          <div className="flex flex-wrap items-center gap-2.5 text-[11px] text-slate-500 dark:text-slate-400">
+            {LEGEND_CATEGORIES.map((cat) => (
+              <span key={cat} className="inline-flex items-center gap-1.5">
                 <span
                   className="inline-block w-2 h-2 rounded-full"
-                  style={{ backgroundColor: LAYER_GLOW[lv].core }}
+                  style={{ backgroundColor: CATEGORY_META[cat].color }}
                 />
-                <span>{lang === 'zh' ? LAYER_META[lv].zh : LAYER_META[lv].en}</span>
+                <span>{lang === 'zh' ? CATEGORY_META[cat].zh : CATEGORY_META[cat].en}</span>
               </span>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Main Split Workspace: Deep-Space Neural Canvas + Right Inspector */}
+      {/* Main Split Workspace: Organic Tree Canvas + Right Inspector */}
       <div className="flex flex-col lg:flex-row h-[74vh] min-h-[600px] max-h-[880px]">
-        {/* Left: 60fps Neural Activation Canvas */}
-        <div className="relative flex-1 min-h-[400px] bg-[#050812] overflow-hidden select-none">
+        <div className="relative flex-1 min-h-[400px] bg-[#080c17] overflow-hidden select-none">
           <canvas
             ref={canvasRef}
             onPointerDown={handlePointerDown}
@@ -1360,25 +1274,6 @@ export const KnowledgeGraphView: React.FC = () => {
             </button>
           </div>
 
-          {/* Reasoning Trace Layer Progress Bar (visible during playback) */}
-          {traceMaxLayer !== null && (
-            <div className="absolute top-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-md bg-slate-950/90 border border-purple-400/50 flex items-center gap-2 text-xs font-mono text-slate-200">
-              <span className="text-purple-300">{t('逐层推演中:', 'Reasoning:')}</span>
-              {([0, 1, 2, 3, 4] as KnowledgeLayer[]).map((lv) => (
-                <span
-                  key={lv}
-                  className={`px-1.5 py-0.5 rounded text-[10px] ${
-                    lv <= traceMaxLayer
-                      ? 'bg-purple-500/30 text-white font-semibold'
-                      : 'text-slate-500'
-                  }`}
-                >
-                  L{lv}
-                </span>
-              ))}
-            </div>
-          )}
-
           {/* Bottom-Left Interactive Radar MiniMap */}
           <div className="absolute bottom-3 left-3 rounded-md overflow-hidden border border-slate-700/80">
             <canvas
@@ -1396,13 +1291,13 @@ export const KnowledgeGraphView: React.FC = () => {
             />
           </div>
 
-          {/* Bottom-Right Subtle Physics Hint */}
+          {/* Bottom-Right Subtle Navigation Hint */}
           <div className="pointer-events-none absolute right-3 bottom-3 px-2.5 py-1 rounded bg-slate-950/85 border border-slate-800 text-[11px] font-mono text-slate-400">
-            {t('滚轮缩放 · 拖拽漫游 · 点击节点激活注意力回路', 'Scroll zoom · Drag pan · Click node to activate circuit')}
+            {t('滚轮缩放 · 拖拽漫游 · 点击节点聚焦知识树枝', 'Scroll zoom · Drag pan · Click node to focus branch')}
           </div>
         </div>
 
-        {/* Right: Concept, Attention Weights & Trace-Back Inspector */}
+        {/* Right: Concept & Trace-Back Inspector Drawer */}
         <aside className="w-full lg:w-[395px] xl:w-[425px] shrink-0 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-y-auto">
           {selectedNode ? (
             <div className="divide-y divide-slate-200 dark:divide-slate-800">
@@ -1411,11 +1306,11 @@ export const KnowledgeGraphView: React.FC = () => {
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className="text-xs font-mono font-semibold"
-                    style={{ color: LAYER_META[selectedNode.layer].accent }}
+                    style={{ color: CATEGORY_META[selectedNode.category].color }}
                   >
                     {lang === 'zh'
-                      ? LAYER_META[selectedNode.layer].zh
-                      : LAYER_META[selectedNode.layer].en}
+                      ? CATEGORY_META[selectedNode.category].zh
+                      : CATEGORY_META[selectedNode.category].en}
                     {' · '}
                     {lang === 'zh'
                       ? TRACK_META[selectedNode.track].zh
@@ -1466,13 +1361,13 @@ export const KnowledgeGraphView: React.FC = () => {
                 {selectedNode.formula && <FormulaBlock latex={selectedNode.formula} />}
               </div>
 
-              {/* Weighted Semantic Connections (Prerequisites & Derivatives) */}
+              {/* Direct Prerequisites & Derivatives */}
               <div className="p-5 space-y-4">
                 <div>
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
                     <ArrowDown className="h-3.5 w-3.5" />
                     <span>
-                      {t('直接前置输入与注意力权重', 'Direct Prerequisites & Weights')} ({directInEdges.length})
+                      {t('直接前置概念（向下回溯）', 'Direct Prerequisites')} ({directInEdges.length})
                     </span>
                   </div>
                   {directInEdges.length > 0 ? (
@@ -1505,7 +1400,7 @@ export const KnowledgeGraphView: React.FC = () => {
                     </div>
                   ) : (
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      {t('已抵达 L0 最底层元概念公理。', 'Reached L0 fundamental primitive.')}
+                      {t('已抵达最底层基础物理根基概念。', 'Reached foundational root concept.')}
                     </p>
                   )}
                 </div>
@@ -1514,7 +1409,7 @@ export const KnowledgeGraphView: React.FC = () => {
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
                     <ArrowUp className="h-3.5 w-3.5" />
                     <span>
-                      {t('直接支撑的前沿衍生', 'Direct Derivatives')} ({directOutEdges.length})
+                      {t('直接延伸的后续概念', 'Direct Derivatives')} ({directOutEdges.length})
                     </span>
                   </div>
                   {directOutEdges.length > 0 ? (
@@ -1547,25 +1442,25 @@ export const KnowledgeGraphView: React.FC = () => {
                     </div>
                   ) : (
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      {t('当前为 L4 课题组前沿论文节点。', 'Top-layer L4 ENPG publication node.')}
+                      {t('当前为树冠前沿论文节点。', 'Crown ENPG publication node.')}
                     </p>
                   )}
                 </div>
               </div>
 
-              {/* Full Trace-Back Reasoning Chain (L0 -> Current) */}
+              {/* Full Trace-Back Reasoning Chain */}
               {tracePath.length > 0 && (
                 <div className="p-5 space-y-2">
                   <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                     {t(
-                      `第一性原理推理链（L0 → 当前，${tracePath.length} 项）`,
-                      `First-Principles Chain (${tracePath.length} steps)`
+                      `第一性原理溯源路径（从根基到当前，共 ${tracePath.length} 项）`,
+                      `First-Principles Trace-Back (${tracePath.length} nodes)`
                     )}
                   </div>
                   <ol className="space-y-1">
-                    {tracePath.map(({ node, score }) => {
+                    {tracePath.map(({ node, score, depth }) => {
                       const activeInPlay =
-                        traceMaxLayer !== null && node.layer === traceMaxLayer;
+                        traceMaxDepth !== null && depth === traceMaxDepth;
                       return (
                         <li key={node.id}>
                           <button
@@ -1582,11 +1477,9 @@ export const KnowledgeGraphView: React.FC = () => {
                             <span className="shrink-0 flex items-center gap-2 text-[10px] font-mono">
                               <span className="text-slate-400">{score.toFixed(2)}</span>
                               <span
-                                className="font-semibold"
-                                style={{ color: LAYER_META[node.layer].accent }}
-                              >
-                                L{node.layer}
-                              </span>
+                                className="inline-block w-2 h-2 rounded-full"
+                                style={{ backgroundColor: CATEGORY_META[node.category].color }}
+                              />
                             </span>
                           </button>
                         </li>
@@ -1632,7 +1525,7 @@ export const KnowledgeGraphView: React.FC = () => {
               {topActivatedList.length > 0 ? (
                 <div className="space-y-2.5">
                   <div className="text-xs font-semibold text-[#660874] dark:text-purple-300">
-                    {t('注意力激活热力结果（Top-8）', 'Attention Activation Results (Top-8)')}
+                    {t('语义激活相关节点（Top-8）', 'Activated Concepts (Top-8)')}
                   </div>
                   <div className="space-y-1.5">
                     {topActivatedList.map(({ node, score }) => (
@@ -1659,12 +1552,12 @@ export const KnowledgeGraphView: React.FC = () => {
               ) : (
                 <div className="space-y-3">
                   <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                    {t('LLM 启发式物理知识网络', 'LLM-Inspired Physics Knowledge Network')}
+                    {t('自下而上的核物理知识树', 'Bottom-Up Nuclear Physics Tree')}
                   </h2>
                   <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     {t(
-                      '每个知识点均作为神经语义节点，通过带注意力权重的物理推演边相互耦合。点击任意前沿论文节点并按下「播放推理流」，可直观看到物理脉冲如何从 L0 费米子/强作用一路推演至顶层成果。',
-                      'Concepts are coupled via weighted physics edges. Click any frontier paper and hit Play Reasoning to watch activation pulses propagate from L0 primitives up to L4 discoveries.'
+                      '知识树从波函数、薛定谔方程、角动量与基本相互作用等量子力学根基自然分叉生长，经散射理论、原子核结构、核反应与探测物理，延伸至树冠处的 ENPG 前沿论文。点击任意节点即可聚焦并回溯其前置逻辑。',
+                      'The tree grows naturally from quantum roots (wave functions, Schrödinger equation, angular momentum) through scattering, nuclear structure, reactions, and detectors up to ENPG papers.'
                     )}
                   </p>
                 </div>
