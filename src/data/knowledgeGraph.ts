@@ -842,6 +842,55 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
       { labelZh: 'ENPG 海洋中微子与智能重建方向', labelEn: 'ENPG Neutrino & AI Reconstruction', url: '#/neutrino' },
     ],
   },
+  {
+    id: 'nuclear-fission-dynamics',
+    category: 'reaction',
+    track: 'symmetry',
+    titleZh: '重核裂变动力学与裂变平面重建',
+    titleEn: 'Heavy-Ion Fission Dynamics & Plane Reconstruction',
+    shortZh: 'PPAC 裂变碎片角关联 · 平面外丰中子发射',
+    shortEn: 'PPAC fission-fragment angles · Out-of-plane emission',
+    summaryZh:
+      '在费米能区重离子反应中，利用双裂变碎片折叠角与并行板雪崩计数器（PPAC）重建裂变反应平面，通过对比裂变平面内与平面外轻粒子产额，敏锐探测高角动量下同位旋自由度的动力学发射特征。',
+    summaryEn:
+      'Reconstructing the fission plane via fission-fragment folding angles (PPAC) enables comparison of in-plane vs. out-of-plane light-particle emission to probe isospin dynamics at high angular momentum.',
+    references: [
+      { labelZh: 'X. Y. Diao et al., Nucl. Sci. Tech. 33, 40 (2022)', labelEn: 'X. Y. Diao et al., Nucl. Sci. Tech. 33, 40 (2022)', url: 'https://doi.org/10.1007/s41365-022-01024-y' },
+    ],
+  },
+  {
+    id: 'collective-flow',
+    category: 'reaction',
+    track: 'symmetry',
+    titleZh: '重离子碰撞集体流（v₁ / v₂）',
+    titleEn: 'Collective Flow (v₁ / v₂) in Heavy-Ion Collisions',
+    shortZh: '定向流 v₁ · 椭圆流 v₂ · 高密核物质压力探针',
+    shortEn: 'Directed flow v₁ · Elliptic flow v₂ · Dense matter pressure',
+    summaryZh:
+      '非中心重离子碰撞形成的非对称压缩核物质在压力梯度驱动下产生各向异性膨胀，按方位角傅里叶展开得到定向流 v₁ 与椭圆流 v₂，是约束高密核物质状态方程与核子有效质量的关键观测量。',
+    summaryEn:
+      'Pressure gradients in non-central heavy-ion collisions drive anisotropic expansion quantified by Fourier harmonics v₁ (directed) and v₂ (elliptic flow), constraining the dense nuclear EOS and effective mass.',
+    formula: '\\frac{dN}{d\\phi} \\propto 1 + 2v_1\\cos(\\phi-\\Psi_{\\text{RP}}) + 2v_2\\cos[2(\\phi-\\Psi_{\\text{RP}})]',
+    references: [
+      { labelZh: 'P. Danielewicz, R. Lacey, W. G. Lynch, Science 298, 1592 (2002)', labelEn: 'P. Danielewicz, R. Lacey, W. G. Lynch, Science 298, 1592 (2002)' },
+    ],
+  },
+  {
+    id: 'fpga-trigger-daq',
+    category: 'detector',
+    track: 'detector',
+    titleZh: 'FPGA 硬件触发与数据获取（DAQ）',
+    titleEn: 'FPGA Hardware Trigger & DAQ Architecture',
+    shortZh: '纳秒级多重度符合逻辑 · 高计数率在线甄别',
+    shortEn: 'Nanosecond coincidence logic · High-rate readout',
+    summaryZh:
+      '大型多子系统核物理谱仪面临海量本底计数，需通过 FPGA 实现亚微秒级的多重度触发、裂变-轻粒子符合逻辑与死时间控制，确保高统计、低畸变地记录稀有物理事例。',
+    summaryEn:
+      'Multi-subsystem nuclear spectrometers rely on FPGA-based nanosecond coincidence logic and multiplicity triggers to selectively record rare physics events at high beam rates.',
+    references: [
+      { labelZh: 'D. Guo et al., Nucl. Sci. Tech. 33, 162 (2022)', labelEn: 'D. Guo et al., Nucl. Sci. Tech. 33, 162 (2022)', url: 'https://doi.org/10.1007/s41365-022-01149-0' },
+    ],
+  },
 
   // ===========================================================================
   // 7. 实验装置与合作平台（主枝顶端）
@@ -963,27 +1012,427 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
   // 8. ENPG 前沿论文（树冠果实，全部核实 DOI）
   // ===========================================================================
   {
+    id: 'paper-prl-2009-esym',
+    category: 'paper',
+    track: 'symmetry',
+    titleZh: 'PRL 2009 · 高密核物质对称能软化经典证据',
+    titleEn: 'PRL 2009 · Soft Symmetry Energy at Suprasaturation',
+    shortZh: '肖志刚等经典里程碑 · π⁻/π⁺ 产额比约束高密对称能',
+    shortEn: 'Landmark Xiao et al. · Pion ratio probes dense E_sym',
+    summaryZh:
+      '肖志刚教授等利用 FOPI 重离子碰撞 π⁻/π⁺ 产额比数据与同位旋输运模型对比，首次提出超饱和密区核物质对称能偏软的经典物理证据，成为国际核对称能研究领域被广泛引用的里程碑工作。',
+    summaryEn:
+      'Landmark study by Zhigang Xiao et al. comparing FOPI π⁻/π⁺ ratios with isospin transport simulations, presenting influential evidence for a soft nuclear symmetry energy at suprasaturation densities.',
+    paperMeta: {
+      journal: 'Phys. Rev. Lett. 102, 062502 (2009)',
+      year: 2009,
+      doi: '10.1103/PhysRevLett.102.062502',
+    },
+    references: [
+      {
+        labelZh: 'Z. G. Xiao, B.-A. Li, L.-W. Chen, G.-C. Yong, M. Zhang, PRL 102, 062502 (2009)',
+        labelEn: 'Z. G. Xiao, B.-A. Li, L.-W. Chen, G.-C. Yong, M. Zhang, PRL 102, 062502 (2009)',
+        url: 'https://doi.org/10.1103/PhysRevLett.102.062502',
+      },
+    ],
+  },
+  {
+    id: 'paper-scpma-2017-cee',
+    category: 'paper',
+    track: 'detector',
+    titleZh: 'SCPMA 2017 · CEE 外靶实验谱仪概念设计',
+    titleEn: 'SCPMA 2017 · Conceptual Design of CEE Spectrometer',
+    shortZh: 'HIRFL-CSR 大型外靶谱仪总体物理目标与探测器架构',
+    shortEn: 'HIRFL-CSR external-target spectrometer blueprint',
+    summaryZh:
+      '系统阐述依托兰州重离子加速器（HIRFL-CSR）建造低温高密核物质测量谱仪（CEE）的物理目标、二极磁体与 TPC/MWDC/TOF 总体概念设计，奠定国家重大科研仪器工程蓝图。',
+    summaryEn:
+      'Establishes the physics program and conceptual detector architecture (dipole magnet, TPC, forward MWDC, TOF) for the HIRFL-CSR External-target Experiment (CEE).',
+    paperMeta: {
+      journal: 'Sci. China Phys. Mech. Astron. 60, 012021 (2017)',
+      year: 2017,
+      doi: '10.1007/s11433-016-0342-x',
+    },
+    references: [
+      {
+        labelZh: 'LiMing Lv, Han Yi, ZhiGang Xiao et al., SCPMA 60, 012021 (2017)',
+        labelEn: 'LiMing Lv, Han Yi, ZhiGang Xiao et al., SCPMA 60, 012021 (2017)',
+        url: 'https://doi.org/10.1007/s11433-016-0342-x',
+      },
+    ],
+  },
+  {
+    id: 'paper-nima-2021-cshine',
+    category: 'paper',
+    track: 'detector',
+    titleZh: 'NIMA 2021 · CSHINE 紧凑型重离子谱仪研制',
+    titleEn: 'NIMA 2021 · Compact Spectrometer CSHINE Construction',
+    shortZh: '费米能区 CSHINE 谱仪一期总体设计、刻度与束流测试',
+    shortEn: 'CSHINE Phase-I spectrometer design & performance',
+    summaryZh:
+      '全面报告清华大学 ENPG 自主研制的费米能区紧凑型重离子实验谱仪（CSHINE）总体结构、硅条望远镜与裂变探测器性能及首轮束流实验结果，标志 CSHINE 平台正式建成投运。',
+    summaryEn:
+      'Comprehensive report on the design, calibration, and first beam performance of Tsinghua ENPG’s Compact Spectrometer for Heavy Ion Experiments (CSHINE) in the Fermi-energy regime.',
+    paperMeta: {
+      journal: 'Nucl. Instrum. Meth. A 1011, 165592 (2021)',
+      year: 2021,
+      doi: '10.1016/j.nima.2021.165592',
+    },
+    references: [
+      {
+        labelZh: 'Fenhai Guan*, Xinyue Diao, Yijie Wang, ..., Zhigang Xiao*, NIMA 1011, 165592 (2021)',
+        labelEn: 'Fenhai Guan*, Xinyue Diao, Yijie Wang, ..., Zhigang Xiao*, NIMA 1011, 165592 (2021)',
+        url: 'https://doi.org/10.1016/j.nima.2021.165592',
+      },
+    ],
+  },
+  {
+    id: 'paper-nima-2022-track',
+    category: 'paper',
+    track: 'detector',
+    titleZh: 'NIMA 2022 · 硅条 ΔE-E 望远镜径迹识别算法',
+    titleEn: 'NIMA 2022 · Track Recognition for SSD ΔE-E Telescopes',
+    shortZh: '高多重度重离子事例双面硅微条去鬼点与径迹匹配',
+    shortEn: 'Multi-hit de-ghosting & track matching in DSSD',
+    summaryZh:
+      '针对重离子碰撞高多重度下双面硅条望远镜的信号匹配与“鬼点”歧义难题，建立高精度电荷关联径迹识别算法，显著提升多粒子关联测量的纯净度与效率。',
+    summaryEn:
+      'Develops high-accuracy charge-correlation track recognition for multi-hit DSSD ΔE-E telescopes, resolving ghost-hit ambiguities for precision multi-particle femtoscopy.',
+    paperMeta: {
+      journal: 'Nucl. Instrum. Meth. A 1029, 166461 (2022)',
+      year: 2022,
+      doi: '10.1016/j.nima.2022.166461',
+    },
+    references: [
+      {
+        labelZh: 'Fenhai Guan, Yijie Wang, ..., Zhigang Xiao*, NIMA 1029, 166461 (2022)',
+        labelEn: 'Fenhai Guan, Yijie Wang, ..., Zhigang Xiao*, NIMA 1029, 166461 (2022)',
+        url: 'https://doi.org/10.1016/j.nima.2022.166461',
+      },
+    ],
+  },
+  {
+    id: 'paper-nst-2022-fission',
+    category: 'paper',
+    track: 'symmetry',
+    titleZh: 'NST 2022 · CSHINE 重离子裂变事例重建',
+    titleEn: 'NST 2022 · Fission Event Reconstruction in CSHINE',
+    shortZh: '基于 PPAC 阵列的裂变折叠角与反应平面精确重建',
+    shortEn: 'PPAC fission folding-angle & plane reconstruction',
+    summaryZh:
+      '利用 CSHINE 裂变碎片并行板雪崩计数器（PPAC）阵列实现费米能区重离子裂变碎片飞行轨迹与折叠角重建，为裂变关联与平面外丰中子发射研究提供反应平面基准。',
+    summaryEn:
+      'Reconstructs heavy-ion fission fragment trajectories and folding angles using CSHINE’s PPAC array, establishing reaction-plane geometry for out-of-plane emission studies.',
+    paperMeta: {
+      journal: 'Nucl. Sci. Tech. 33, 40 (2022)',
+      year: 2022,
+      doi: '10.1007/s41365-022-01024-y',
+    },
+    references: [
+      {
+        labelZh: 'Xin-Yue Diao, Fen-Hai Guan, Yi-Jie Wang, ..., Zhi-Gang Xiao, NST 33, 40 (2022)',
+        labelEn: 'Xin-Yue Diao, Fen-Hai Guan, Yi-Jie Wang, ..., Zhi-Gang Xiao, NST 33, 40 (2022)',
+        url: 'https://doi.org/10.1007/s41365-022-01024-y',
+      },
+    ],
+  },
+  {
+    id: 'paper-nst-2022-fpga',
+    category: 'paper',
+    track: 'detector',
+    titleZh: 'NST 2022 · CSHINE FPGA 硬件触发系统',
+    titleEn: 'NST 2022 · FPGA-Based Trigger System for CSHINE',
+    shortZh: '可编程多子系统符合触发 · 支撑高统计关联测量',
+    shortEn: 'Programmable multi-subsystem coincidence trigger',
+    summaryZh:
+      '为 CSHINE 谱仪研制基于 FPGA 的灵活可编程硬件触发系统，实现硅条望远镜、裂变 PPAC 与中子墙等多子系统的低延迟逻辑符合与在线降频触发。',
+    summaryEn:
+      'Implements a flexible FPGA-based hardware trigger system for CSHINE, enabling low-latency coincidence logic across SSD telescopes, PPACs, and neutron arrays.',
+    paperMeta: {
+      journal: 'Nucl. Sci. Tech. 33, 162 (2022)',
+      year: 2022,
+      doi: '10.1007/s41365-022-01149-0',
+    },
+    references: [
+      {
+        labelZh: 'Dong Guo, Yu Hao Qin, Sheng Xiao, ..., Zhi Gang Xiao, NST 33, 162 (2022)',
+        labelEn: 'Dong Guo, Yu Hao Qin, Sheng Xiao, ..., Zhi Gang Xiao, NST 33, 162 (2022)',
+        url: 'https://doi.org/10.1007/s41365-022-01149-0',
+      },
+    ],
+  },
+  {
+    id: 'paper-plb-2024-hmt',
+    category: 'paper',
+    track: 'src',
+    titleZh: 'PLB 2024 · 重离子硬韧致辐射探测高动量尾',
+    titleEn: 'PLB 2024 · Probing HMT via np Bremsstrahlung γ',
+    shortZh: 'CSHINE 首次在低能重离子碰撞观测到 SRC 高动量尾信号',
+    shortEn: 'First CSHINE hard-γ observation of nucleon HMT',
+    summaryZh:
+      '在 25 MeV/u ⁸⁶Kr + ¹²⁴Sn 反应中测量高能 np 韧致辐射光子能谱并与 IBUU 输运模拟对比，独立提取原子核内核子高动量尾比例，开辟重离子电磁探测短程关联新路径。',
+    summaryEn:
+      'Measures hard np bremsstrahlung γ spectra in 25 MeV/u ⁸⁶Kr + ¹²⁴Sn and compares with IBUU transport simulations, extracting the nucleon high-momentum tail fraction.',
+    paperMeta: {
+      journal: 'Phys. Lett. B 850, 138514 (2024)',
+      year: 2024,
+      doi: '10.1016/j.physletb.2024.138514',
+    },
+    references: [
+      {
+        labelZh: 'Yuhao Qin, Qinglin Niu, ..., Chang Xu, Zhigang Xiao*, PLB 850, 138514 (2024)',
+        labelEn: 'Yuhao Qin, Qinglin Niu, ..., Chang Xu, Zhigang Xiao*, PLB 850, 138514 (2024)',
+        url: 'https://doi.org/10.1016/j.physletb.2024.138514',
+      },
+    ],
+  },
+  {
+    id: 'paper-plb-2024-rlgamma',
+    category: 'paper',
+    track: 'src',
+    titleZh: 'PLB 2024 · RL 反演重建韧致辐射 γ 能谱',
+    titleEn: 'PLB 2024 · RL Unfolding of Bremsstrahlung γ Spectra',
+    shortZh: '去卷积消除探测器响应畸变 · 高精度还原硬光子谱',
+    shortEn: 'Deconvolving CsI(Tl) response for hard-γ spectra',
+    summaryZh:
+      '将 Richardson-Lucy 迭代反演算法引入高能韧致辐射光子能谱重建，有效扣除 CsI(Tl) 阵列能量漏失与响应矩阵畸变，大幅提升提取核子高动量尾比例的可靠性。',
+    summaryEn:
+      'Applies Richardson-Lucy deconvolution to unfold detector response distortions in CsI(Tl) hard bremsstrahlung γ spectra, improving HMT extraction fidelity.',
+    paperMeta: {
+      journal: 'Phys. Lett. B 857, 139009 (2024)',
+      year: 2024,
+      doi: '10.1016/j.physletb.2024.139009',
+    },
+    references: [
+      {
+        labelZh: 'Junhuai Xu, Yuhao Qin, Zhi Qin*, ..., Zhigang Xiao*, PLB 857, 139009 (2024)',
+        labelEn: 'Junhuai Xu, Yuhao Qin, Zhi Qin*, ..., Zhigang Xiao*, PLB 857, 139009 (2024)',
+        url: 'https://doi.org/10.1016/j.physletb.2024.139009',
+      },
+    ],
+  },
+  {
+    id: 'paper-plb-2024-spirit-mstar',
+    category: 'paper',
+    track: 'symmetry',
+    titleZh: 'PLB 2024 · SπRIT 集体流约束核子有效质量',
+    titleEn: 'PLB 2024 · SπRIT Flow Constrains Effective Masses',
+    shortZh: 'RIKEN 丰中子束流集体流与阻止度联合标定 m*',
+    shortEn: 'RI-beam collective flow & stopping constrain m*',
+    summaryZh:
+      'SπRIT 国际合作组结合 Sn+Sn 丰中子碰撞中的集体流与核阻止度观测量，系统约束了核介质中核子有效质量与同位旋有效质量劈裂。',
+    summaryEn:
+      'SπRIT Collaboration combines collective flow and nuclear stopping observables in Sn+Sn collisions to constrain nucleon effective masses and isovector splitting.',
+    paperMeta: {
+      journal: 'Phys. Lett. B 853, 138661 (2024)',
+      year: 2024,
+      doi: '10.1016/j.physletb.2024.138661',
+    },
+    references: [
+      {
+        labelZh: 'C. Y. Tsang* et al. (SπRIT Collaboration), PLB 853, 138661 (2024)',
+        labelEn: 'C. Y. Tsang* et al. (SπRIT Collaboration), PLB 853, 138661 (2024)',
+        url: 'https://doi.org/10.1016/j.physletb.2024.138661',
+      },
+    ],
+  },
+  {
+    id: 'paper-epja-2024-cee-eos',
+    category: 'paper',
+    track: 'symmetry',
+    titleZh: 'EPJA 2024 · CEE 核物质状态方程物理模拟',
+    titleEn: 'EPJA 2024 · Nuclear EOS Physics Studies for CEE',
+    shortZh: '评估 CEE 谱仪在 0.5–1 GeV/u 对高密 EOS 的约束能力',
+    shortEn: 'Sensitivity of CEE observables to dense nuclear EOS',
+    summaryZh:
+      '系统开展 CEE 外靶实验物理模拟，定量评估轻核产额、集体流与 π 介子观测量对 1–2 倍饱和密度高密核物质状态方程及对称能的灵敏约束能力。',
+    summaryEn:
+      'Quantifies the sensitivity of light-cluster yields, collective flows, and pion observables at CEE to the nuclear equation of state at 1–2 ρ₀.',
+    paperMeta: {
+      journal: 'Eur. Phys. J. A 60, 36 (2024)',
+      year: 2024,
+      doi: '10.1140/epja/s10050-024-01245-2',
+    },
+    references: [
+      {
+        labelZh: 'Dong Guo, Xionghong He, ..., Qingfeng Li, Zhigang Xiao*, EPJA 60, 36 (2024)',
+        labelEn: 'Dong Guo, Xionghong He, ..., Qingfeng Li, Zhigang Xiao*, EPJA 60, 36 (2024)',
+        url: 'https://doi.org/10.1140/epja/s10050-024-01245-2',
+      },
+    ],
+  },
+  {
+    id: 'paper-plb-2025-pion-hbt',
+    category: 'paper',
+    track: 'femtoscopy',
+    titleZh: 'PLB 2025 · 双 π HBT 关联解码初始中子密度',
+    titleEn: 'PLB 2025 · Initial Neutron Density via Two-Pion HBT',
+    shortZh: '双 π 飞米关联对丰中子核初始表面中子分布高度敏感',
+    shortEn: 'Two-pion HBT unlocks initial neutron density profile',
+    summaryZh:
+      '系统揭示重离子碰撞中双 π 介子 HBT 关联函数与碰撞核初始中子密度分布之间的灵敏对应关系，为在 RIKEN SAMURAI 等装置上利用 π 介子关联约束中子皮奠定理论基础。',
+    summaryEn:
+      'Demonstrates how two-pion HBT correlation functions in heavy-ion collisions encode the initial neutron density profile of colliding neutron-rich nuclei.',
+    paperMeta: {
+      journal: 'Phys. Lett. B 870, 139963 (2025)',
+      year: 2025,
+      doi: '10.1016/j.physletb.2025.139963',
+    },
+    references: [
+      {
+        labelZh: 'Pengcheng Li, ..., Haojie Zhang, Junhuai Xu, ..., Zhigang Xiao*, Qingfeng Li*, PLB 870, 139963 (2025)',
+        labelEn: 'Pengcheng Li, ..., Haojie Zhang, Junhuai Xu, ..., Zhigang Xiao*, Qingfeng Li*, PLB 870, 139963 (2025)',
+        url: 'https://doi.org/10.1016/j.physletb.2025.139963',
+      },
+    ],
+  },
+  {
+    id: 'paper-nst-2025-cshineroot',
+    category: 'paper',
+    track: 'detector',
+    titleZh: 'NST 2025 · CSHINE 硅条望远镜数据分析框架',
+    titleEn: 'NST 2025 · CSHINE SSD Data Analysis Framework',
+    shortZh: 'CSHINEroot 刻度、粒子鉴别与多粒子关联全流程软件',
+    shortEn: 'End-to-end SSD calibration, PID & analysis framework',
+    summaryZh:
+      '系统介绍 CSHINE 硅条望远镜的标准化数据分析框架，整合解码、刻度、多命中去鬼点、ΔE-E 粒子鉴别与关联分析全链路流程，大幅提升组内实验数据处理效率与可复现性。',
+    summaryEn:
+      'Presents the standardized software framework for CSHINE silicon-strip detectors covering decoding, calibration, de-ghosting, ΔE-E PID, and correlation analysis.',
+    paperMeta: {
+      journal: 'Nucl. Sci. Tech. 36, 132 (2025)',
+      year: 2025,
+      doi: '10.1007/s41365-025-01743-y',
+    },
+    references: [
+      {
+        labelZh: 'Xiao Bao Wei, Yu Hao Qin, ..., Yi Jie Wang*, Zhi Gang Xiao*, NST 36, 132 (2025)',
+        labelEn: 'Xiao Bao Wei, Yu Hao Qin, ..., Yi Jie Wang*, Zhi Gang Xiao*, NST 36, 132 (2025)',
+        url: 'https://doi.org/10.1007/s41365-025-01743-y',
+      },
+    ],
+  },
+  {
+    id: 'paper-nst-2025-outplane',
+    category: 'paper',
+    track: 'symmetry',
+    titleZh: 'NST 2025 · 裂变平面外丰中子粒子发射增强',
+    titleEn: 'NST 2025 · Out-of-Fission-Plane Neutron-Rich Emission',
+    shortZh: 'CSHINE 裂变符合测量 · 揭示角动量与同位旋耦合效应',
+    shortEn: 'CSHINE fission-coincidence probes isospin-spin coupling',
+    summaryZh:
+      '利用 CSHINE 裂变探测器与硅条望远镜符合测量，在费米能区重离子反应中清晰观测到垂直裂变平面方向的丰中子轻粒子发射增强现象，揭示高角动量体系同位旋动力学特征。',
+    summaryEn:
+      'CSHINE fission-coincidence measurements observe enhanced emission of neutron-rich light particles out of the fission plane in Fermi-energy heavy-ion reactions.',
+    paperMeta: {
+      journal: 'Nucl. Sci. Tech. 36, 155 (2025)',
+      year: 2025,
+      doi: '10.1007/s41365-025-01742-z',
+    },
+    references: [
+      {
+        labelZh: 'Yijie Wang*, Sheng Xiao, ..., Li Ou*, Zhigang Xiao*, NST 36, 155 (2025)',
+        labelEn: 'Yijie Wang*, Sheng Xiao, ..., Li Ou*, Zhigang Xiao*, NST 36, 155 (2025)',
+        url: 'https://doi.org/10.1007/s41365-025-01742-z',
+      },
+    ],
+  },
+  {
+    id: 'paper-rdtm-2026-deuteron',
+    category: 'paper',
+    track: 'symmetry',
+    titleZh: 'RDTM 2026 · 氘核重靶散射同位旋重取向效应',
+    titleEn: 'RDTM 2026 · Isovector Reorientation in Deuteron Scattering',
+    shortZh: '面向 RIKEN SAMURAI · 极化氘核探针约束对称能',
+    shortEn: 'Polarized deuteron scattering probe for SAMURAI',
+    summaryZh:
+      '系统模拟极化氘核在重靶核库仑与核势场中的同位旋重取向效应及实验探测响应，为在 RIKEN SAMURAI 开展对称能新型极化束探针实验提供定量设计依据。',
+    summaryEn:
+      'Simulates the isovector reorientation effect in polarized deuteron scattering on heavy targets, guiding new symmetry-energy experiments at RIKEN SAMURAI.',
+    paperMeta: {
+      journal: 'Radiat. Detect. Technol. Methods 10, 432 (2026)',
+      year: 2026,
+      doi: '10.1007/s41605-025-00608-7',
+    },
+    references: [
+      {
+        labelZh: 'Baiting Tian, Boyuan Zhang, ..., Zhigang Xiao, RDTM 10, 432 (2026)',
+        labelEn: 'Baiting Tian, Boyuan Zhang, ..., Zhigang Xiao, RDTM 10, 432 (2026)',
+        url: 'https://doi.org/10.1007/s41605-025-00608-7',
+      },
+    ],
+  },
+  {
+    id: 'paper-plb-2026-flow',
+    category: 'paper',
+    track: 'symmetry',
+    titleZh: 'PLB 2026 · 同位素核反应中轻核团簇集体流',
+    titleEn: 'PLB 2026 · Collective Flows of Clusters in Isotopic Reactions',
+    shortZh: '动力学输运框架解析轻核团簇 v₁/v₂ 同位旋效应',
+    shortEn: 'Kinetic study of cluster collective flows',
+    summaryZh:
+      '在微观动力学输运框架下系统研究同位素核反应中轻核团簇（d、t、³He、α）的集体流演化规律，厘清团簇形成机制与核物质对称能之间的耦合。',
+    summaryEn:
+      'Investigates collective flows of light nuclear clusters in isotopic heavy-ion reactions within a kinetic transport approach, clarifying cluster formation and isospin effects.',
+    paperMeta: {
+      journal: 'Phys. Lett. B 879, 140633 (2026)',
+      year: 2026,
+      doi: '10.1016/j.physletb.2026.140633',
+    },
+    references: [
+      {
+        labelZh: 'Yuan-Qing Guo, ..., Zhi-Gang Xiao, Zhao-Qing Feng*, PLB 879, 140633 (2026)',
+        labelEn: 'Yuan-Qing Guo, ..., Zhi-Gang Xiao, Zhao-Qing Feng*, PLB 879, 140633 (2026)',
+        url: 'https://doi.org/10.1016/j.physletb.2026.140633',
+      },
+    ],
+  },
+  {
+    id: 'paper-aps-2026-antineutrino',
+    category: 'paper',
+    track: 'neutrino',
+    titleZh: '物理学报 2026 · 深海反中微子源定向探测模拟',
+    titleEn: 'Acta Phys. Sin. 2026 · Deep-Sea Antineutrino Directivity',
+    shortZh: '深海切伦科夫介质反中微子定向分辨与探测灵敏度',
+    shortEn: 'Directional detection of deep-sea antineutrino sources',
+    summaryZh:
+      '系统开展深海水体中反中微子源的定向探测与切伦科夫信号重建模拟研究，评估不同探测距离与水体光学参数下的角分辨与信噪比性能。',
+    summaryEn:
+      'Simulates directional detection and Cherenkov signal reconstruction of deep-sea antineutrino sources across water optical conditions and baselines.',
+    paperMeta: {
+      journal: 'Acta Physica Sinica 75, 130102 (2026)',
+      year: 2026,
+      doi: '10.7498/aps.75.20260136',
+    },
+    references: [
+      {
+        labelZh: '周研*, 司大伟, 许俊怀, 陈鑫, 肖志刚*, 物理学报 75, 130102 (2026)',
+        labelEn: 'ZHOU Yan*, SI Dawei, XU Junhuai, CHEN Xin, XIAO Zhigang*, APS 75, 130102 (2026)',
+        url: 'https://doi.org/10.7498/aps.75.20260136',
+      },
+    ],
+  },
+  {
     id: 'paper-prl-2025-nn',
     category: 'paper',
     track: 'femtoscopy',
     titleZh: 'PRL 2025 · 中子-中子关联函数测量',
     titleEn: 'PRL 2025 · Neutron-Neutron Correlation Function',
-    shortZh: '25 MeV/u Kr+Pb · CSHINE 首测中能重离子 nn 关联',
-    shortEn: '25 MeV/u Kr+Pb · CSHINE nn femtoscopy',
+    shortZh: '25 MeV/u Kr+Pb · CSHINE 提取 nn 强作用与中子发射动力学',
+    shortEn: '25 MeV/u Kr+Pb · CSHINE nn interaction & dynamics',
     summaryZh:
-      '利用 CSHINE 大面积中子墙与 T0 阵列，在 25 MeV/u ⁸⁶Kr + ²⁰⁸Pb 反应中测得高精度中子-中子小动量关联函数，提取了发射源时空尺度并展示了中能重离子 nn 关联对低能强相互作用的独特灵敏度。',
+      '利用 CSHINE 大面积中子墙与 T0 阵列，在 25 MeV/u ⁸⁶Kr + ²⁰⁸Pb 反应中测得高精度中子-中子小动量关联函数，提取了中子-中子相互作用强度与中子发射的时空动力学特征。',
     summaryEn:
-      'High-precision measurement of nn correlation functions in 25 MeV/u ⁸⁶Kr + ²⁰⁸Pb with CSHINE, extracting neutron emission source size and demonstrating sensitivity to low-energy nn FSI.',
+      'High-precision measurement of nn correlation functions in 25 MeV/u ⁸⁶Kr + ²⁰⁸Pb with CSHINE, extracting neutron-neutron interaction strength and spatiotemporal neutron emission dynamics.',
     paperMeta: {
       journal: 'Phys. Rev. Lett. 134, 222301 (2025)',
       year: 2025,
-      doi: '10.1103/PhysRevLett.134.222301',
+      doi: '10.1103/physrevlett.134.222301',
     },
     references: [
       {
-        labelZh: 'Yijie Wang*, ..., Zhigang Xiao*, PRL 134, 222301 (2025)',
-        labelEn: 'Yijie Wang*, ..., Zhigang Xiao*, PRL 134, 222301 (2025)',
-        url: 'https://doi.org/10.1103/PhysRevLett.134.222301',
+        labelZh: 'Dawei Si*, Sheng Xiao, ..., Yijie Wang*, ..., Zhigang Xiao*, PRL 134, 222301 (2025)',
+        labelEn: 'Dawei Si*, Sheng Xiao, ..., Yijie Wang*, ..., Zhigang Xiao*, PRL 134, 222301 (2025)',
+        url: 'https://doi.org/10.1103/physrevlett.134.222301',
       },
     ],
   },
@@ -991,14 +1440,14 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     id: 'paper-plb-2022-hbt',
     category: 'paper',
     track: 'femtoscopy',
-    titleZh: 'PLB 2022 · 轻粒子发射时序与 HBT 关联',
-    titleEn: 'PLB 2022 · Light-Particle Emission Chronology',
-    shortZh: 'CSHINE SSDT · p-p / d-d 关联揭示核反应发射时序',
-    shortEn: 'CSHINE SSDT · pp/dd emission chronology',
+    titleZh: 'PLB 2022 · 氢同位素发射时序与 HBT 关联',
+    titleEn: 'PLB 2022 · Hydrogen Isotope Emission Chronology',
+    shortZh: 'CSHINE SSDT · 30 MeV/u Ar+Au p/d/t 关联揭示发射顺序',
+    shortEn: 'CSHINE SSDT · 30 MeV/u Ar+Au p/d/t chronology',
     summaryZh:
-      '基于 CSHINE 硅条望远镜测量 25 MeV/u ⁸⁶Kr + ²⁰⁸Pb 反应中轻带电粒子对关联函数，清晰揭示了不同轻核（p、d、t）发射时间顺序与发射源尺寸的演化规律。',
+      '基于 CSHINE 硅条望远镜测量 30 MeV/u Ar + Au 反应中氢同位素（p、d、t）关联函数，清晰揭示了不同轻核发射时间顺序与发射源尺寸的演化规律。',
     summaryEn:
-      'CSHINE SSD telescope measurements of light charged-particle correlations in 25 MeV/u ⁸⁶Kr + ²⁰⁸Pb revealing emission chronology and source evolution.',
+      'CSHINE SSD telescope measurements of hydrogen isotope correlation functions in 30 MeV/u Ar + Au revealing emission chronology and source evolution.',
     paperMeta: {
       journal: 'Phys. Lett. B 825, 136856 (2022)',
       year: 2022,
@@ -1006,8 +1455,8 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     },
     references: [
       {
-        labelZh: 'Yijie Wang*, ..., Zhigang Xiao*, PLB 825, 136856 (2022)',
-        labelEn: 'Yijie Wang*, ..., Zhigang Xiao*, PLB 825, 136856 (2022)',
+        labelZh: 'Yijie Wang, Fenhai Guan, ..., Zhigang Xiao*, PLB 825, 136856 (2022)',
+        labelEn: 'Yijie Wang, Fenhai Guan, ..., Zhigang Xiao*, PLB 825, 136856 (2022)',
         url: 'https://doi.org/10.1016/j.physletb.2021.136856',
       },
     ],
@@ -1016,24 +1465,24 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     id: 'paper-prc-2026-pipi',
     category: 'paper',
     track: 'femtoscopy',
-    titleZh: 'PRC 2026 · π-π 关联探测重核中子皮',
-    titleEn: 'PRC 2026 · Probing Neutron Skin via π-π Femtoscopy',
-    shortZh: 'π⁺π⁺ 与 π⁻π⁻ 源半径差对中子皮厚度的灵敏约束',
-    shortEn: 'π⁺π⁺ vs π⁻π⁻ radius shift probes neutron skin',
+    titleZh: 'PRC 2026 · π-π 关联探测三维源与中子皮',
+    titleEn: 'PRC 2026 · 3D Source & Neutron Skin via π-π CF',
+    shortZh: 'π⁺π⁺ 与 π⁻π⁻ 三维源半径对中子皮厚度的灵敏约束',
+    shortEn: '3D π⁺π⁺ vs π⁻π⁻ source radii probe neutron skin',
     summaryZh:
-      '系统研究重离子周边碰撞中 π⁺π⁺ 与 π⁻π⁻ 关联函数提取的发射源半径差异，证明其对丰中子重核中子皮厚度与核物质对称能斜率具有显著灵敏度，为丰中子束实验提供新探针。',
+      '系统研究重离子碰撞中 π⁺π⁺ 与 π⁻π⁻ 三维关联函数提取的发射源半径差异，证明其对丰中子重核中子皮厚度与核物质对称能斜率具有显著灵敏度。',
     summaryEn:
-      'Demonstrates that the source-radius difference between π⁺π⁺ and π⁻π⁻ femtoscopy in peripheral HICs provides a sensitive probe of neutron skin thickness and symmetry energy slope.',
+      'Demonstrates that 3D source radii extracted from π⁺π⁺ and π⁻π⁻ femtoscopy in heavy-ion collisions sensitively probe neutron skin thickness and symmetry energy slope.',
     paperMeta: {
-      journal: 'Phys. Rev. C 113, 014605 (2026)',
+      journal: 'Phys. Rev. C 113, 034904 (2026)',
       year: 2026,
-      doi: '10.1103/9pbc-x38j',
+      doi: '10.1103/jdsn-p3v4',
     },
     references: [
       {
-        labelZh: 'Haojie Zhang, ..., Zhigang Xiao*, PRC 113, 014605 (2026)',
-        labelEn: 'Haojie Zhang, ..., Zhigang Xiao*, PRC 113, 014605 (2026)',
-        url: 'https://doi.org/10.1103/9pbc-x38j',
+        labelZh: 'Haojie Zhang*, Junhuai Xu, ..., Qingfeng Li*, Zhigang Xiao*, PRC 113, 034904 (2026)',
+        labelEn: 'Haojie Zhang*, Junhuai Xu, ..., Qingfeng Li*, Zhigang Xiao*, PRC 113, 034904 (2026)',
+        url: 'https://doi.org/10.1103/jdsn-p3v4',
       },
     ],
   },
@@ -1041,24 +1490,24 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     id: 'paper-prc-2026-vpm',
     category: 'paper',
     track: 'femtoscopy',
-    titleZh: 'PRC 2026 · 非中心力变相法精确计算关联函数',
-    titleEn: 'PRC 2026 · Non-Central VPM Correlation Calculations',
-    shortZh: '将张量力与耦合道严格纳入飞米关联理论计算',
-    shortEn: 'Rigorous non-central & coupled-channel VPM',
+    titleZh: 'PRC 2026 · 自旋 1/2 扩展变相法关联函数计算',
+    titleEn: 'PRC 2026 · Extended VPM for Spin-1/2 Correlations',
+    shortZh: '含非中心力与耦合道的高精度飞米关联理论框架',
+    shortEn: 'Extended VPM with non-central & coupled channels',
     summaryZh:
-      '发展含非中心张量力与耦合道的高精度变相法（VPM）数值求解框架，用于精确计算双核子及轻核间关联函数，为从实验关联函数提取精准源分布与核力参数奠定理论基础。',
+      '发展适用于自旋 1/2 粒子对（含非中心张量力与耦合道）的扩展变相法（VPM）数值求解框架，用于精确计算核子及强子间飞米关联函数。',
     summaryEn:
-      'Develops a high-precision non-central, coupled-channel Variable Phase Method framework for computing two-particle correlation functions from realistic nuclear potentials.',
+      'Develops an extended Variable Phase Method framework for spin-1/2 particle pairs including non-central forces and coupled channels for high-precision femtoscopy.',
     paperMeta: {
-      journal: 'Phys. Rev. C 113, 024604 (2026)',
+      journal: 'Phys. Rev. C 114, 014003 (2026)',
       year: 2026,
-      doi: '10.1103/3c1s-95j7',
+      doi: '10.1103/kxrh-dmyy',
     },
     references: [
       {
-        labelZh: 'Sheng Xiao, ..., Zhigang Xiao*, PRC 113, 024604 (2026)',
-        labelEn: 'Sheng Xiao, ..., Zhigang Xiao*, PRC 113, 024604 (2026)',
-        url: 'https://doi.org/10.1103/3c1s-95j7',
+        labelZh: 'Renjie Zou*, Sheng Xiao, Zhi Qin, Zhigang Xiao, PRC 114, 014003 (2026)',
+        labelEn: 'Renjie Zou*, Sheng Xiao, Zhi Qin, Zhigang Xiao, PRC 114, 014003 (2026)',
+        url: 'https://doi.org/10.1103/kxrh-dmyy',
       },
     ],
   },
@@ -1066,24 +1515,24 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     id: 'paper-cpl-2025-rl',
     category: 'paper',
     track: 'femtoscopy',
-    titleZh: 'CPL 2025 · RL 算法高保真重建核发射源',
-    titleEn: 'CPL 2025 · RL Deconvolution for Nuclear Sources',
-    shortZh: '无参数源成像框架 · 准确还原非高斯核发射源',
-    shortEn: 'Model-independent RL source imaging',
+    titleZh: 'CPL 2025 · RL 成像冻结源与强相互作用提取',
+    titleEn: 'CPL 2025 · Imaging Freeze-out Sources & Strong FSI',
+    shortZh: 'Express Letter · 相对论重离子冻结源无参数反演',
+    shortEn: 'Express Letter · Model-independent freeze-out imaging',
     summaryZh:
-      '将改进的 Richardson-Lucy 反演算法应用于核反应两粒子关联函数源成像，系统检验了有限统计、动量分辨与非高斯长尾下的重建保真度。',
+      '将 Richardson-Lucy 反演成像应用于相对论重离子碰撞两粒子关联函数，实现冻结发射源分布的无参数高保真重建与强相互作用参数同步提取。',
     summaryEn:
-      'Applies improved Richardson-Lucy iterative imaging to two-particle correlation functions, validating fidelity under finite statistics, momentum resolution, and non-Gaussian tails.',
+      'Applies Richardson-Lucy imaging to relativistic heavy-ion correlation functions to reconstruct freeze-out sources model-independently and extract strong interaction parameters.',
     paperMeta: {
-      journal: 'Chin. Phys. Lett. 42, 052501 (2025)',
+      journal: 'Chin. Phys. Lett. (Express) 42, 031401 (2025)',
       year: 2025,
-      doi: '10.1088/0256-307X/42/5/052501',
+      doi: '10.1088/0256-307x/42/3/031401',
     },
     references: [
       {
-        labelZh: 'Sheng Xiao, ..., Zhigang Xiao*, CPL 42, 052501 (2025)',
-        labelEn: 'Sheng Xiao, ..., Zhigang Xiao*, CPL 42, 052501 (2025)',
-        url: 'https://doi.org/10.1088/0256-307X/42/5/052501',
+        labelZh: 'Junhuai Xu, Zhi Qin*, Renjie Zou, ..., Yijie Wang*, Zhigang Xiao*, CPL 42, 031401 (2025)',
+        labelEn: 'Junhuai Xu, Zhi Qin*, Renjie Zou, ..., Yijie Wang*, Zhigang Xiao*, CPL 42, 031401 (2025)',
+        url: 'https://doi.org/10.1088/0256-307x/42/3/031401',
       },
     ],
   },
@@ -1100,15 +1549,15 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     summaryEn:
       'First measurement of d-Λ correlation functions in relativistic Au+Au collisions by STAR, constraining spin-dependent d-Λ scattering parameters relevant to hypertriton and neutron stars.',
     paperMeta: {
-      journal: 'Phys. Rev. Lett. 136, 042301 (2026)',
+      journal: 'Phys. Rev. Lett. 136, 242303 (2026)',
       year: 2026,
-      doi: '10.1103/v1r5-3j6t',
+      doi: '10.1103/3m26-5y83',
     },
     references: [
       {
-        labelZh: 'STAR Collaboration, PRL 136, 042301 (2026)',
-        labelEn: 'STAR Collaboration, PRL 136, 042301 (2026)',
-        url: 'https://doi.org/10.1103/v1r5-3j6t',
+        labelZh: 'B. E. Aboona et al. (STAR Collaboration), PRL 136, 242303 (2026)',
+        labelEn: 'B. E. Aboona et al. (STAR Collaboration), PRL 136, 242303 (2026)',
+        url: 'https://doi.org/10.1103/3m26-5y83',
       },
     ],
   },
@@ -1127,13 +1576,13 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     paperMeta: {
       journal: 'Phys. Rev. C 95, 041602(R) (2017)',
       year: 2017,
-      doi: '10.1103/PhysRevC.95.041602',
+      doi: '10.1103/physrevc.95.041602',
     },
     references: [
       {
-        labelZh: 'Yan Zhang*, ..., Zhigang Xiao*, PRC 95, 041602(R) (2017)',
-        labelEn: 'Yan Zhang*, ..., Zhigang Xiao*, PRC 95, 041602(R) (2017)',
-        url: 'https://doi.org/10.1103/PhysRevC.95.041602',
+        labelZh: 'Yan Zhang, Junlong Tian*, ..., Zhigang Xiao*, PRC 95, 041602(R) (2017)',
+        labelEn: 'Yan Zhang, Junlong Tian*, ..., Zhigang Xiao*, PRC 95, 041602(R) (2017)',
+        url: 'https://doi.org/10.1103/physrevc.95.041602',
       },
     ],
   },
@@ -1152,13 +1601,13 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     paperMeta: {
       journal: 'Phys. Rev. C 107, L041601 (2023)',
       year: 2023,
-      doi: '10.1103/PhysRevC.107.L041601',
+      doi: '10.1103/physrevc.107.l041601',
     },
     references: [
       {
-        labelZh: 'Yijie Wang*, ..., Zhigang Xiao*, PRC 107, L041601 (2023)',
-        labelEn: 'Yijie Wang*, ..., Zhigang Xiao*, PRC 107, L041601 (2023)',
-        url: 'https://doi.org/10.1103/PhysRevC.107.L041601',
+        labelZh: 'Yijie Wang, Fenhai Guan, ..., Zhigang Xiao*, PRC 107, L041601 (2023)',
+        labelEn: 'Yijie Wang, Fenhai Guan, ..., Zhigang Xiao*, PRC 107, L041601 (2023)',
+        url: 'https://doi.org/10.1103/physrevc.107.l041601',
       },
     ],
   },
@@ -1177,13 +1626,13 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     paperMeta: {
       journal: 'Phys. Rev. Lett. 126, 162701 (2021)',
       year: 2021,
-      doi: '10.1103/PhysRevLett.126.162701',
+      doi: '10.1103/physrevlett.126.162701',
     },
     references: [
       {
-        labelZh: 'SπRIT Collaboration (J. Estee et al.), PRL 126, 162701 (2021)',
-        labelEn: 'SπRIT Collaboration (J. Estee et al.), PRL 126, 162701 (2021)',
-        url: 'https://doi.org/10.1103/PhysRevLett.126.162701',
+        labelZh: 'J. Estee et al. (SπRIT Collaboration), PRL 126, 162701 (2021)',
+        labelEn: 'J. Estee et al. (SπRIT Collaboration), PRL 126, 162701 (2021)',
+        url: 'https://doi.org/10.1103/physrevlett.126.162701',
       },
     ],
   },
@@ -1191,24 +1640,24 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     id: 'paper-prr-2025-src',
     category: 'paper',
     track: 'src',
-    titleZh: 'PRR 2025 · 重离子韧致辐射测量核子短程关联',
-    titleEn: 'PRR 2025 · Probing Nucleon SRC via Hard γ',
-    shortZh: 'CSHINE HEGA · 硬 γ 能谱直接提取高动量尾比例',
-    shortEn: 'CSHINE HEGA · Hard-γ extracts HMT fraction',
+    titleZh: 'PRR 2025 · 重离子韧致辐射精确测量短程关联',
+    titleEn: 'PRR 2025 · Precise SRC Measurement via Hard γ',
+    shortZh: 'CSHINE HEGA · 高精度硬 γ 能谱标定核子高动量尾',
+    shortEn: 'CSHINE HEGA · Precision hard-γ SRC measurement',
     summaryZh:
-      '利用 CSHINE 高能 γ 阵列在 25 MeV/u ⁸⁶Kr + ¹²⁴Sn 碰撞中测得 35–80 MeV 硬韧致辐射光子能谱，独立证实了原子核内约 15–20% 的核子短程关联高动量尾比例。',
+      '利用 CSHINE 高能 γ 阵列在低能重离子碰撞中实现高统计硬韧致辐射光子能谱测量，高精度标定了原子核内短程关联（SRC）引起的高动量尾比例。',
     summaryEn:
-      'Measurement of 35–80 MeV hard bremsstrahlung γ spectra in 25 MeV/u ⁸⁶Kr + ¹²⁴Sn with CSHINE HEGA, independently confirming a ~15–20% high-momentum tail from nucleon SRC.',
+      'High-precision measurement of hard bremsstrahlung γ-ray emission in low-energy heavy-ion collisions with CSHINE HEGA, pinning down the nucleon SRC high-momentum tail.',
     paperMeta: {
-      journal: 'Phys. Rev. Research 7, L012046 (2025)',
+      journal: 'Phys. Rev. Research 7, 043174 (2025)',
       year: 2025,
-      doi: '10.1103/PhysRevResearch.7.L012046',
+      doi: '10.1103/jw1p-36pb',
     },
     references: [
       {
-        labelZh: 'Junhuai Xu, ..., Zhigang Xiao*, PRR 7, L012046 (2025)',
-        labelEn: 'Junhuai Xu, ..., Zhigang Xiao*, PRR 7, L012046 (2025)',
-        url: 'https://doi.org/10.1103/PhysRevResearch.7.L012046',
+        labelZh: 'Junhuai Xu*, Qinglin Niu, ..., Chang Xu*, Zhigang Xiao*, PRR 7, 043174 (2025)',
+        labelEn: 'Junhuai Xu*, Qinglin Niu, ..., Chang Xu*, Zhigang Xiao*, PRR 7, 043174 (2025)',
+        url: 'https://doi.org/10.1103/jw1p-36pb',
       },
     ],
   },
@@ -1393,4 +1842,43 @@ export const knowledgeEdges: KnowledgeEdgeData[] = [
   { source: 'src-hmt', target: 'paper-prr-2025-src', weight: 0.96, relationZh: '中能重离子韧致辐射证实 SRC', relationEn: 'Confirms SRC via HIC bremsstrahlung' },
   { source: 'cee-spectrometer', target: 'paper-epjc-2026-mwdc', weight: 0.97, relationZh: 'CEE-MWDC 原型机束流测试与性能', relationEn: 'CEE-MWDC prototype beam test' },
   { source: 'trident-neutrino', target: 'paper-nst-2026-neutrino', weight: 0.97, relationZh: '深海切伦科夫中微子定向灵敏度', relationEn: 'Deep-sea neutrino directivity' },
+
+  // New Core Concepts & 16 Additional ENPG Publications
+  { source: 'nuclear-reaction-mechanism', target: 'nuclear-fission-dynamics', weight: 0.93, relationZh: '重核裂变碎片折叠角动力学', relationEn: 'Fission fragment folding kinematics' },
+  { source: 'binding-energy-liquid-drop', target: 'nuclear-fission-dynamics', weight: 0.91, relationZh: '裂变势垒与表面/库仑能竞争', relationEn: 'Fission barrier surface vs Coulomb' },
+  { source: 'hic-transport', target: 'collective-flow', weight: 0.96, relationZh: '压力梯度驱动各向异性膨胀', relationEn: 'Pressure drives anisotropic flow' },
+  { source: 'nuclear-eos', target: 'collective-flow', weight: 0.95, relationZh: '状态方程软硬决定 v₁/v₂ 强度', relationEn: 'EOS stiffness governs v₁ & v₂' },
+  { source: 'effective-mass', target: 'collective-flow', weight: 0.91, relationZh: '动量依赖势调制集体流斜率', relationEn: 'Momentum-dependent potential shapes flow' },
+  { source: 'de-e-pid', target: 'fpga-trigger-daq', weight: 0.88, relationZh: '硅条阵列快时间多重度触发', relationEn: 'Fast silicon multiplicity trigger' },
+  { source: 'neutron-tof', target: 'fpga-trigger-daq', weight: 0.87, relationZh: 'T0 与中子墙纳秒级符合判选', relationEn: 'T0-neutron nanosecond coincidence' },
+  { source: 'fpga-trigger-daq', target: 'cshine-ssdt', weight: 0.90, relationZh: '支撑高计数率多子系统采集', relationEn: 'Drives high-rate multi-detector DAQ' },
+  { source: 'fpga-trigger-daq', target: 'cee-spectrometer', weight: 0.90, relationZh: '大型外靶谱仪全局硬件触发', relationEn: 'Global hardware trigger for CEE' },
+
+  { source: 'symmetry-energy', target: 'paper-prl-2009-esym', weight: 0.98, relationZh: '超饱和密区对称能软化里程碑', relationEn: 'Landmark soft dense E_sym evidence' },
+  { source: 'isospin-drift-ratio', target: 'paper-prl-2009-esym', weight: 0.96, relationZh: 'FOPI π⁻/π⁺ 产额比经典标定', relationEn: 'FOPI π⁻/π⁺ ratio constraint' },
+  { source: 'cee-spectrometer', target: 'paper-scpma-2017-cee', weight: 0.97, relationZh: 'CEE 谱仪总体概念设计与蓝图', relationEn: 'CEE overall conceptual blueprint' },
+  { source: 'cshine-ssdt', target: 'paper-nima-2021-cshine', weight: 0.98, relationZh: 'CSHINE 一期谱仪建成与束流测试', relationEn: 'CSHINE Phase-I construction paper' },
+  { source: 'cshine-ssdt', target: 'paper-nima-2022-track', weight: 0.96, relationZh: '双面硅微条高多重度径迹识别', relationEn: 'DSSD multi-hit track recognition' },
+  { source: 'de-e-pid', target: 'paper-nima-2022-track', weight: 0.94, relationZh: '电荷关联算法消除硅条鬼点', relationEn: 'Charge correlation resolves ghosts' },
+  { source: 'nuclear-fission-dynamics', target: 'paper-nst-2022-fission', weight: 0.97, relationZh: 'CSHINE PPAC 裂变事例与平面重建', relationEn: 'CSHINE PPAC fission reconstruction' },
+  { source: 'cshine-ssdt', target: 'paper-nst-2022-fission', weight: 0.88, relationZh: '与硅条望远镜联测裂变符合事例', relationEn: 'Coincidence with SSD telescopes' },
+  { source: 'fpga-trigger-daq', target: 'paper-nst-2022-fpga', weight: 0.98, relationZh: 'CSHINE FPGA 硬件触发架构实现', relationEn: 'CSHINE FPGA trigger implementation' },
+  { source: 'cshine-hega', target: 'paper-plb-2024-hmt', weight: 0.96, relationZh: 'CSHINE 首次测得硬 γ 高动量尾', relationEn: 'First CSHINE hard-γ HMT signal' },
+  { source: 'np-bremsstrahlung', target: 'paper-plb-2024-hmt', weight: 0.96, relationZh: '25 MeV/u Kr+Sn 韧致辐射谱分析', relationEn: '25 MeV/u Kr+Sn bremsstrahlung analysis' },
+  { source: 'rl-source-imaging', target: 'paper-plb-2024-rlgamma', weight: 0.96, relationZh: 'RL 迭代去卷积重建硬光子能谱', relationEn: 'RL unfolding of hard-γ spectrum' },
+  { source: 'cshine-hega', target: 'paper-plb-2024-rlgamma', weight: 0.94, relationZh: '扣除 CsI(Tl) 阵列响应矩阵畸变', relationEn: 'Corrects CsI(Tl) response matrix' },
+  { source: 'collective-flow', target: 'paper-plb-2024-spirit-mstar', weight: 0.96, relationZh: '集体流与核阻止度约束有效质量', relationEn: 'Flow & stopping constrain m*' },
+  { source: 'riken-samurai', target: 'paper-plb-2024-spirit-mstar', weight: 0.95, relationZh: 'SπRIT Sn+Sn 丰中子束实验数据', relationEn: 'SπRIT Sn+Sn RI-beam data' },
+  { source: 'cee-spectrometer', target: 'paper-epja-2024-cee-eos', weight: 0.97, relationZh: 'CEE 谱仪核状态方程物理灵敏度', relationEn: 'CEE sensitivity to nuclear EOS' },
+  { source: 'collective-flow', target: 'paper-epja-2024-cee-eos', weight: 0.93, relationZh: '评估 CEE 轻核集体流与 π 探针', relationEn: 'Evaluates CEE flow & pion probes' },
+  { source: 'neutron-skin', target: 'paper-plb-2025-pion-hbt', weight: 0.96, relationZh: '双 π HBT 解码初始中子密度分布', relationEn: 'Two-pion HBT unlocks neutron density' },
+  { source: 'femtoscopy-cf', target: 'paper-plb-2025-pion-hbt', weight: 0.95, relationZh: 'π⁺π⁺/π⁻π⁻ 关联源半径灵敏度', relationEn: 'π⁺π⁺/π⁻π⁻ source sensitivity' },
+  { source: 'cshine-ssdt', target: 'paper-nst-2025-cshineroot', weight: 0.97, relationZh: 'CSHINEroot 硅条全流程分析软件', relationEn: 'CSHINEroot SSD analysis pipeline' },
+  { source: 'nuclear-fission-dynamics', target: 'paper-nst-2025-outplane', weight: 0.97, relationZh: '裂变平面外丰中子轻粒子发射增强', relationEn: 'Out-of-plane neutron-rich emission' },
+  { source: 'isospin-drift-ratio', target: 'paper-nst-2025-outplane', weight: 0.93, relationZh: '高角动量下同位旋自由度动力学', relationEn: 'Isospin dynamics at high spin' },
+  { source: 'riken-samurai', target: 'paper-rdtm-2026-deuteron', weight: 0.96, relationZh: '面向 SAMURAI 极化氘核散射模拟', relationEn: 'Polarized deuteron probe for SAMURAI' },
+  { source: 'symmetry-energy', target: 'paper-rdtm-2026-deuteron', weight: 0.93, relationZh: '同位旋重取向效应探测对称能', relationEn: 'Isovector reorientation probes E_sym' },
+  { source: 'collective-flow', target: 'paper-plb-2026-flow', weight: 0.97, relationZh: '同位素核反应轻核团簇集体流', relationEn: 'Cluster collective flows in HICs' },
+  { source: 'symmetry-energy', target: 'paper-plb-2026-flow', weight: 0.92, relationZh: '团簇集体流对对称能同位旋敏感', relationEn: 'Isospin sensitivity of cluster flow' },
+  { source: 'trident-neutrino', target: 'paper-aps-2026-antineutrino', weight: 0.97, relationZh: '深海反中微子源定向探测模拟', relationEn: 'Deep-sea antineutrino directivity' },
 ];

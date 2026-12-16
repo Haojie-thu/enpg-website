@@ -131,20 +131,23 @@ function compute2DTreeLayout(): {
     if (pos.y > maxY) maxY = pos.y;
   }
 
-  // Second pass: place ALL ENPG papers cleanly across the Top Crown row, sorted by their Dagre X
+  // Second pass: place ALL ENPG papers cleanly across a compact 2-tier Top Crown canopy
   const papers = knowledgeNodes
     .filter((n) => n.category === 'paper')
     .sort((a, b) => (g.node(a.id)?.x ?? 0) - (g.node(b.id)?.x ?? 0));
 
-  const crownY = (Number.isFinite(minNonPaperY) ? minNonPaperY : 0) - 118;
+  const baseCrownY = (Number.isFinite(minNonPaperY) ? minNonPaperY : 0) - 110;
   const centerX = Number.isFinite(minX) && Number.isFinite(maxX) ? (minX + maxX) / 2 : 0;
-  const paperSpacing = 152;
-  const crownWidth = (papers.length - 1) * paperSpacing;
+  const perRow = Math.ceil(papers.length / 2);
+  const paperSpacing = 148;
+  const rowWidth = (perRow - 1) * paperSpacing;
 
   papers.forEach((p, idx) => {
-    const x = centerX - crownWidth / 2 + idx * paperSpacing;
-    const y = crownY + (idx % 2 === 0 ? -14 : 14);
-    positions.set(p.id, { x, y, r: 12.5 });
+    const row = idx % 2; // 0 = lower crown tier, 1 = upper crown tier (staggered)
+    const col = Math.floor(idx / 2);
+    const x = centerX - rowWidth / 2 + col * paperSpacing + (row === 1 ? paperSpacing * 0.42 : 0);
+    const y = baseCrownY - row * 72;
+    positions.set(p.id, { x, y, r: 12 });
     if (x < minX) minX = x;
     if (x > maxX) maxX = x;
   });
@@ -152,9 +155,9 @@ function compute2DTreeLayout(): {
   return {
     positions,
     bounds: {
-      minX: minX - 150,
-      maxX: maxX + 150,
-      minY: crownY - 100,
+      minX: minX - 160,
+      maxX: maxX + 160,
+      minY: baseCrownY - 170,
       maxY: maxY + 100,
     },
   };
