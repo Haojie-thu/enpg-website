@@ -907,9 +907,9 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     shortZh: '三层硅 + CsI(Tl) · 高分辨轻带电粒子关联与同位素',
     shortEn: '3-layer Si + CsI(Tl) · Light-particle PID & CF',
     summaryZh:
-      '清华大学 ENPG 自主研制的紧凑型重离子实验谱仪核心子系统，集成单面/双面硅微条与 CsI(Tl) 量能器，具备极高角分辨与同位素分辨能力，支撑 pp/dd 关联与同位旋动力学测量。',
+      '清华大学 ENPG 研制的费米能区重离子实验谱仪核心子系统，集成单面/双面硅微条与 CsI(Tl) 量能器，用于轻带电粒子同位素鉴别、pp/dd 关联测量与同位旋动力学研究。',
     summaryEn:
-      'Core subsystem of Tsinghua ENPG’s CSHINE spectrometer integrating SSD/DSSD + CsI(Tl) arrays for high-granularity light-ion femtoscopy and isotope-ratio measurements.',
+      'Core subsystem of Tsinghua ENPG’s CSHINE spectrometer integrating SSD/DSSD + CsI(Tl) arrays for light-ion isotope identification, pp/dd femtoscopy, and isospin dynamics.',
     references: [
       { labelZh: '查看 CSHINE 3D 探测器与 SSD 分层结构', labelEn: 'Explore CSHINE 3D & SSD Schematic', url: '#/cshine' },
     ],
@@ -923,9 +923,9 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     shortZh: '20 单元塑闪阵列 · 靶旁 4 单元 T0 · 专攻 nn 关联',
     shortEn: '20-unit plastic scintillator wall · 4-unit T0 · nn CF',
     summaryZh:
-      'CSHINE 面向小动量差中子-中子关联函数研制的大面积位置灵敏中子墙与高精度 T0 起始时间阵列，成功实现中能重离子碰撞中子-中子关联函数的高统计测量。',
+      'CSHINE 面向小动量差中子-中子关联函数研制的位置灵敏塑料闪烁体中子墙与 T0 起始时间阵列，用于中能重离子碰撞中子-中子关联函数测量。',
     summaryEn:
-      'Large-area position-sensitive neutron wall paired with a 4-unit T0 timing array in CSHINE, enabling high-statistics measurements of low-q nn correlation functions.',
+      'Position-sensitive plastic scintillator neutron wall paired with a 4-unit T0 timing array in CSHINE for measuring low-q nn correlation functions in intermediate-energy HICs.',
     references: [
       { labelZh: '查看 CSHINE 探测器介绍', labelEn: 'Explore CSHINE Spectrometer', url: '#/cshine' },
     ],
@@ -1018,16 +1018,16 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     id: 'paper-prl-2009-esym',
     category: 'paper',
     track: 'symmetry',
-    titleZh: 'PRL 2009 · 高密核物质对称能软化经典证据',
+    titleZh: 'PRL 2009 · 高密核物质对称能偏软的 π⁻/π⁺ 证据',
     titleEn: 'PRL 2009 · Soft Symmetry Energy at Suprasaturation',
     crownTagZh: '高密对称能 · PRL\'09',
     crownTagEn: 'Dense E_sym · PRL\'09',
-    shortZh: '肖志刚等经典里程碑 · π⁻/π⁺ 产额比约束高密对称能',
-    shortEn: 'Landmark Xiao et al. · Pion ratio probes dense E_sym',
+    shortZh: '利用 FOPI π⁻/π⁺ 产额比与输运模型约束高密对称能',
+    shortEn: 'Comparing FOPI π⁻/π⁺ ratios with transport models',
     summaryZh:
-      '肖志刚教授等利用 FOPI 重离子碰撞 π⁻/π⁺ 产额比数据与同位旋输运模型对比，首次提出超饱和密区核物质对称能偏软的经典物理证据，成为国际核对称能研究领域被广泛引用的里程碑工作。',
+      '肖志刚等将 FOPI 重离子碰撞 π⁻/π⁺ 产额比实验数据与同位旋输运模型计算对比，讨论了超饱和密区核物质对称能偏软的可能性。',
     summaryEn:
-      'Landmark study by Zhigang Xiao et al. comparing FOPI π⁻/π⁺ ratios with isospin transport simulations, presenting influential evidence for a soft nuclear symmetry energy at suprasaturation densities.',
+      'Compares FOPI π⁻/π⁺ ratio data with isospin transport simulations to discuss a soft nuclear symmetry energy at suprasaturation densities.',
     paperMeta: {
       journal: 'Phys. Rev. Lett. 102, 062502 (2009)',
       year: 2009,
@@ -1052,9 +1052,9 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     shortZh: 'HIRFL-CSR 大型外靶谱仪总体物理目标与探测器架构',
     shortEn: 'HIRFL-CSR external-target spectrometer blueprint',
     summaryZh:
-      '系统阐述依托兰州重离子加速器（HIRFL-CSR）建造低温高密核物质测量谱仪（CEE）的物理目标、二极磁体与 TPC/MWDC/TOF 总体概念设计，奠定国家重大科研仪器工程蓝图。',
+      '介绍依托兰州重离子加速器（HIRFL-CSR）建造低温高密核物质测量谱仪（CEE）的物理目标、二极磁体及 TPC/MWDC/TOF 总体概念设计。',
     summaryEn:
-      'Establishes the physics program and conceptual detector architecture (dipole magnet, TPC, forward MWDC, TOF) for the HIRFL-CSR External-target Experiment (CEE).',
+      'Presents the physics goals and conceptual detector design (dipole magnet, TPC, forward MWDC, TOF) for the HIRFL-CSR External-target Experiment (CEE).',
     paperMeta: {
       journal: 'Sci. China Phys. Mech. Astron. 60, 012021 (2017)',
       year: 2017,
@@ -1079,9 +1079,9 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     shortZh: '费米能区 CSHINE 谱仪一期总体设计、刻度与束流测试',
     shortEn: 'CSHINE Phase-I spectrometer design & performance',
     summaryZh:
-      '全面报告清华大学 ENPG 自主研制的费米能区紧凑型重离子实验谱仪（CSHINE）总体结构、硅条望远镜与裂变探测器性能及首轮束流实验结果，标志 CSHINE 平台正式建成投运。',
+      '报告清华大学 ENPG 研制的费米能区紧凑型重离子实验谱仪（CSHINE）一期结构设计、硅条望远镜与裂变探测器刻度及首轮束流测试结果。',
     summaryEn:
-      'Comprehensive report on the design, calibration, and first beam performance of Tsinghua ENPG’s Compact Spectrometer for Heavy Ion Experiments (CSHINE) in the Fermi-energy regime.',
+      'Reports the design, calibration, and first beam test results of Tsinghua ENPG’s Compact Spectrometer for Heavy Ion Experiments (CSHINE) in the Fermi-energy regime.',
     paperMeta: {
       journal: 'Nucl. Instrum. Meth. A 1011, 165592 (2021)',
       year: 2021,
@@ -1106,9 +1106,9 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     shortZh: '高多重度重离子事例双面硅微条去鬼点与径迹匹配',
     shortEn: 'Multi-hit de-ghosting & track matching in DSSD',
     summaryZh:
-      '针对重离子碰撞高多重度下双面硅条望远镜的信号匹配与“鬼点”歧义难题，建立高精度电荷关联径迹识别算法，显著提升多粒子关联测量的纯净度与效率。',
+      '针对重离子碰撞多命中条件下双面硅条望远镜的信号匹配与“鬼点”歧义问题，发展基于电荷关联的径迹识别算法，用于多粒子关联分析中的粒子重建。',
     summaryEn:
-      'Develops high-accuracy charge-correlation track recognition for multi-hit DSSD ΔE-E telescopes, resolving ghost-hit ambiguities for precision multi-particle femtoscopy.',
+      'Develops a charge-correlation track recognition algorithm for multi-hit DSSD ΔE-E telescopes to resolve ghost-hit ambiguities in multi-particle analysis.',
     paperMeta: {
       journal: 'Nucl. Instrum. Meth. A 1029, 166461 (2022)',
       year: 2022,
@@ -1182,14 +1182,14 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     track: 'src',
     titleZh: 'PLB 2024 · 重离子硬韧致辐射探测高动量尾',
     titleEn: 'PLB 2024 · Probing HMT via np Bremsstrahlung γ',
-    crownTagZh: '硬γ首测 HMT · PLB\'24',
+    crownTagZh: '硬γ测 HMT · PLB\'24',
     crownTagEn: 'Hard-γ HMT · PLB\'24',
-    shortZh: 'CSHINE 首次在低能重离子碰撞观测到 SRC 高动量尾信号',
-    shortEn: 'First CSHINE hard-γ observation of nucleon HMT',
+    shortZh: '在 25 MeV/u Kr+Sn 碰撞中通过硬韧致辐射 γ 探测高动量尾',
+    shortEn: 'Probing nucleon HMT via hard bremsstrahlung γ in Kr+Sn',
     summaryZh:
-      '在 25 MeV/u ⁸⁶Kr + ¹²⁴Sn 反应中测量高能 np 韧致辐射光子能谱并与 IBUU 输运模拟对比，独立提取原子核内核子高动量尾比例，开辟重离子电磁探测短程关联新路径。',
+      '在 25 MeV/u ⁸⁶Kr + ¹²⁴Sn 反应中测量高能 np 韧致辐射光子能谱并与 IBUU 输运模拟对比，提取原子核内核子高动量尾比例。',
     summaryEn:
-      'Measures hard np bremsstrahlung γ spectra in 25 MeV/u ⁸⁶Kr + ¹²⁴Sn and compares with IBUU transport simulations, extracting the nucleon high-momentum tail fraction.',
+      'Measures hard np bremsstrahlung γ spectra in 25 MeV/u ⁸⁶Kr + ¹²⁴Sn and compares with IBUU transport simulations to extract the nucleon high-momentum tail fraction.',
     paperMeta: {
       journal: 'Phys. Lett. B 850, 138514 (2024)',
       year: 2024,
@@ -1211,12 +1211,12 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     titleEn: 'PLB 2024 · RL Unfolding of Bremsstrahlung γ Spectra',
     crownTagZh: 'RL 重建 γ 谱 · PLB\'24',
     crownTagEn: 'RL γ Spectrum · PLB\'24',
-    shortZh: '去卷积消除探测器响应畸变 · 高精度还原硬光子谱',
+    shortZh: '利用去卷积扣除探测器响应，还原韧致辐射硬光子能谱',
     shortEn: 'Deconvolving CsI(Tl) response for hard-γ spectra',
     summaryZh:
-      '将 Richardson-Lucy 迭代反演算法引入高能韧致辐射光子能谱重建，有效扣除 CsI(Tl) 阵列能量漏失与响应矩阵畸变，大幅提升提取核子高动量尾比例的可靠性。',
+      '将 Richardson-Lucy 迭代反演算法用于高能韧致辐射光子能谱重建，扣除 CsI(Tl) 阵列能量漏失与响应矩阵影响，用于核子高动量尾分析。',
     summaryEn:
-      'Applies Richardson-Lucy deconvolution to unfold detector response distortions in CsI(Tl) hard bremsstrahlung γ spectra, improving HMT extraction fidelity.',
+      'Applies Richardson-Lucy deconvolution to unfold detector response effects in CsI(Tl) hard bremsstrahlung γ spectra for HMT analysis.',
     paperMeta: {
       journal: 'Phys. Lett. B 857, 139009 (2024)',
       year: 2024,
@@ -1322,9 +1322,9 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     shortZh: 'CSHINEroot 刻度、粒子鉴别与多粒子关联全流程软件',
     shortEn: 'End-to-end SSD calibration, PID & analysis framework',
     summaryZh:
-      '系统介绍 CSHINE 硅条望远镜的标准化数据分析框架，整合解码、刻度、多命中去鬼点、ΔE-E 粒子鉴别与关联分析全链路流程，大幅提升组内实验数据处理效率与可复现性。',
+      '介绍 CSHINE 硅条望远镜的数据分析框架，整合解码、刻度、多命中去鬼点、ΔE-E 粒子鉴别与关联分析流程，服务于组内实验数据处理。',
     summaryEn:
-      'Presents the standardized software framework for CSHINE silicon-strip detectors covering decoding, calibration, de-ghosting, ΔE-E PID, and correlation analysis.',
+      'Presents the data analysis software framework for CSHINE silicon-strip detectors covering decoding, calibration, de-ghosting, ΔE-E PID, and correlation analysis.',
     paperMeta: {
       journal: 'Nucl. Sci. Tech. 36, 132 (2025)',
       year: 2025,
@@ -1349,7 +1349,7 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     shortZh: 'CSHINE 裂变符合测量 · 揭示角动量与同位旋耦合效应',
     shortEn: 'CSHINE fission-coincidence probes isospin-spin coupling',
     summaryZh:
-      '利用 CSHINE 裂变探测器与硅条望远镜符合测量，在费米能区重离子反应中清晰观测到垂直裂变平面方向的丰中子轻粒子发射增强现象，揭示高角动量体系同位旋动力学特征。',
+      '利用 CSHINE 裂变探测器与硅条望远镜符合测量，在费米能区重离子反应中观测到垂直裂变平面方向的丰中子轻粒子发射增强现象，讨论高角动量体系的同位旋动力学特征。',
     summaryEn:
       'CSHINE fission-coincidence measurements observe enhanced emission of neutron-rich light particles out of the fission plane in Fermi-energy heavy-ion reactions.',
     paperMeta: {
@@ -1457,9 +1457,9 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     shortZh: '25 MeV/u Kr+Pb · CSHINE 提取 nn 强作用与中子发射动力学',
     shortEn: '25 MeV/u Kr+Pb · CSHINE nn interaction & dynamics',
     summaryZh:
-      '利用 CSHINE 大面积中子墙与 T0 阵列，在 25 MeV/u ⁸⁶Kr + ²⁰⁸Pb 反应中测得高精度中子-中子小动量关联函数，提取了中子-中子相互作用强度与中子发射的时空动力学特征。',
+      '利用 CSHINE 中子墙与 T0 阵列，在 25 MeV/u ⁸⁶Kr + ²⁰⁸Pb 反应中测量中子-中子小动量关联函数，提取了中子-中子相互作用强度与中子发射的时空动力学信息。',
     summaryEn:
-      'High-precision measurement of nn correlation functions in 25 MeV/u ⁸⁶Kr + ²⁰⁸Pb with CSHINE, extracting neutron-neutron interaction strength and spatiotemporal neutron emission dynamics.',
+      'Measures nn correlation functions in 25 MeV/u ⁸⁶Kr + ²⁰⁸Pb with CSHINE to extract neutron-neutron interaction strength and spatiotemporal neutron emission dynamics.',
     paperMeta: {
       journal: 'Phys. Rev. Lett. 134, 222301 (2025)',
       year: 2025,
@@ -1484,9 +1484,9 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     shortZh: 'CSHINE SSDT · 30 MeV/u Ar+Au p/d/t 关联揭示发射顺序',
     shortEn: 'CSHINE SSDT · 30 MeV/u Ar+Au p/d/t chronology',
     summaryZh:
-      '基于 CSHINE 硅条望远镜测量 30 MeV/u Ar + Au 反应中氢同位素（p、d、t）关联函数，清晰揭示了不同轻核发射时间顺序与发射源尺寸的演化规律。',
+      '基于 CSHINE 硅条望远镜测量 30 MeV/u Ar + Au 反应中氢同位素（p、d、t）关联函数，分析不同轻核的发射时间顺序与发射源尺寸特征。',
     summaryEn:
-      'CSHINE SSD telescope measurements of hydrogen isotope correlation functions in 30 MeV/u Ar + Au revealing emission chronology and source evolution.',
+      'CSHINE SSD telescope measurements of hydrogen isotope correlation functions in 30 MeV/u Ar + Au studying emission order and source sizes.',
     paperMeta: {
       journal: 'Phys. Lett. B 825, 136856 (2022)',
       year: 2022,
@@ -1511,9 +1511,9 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     shortZh: 'π⁺π⁺ 与 π⁻π⁻ 三维源半径对中子皮厚度的灵敏约束',
     shortEn: '3D π⁺π⁺ vs π⁻π⁻ source radii probe neutron skin',
     summaryZh:
-      '系统研究重离子碰撞中 π⁺π⁺ 与 π⁻π⁻ 三维关联函数提取的发射源半径差异，证明其对丰中子重核中子皮厚度与核物质对称能斜率具有显著灵敏度。',
+      '研究重离子碰撞中 π⁺π⁺ 与 π⁻π⁻ 三维关联函数提取的发射源半径差异，讨论其对丰中子重核中子皮厚度与核物质对称能斜率的敏感性。',
     summaryEn:
-      'Demonstrates that 3D source radii extracted from π⁺π⁺ and π⁻π⁻ femtoscopy in heavy-ion collisions sensitively probe neutron skin thickness and symmetry energy slope.',
+      'Studies the sensitivity of 3D source radii extracted from π⁺π⁺ and π⁻π⁻ femtoscopy in heavy-ion collisions to neutron skin thickness and symmetry energy slope.',
     paperMeta: {
       journal: 'Phys. Rev. C 113, 034904 (2026)',
       year: 2026,
@@ -1535,12 +1535,12 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     titleEn: 'PRC 2026 · Extended VPM for Spin-1/2 Correlations',
     crownTagZh: '扩展变相法 · PRC\'26',
     crownTagEn: 'Extended VPM · PRC\'26',
-    shortZh: '含非中心力与耦合道的高精度飞米关联理论框架',
+    shortZh: '含非中心力与耦合道的飞米关联数值求解框架',
     shortEn: 'Extended VPM with non-central & coupled channels',
     summaryZh:
-      '发展适用于自旋 1/2 粒子对（含非中心张量力与耦合道）的扩展变相法（VPM）数值求解框架，用于精确计算核子及强子间飞米关联函数。',
+      '发展适用于自旋 1/2 粒子对（含非中心张量力与耦合道）的扩展变相法（VPM）数值求解框架，用于计算核子及强子间飞米关联函数。',
     summaryEn:
-      'Develops an extended Variable Phase Method framework for spin-1/2 particle pairs including non-central forces and coupled channels for high-precision femtoscopy.',
+      'Develops an extended Variable Phase Method framework for spin-1/2 particle pairs including non-central forces and coupled channels for computing femtoscopic correlations.',
     paperMeta: {
       journal: 'Phys. Rev. C 114, 014003 (2026)',
       year: 2026,
@@ -1565,9 +1565,9 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     shortZh: 'Express Letter · 相对论重离子冻结源无参数反演',
     shortEn: 'Express Letter · Model-independent freeze-out imaging',
     summaryZh:
-      '将 Richardson-Lucy 反演成像应用于相对论重离子碰撞两粒子关联函数，实现冻结发射源分布的无参数高保真重建与强相互作用参数同步提取。',
+      '将 Richardson-Lucy 反演成像应用于相对论重离子碰撞两粒子关联函数，用于冻结发射源分布的无参数反演与强相互作用参数提取。',
     summaryEn:
-      'Applies Richardson-Lucy imaging to relativistic heavy-ion correlation functions to reconstruct freeze-out sources model-independently and extract strong interaction parameters.',
+      'Applies Richardson-Lucy imaging to relativistic heavy-ion correlation functions for model-independent freeze-out source imaging and strong interaction parameter extraction.',
     paperMeta: {
       journal: 'Chin. Phys. Lett. (Express) 42, 031401 (2025)',
       year: 2025,
@@ -1619,9 +1619,9 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     shortZh: '丰中子颈部轻核发射揭示次饱和对称能梯度',
     shortEn: 'Neck light-ion emission probes sub-saturation E_sym',
     summaryZh:
-      '通过实验测量半中心重离子碰撞中轻粒子产额与同位旋分布，清晰观测到丰中子物质向低密颈部迁移的同位旋漂移效应，为次饱和密区核对称能提供关键实验依据。',
+      '实验测量半中心重离子碰撞中轻粒子产额与同位旋分布，观测到丰中子物质向低密颈部迁移的同位旋漂移现象，为次饱和密区核对称能研究提供实验数据。',
     summaryEn:
-      'Experimental observation of neutron enrichment in the neck region of semi-peripheral HICs, providing direct evidence for isospin drift driven by sub-saturation symmetry energy.',
+      'Experimental observation of neutron enrichment in the neck region of semi-peripheral HICs, providing experimental evidence for isospin drift at sub-saturation density.',
     paperMeta: {
       journal: 'Phys. Rev. C 95, 041602(R) (2017)',
       year: 2017,
@@ -1670,10 +1670,10 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     titleEn: 'PRL 2021 · SπRIT Constraint on Symmetry Slope L',
     crownTagZh: 'SπRIT 对称能 L · PRL\'21',
     crownTagEn: 'SπRIT Slope L · PRL\'21',
-    shortZh: 'RIKEN ¹³²Sn+¹²⁴Sn 丰中子束 · π⁻/π⁺ 比高精度标定',
+    shortZh: 'RIKEN ¹³²Sn+¹²⁴Sn 丰中子束 · π⁻/π⁺ 谱比约束 L',
     shortEn: 'RIKEN ¹³²Sn+¹²⁴Sn · Charged pion ratio probes L',
     summaryZh:
-      'SπRIT 国际合作组利用 RIKEN 放射性束流测得 ¹³²Sn + ¹²⁴Sn 等体系的高精度 π⁻/π⁺ 谱比，与输运模型联合分析得出 42 < L < 117 MeV 的重要核对称能斜率约束。',
+      'SπRIT 国际合作组利用 RIKEN 放射性束流测量 ¹³²Sn + ¹²⁴Sn 等体系的 π⁻/π⁺ 谱比，结合输运模型给出 42 < L < 117 MeV 的核对称能斜率约束区间。',
     summaryEn:
       'SπRIT Collaboration measurement of charged pion spectral ratios in Sn+Sn collisions at RIKEN, constraining the symmetry energy slope to 42 < L < 117 MeV.',
     paperMeta: {
@@ -1693,16 +1693,16 @@ export const knowledgeNodes: KnowledgeNodeData[] = [
     id: 'paper-prr-2025-src',
     category: 'paper',
     track: 'src',
-    titleZh: 'PRR 2025 · 重离子韧致辐射精确测量短程关联',
-    titleEn: 'PRR 2025 · Precise SRC Measurement via Hard γ',
-    crownTagZh: '硬γ精测 SRC · PRR\'25',
+    titleZh: 'PRR 2025 · 重离子韧致辐射测量短程关联',
+    titleEn: 'PRR 2025 · SRC Measurement via Hard Bremsstrahlung γ',
+    crownTagZh: '硬γ测 SRC · PRR\'25',
     crownTagEn: 'Hard-γ SRC · PRR\'25',
-    shortZh: 'CSHINE HEGA · 高精度硬 γ 能谱标定核子高动量尾',
-    shortEn: 'CSHINE HEGA · Precision hard-γ SRC measurement',
+    shortZh: 'CSHINE HEGA · 低能重离子硬 γ 能谱提取核子高动量尾',
+    shortEn: 'CSHINE HEGA · Hard-γ SRC measurement in low-E HICs',
     summaryZh:
-      '利用 CSHINE 高能 γ 阵列在低能重离子碰撞中实现高统计硬韧致辐射光子能谱测量，高精度标定了原子核内短程关联（SRC）引起的高动量尾比例。',
+      '利用 CSHINE 高能 γ 阵列在低能重离子碰撞中测量硬韧致辐射光子能谱，提取原子核内短程关联（SRC）引起的高动量尾比例。',
     summaryEn:
-      'High-precision measurement of hard bremsstrahlung γ-ray emission in low-energy heavy-ion collisions with CSHINE HEGA, pinning down the nucleon SRC high-momentum tail.',
+      'Measures hard bremsstrahlung γ-ray emission in low-energy heavy-ion collisions with CSHINE HEGA to extract the nucleon SRC high-momentum tail fraction.',
     paperMeta: {
       journal: 'Phys. Rev. Research 7, 043174 (2025)',
       year: 2025,
@@ -2035,7 +2035,7 @@ export const knowledgeEdges: KnowledgeEdgeData[] = [
   { source: 'femtoscopy-cf', target: 'paper-prc-2026-pipi', weight: 0.95, relationZh: 'π⁺π⁺ 与 π⁻π⁻ 源半径差', relationEn: 'π⁺π⁺ vs π⁻π⁻ radius difference' },
   { source: 'riken-samurai', target: 'paper-prc-2026-pipi', weight: 0.86, relationZh: '面向丰中子束重离子碰撞实验', relationEn: 'Targets RI-beam HIC experiments' },
   { source: 'variable-phase-method', target: 'paper-prc-2026-vpm', weight: 0.98, relationZh: '非中心力变相法求解关联函数', relationEn: 'Non-central VPM correlation solver' },
-  { source: 'rl-source-imaging', target: 'paper-cpl-2025-rl', weight: 0.97, relationZh: 'RL 反演算法高保真重建发射源', relationEn: 'RL deconvolution of nuclear source' },
+  { source: 'rl-source-imaging', target: 'paper-cpl-2025-rl', weight: 0.97, relationZh: 'RL 反演算法重建发射源', relationEn: 'RL deconvolution of nuclear source' },
   { source: 'rhic-star', target: 'paper-prl-2026-star', weight: 0.97, relationZh: 'STAR 首测 d-Λ 关联约束超核力', relationEn: 'STAR first d-Λ hypernuclear FSI' },
   { source: 'isospin-drift-ratio', target: 'paper-prc-2017-drift', weight: 0.96, relationZh: '实验观测丰中子颈部同位旋漂移', relationEn: 'Observes neck isospin drift' },
   { source: 'cshine-ssdt', target: 'paper-prc-2023-pingpong', weight: 0.95, relationZh: 'CSHINE 测得同位旋分辨轻核产额', relationEn: 'CSHINE isospin-resolved yields' },
@@ -2057,8 +2057,8 @@ export const knowledgeEdges: KnowledgeEdgeData[] = [
   { source: 'fpga-trigger-daq', target: 'cshine-ssdt', weight: 0.90, relationZh: '支撑高计数率多子系统采集', relationEn: 'Drives high-rate multi-detector DAQ' },
   { source: 'fpga-trigger-daq', target: 'cee-spectrometer', weight: 0.90, relationZh: '大型外靶谱仪全局硬件触发', relationEn: 'Global hardware trigger for CEE' },
 
-  { source: 'symmetry-energy', target: 'paper-prl-2009-esym', weight: 0.98, relationZh: '超饱和密区对称能软化里程碑', relationEn: 'Landmark soft dense E_sym evidence' },
-  { source: 'isospin-drift-ratio', target: 'paper-prl-2009-esym', weight: 0.96, relationZh: 'FOPI π⁻/π⁺ 产额比经典标定', relationEn: 'FOPI π⁻/π⁺ ratio constraint' },
+  { source: 'symmetry-energy', target: 'paper-prl-2009-esym', weight: 0.98, relationZh: '讨论超饱和密区对称能偏软', relationEn: 'Soft dense E_sym discussion' },
+  { source: 'isospin-drift-ratio', target: 'paper-prl-2009-esym', weight: 0.96, relationZh: 'FOPI π⁻/π⁺ 产额比对照分析', relationEn: 'FOPI π⁻/π⁺ ratio analysis' },
   { source: 'cee-spectrometer', target: 'paper-scpma-2017-cee', weight: 0.97, relationZh: 'CEE 谱仪总体概念设计与蓝图', relationEn: 'CEE overall conceptual blueprint' },
   { source: 'cshine-ssdt', target: 'paper-nima-2021-cshine', weight: 0.98, relationZh: 'CSHINE 一期谱仪建成与束流测试', relationEn: 'CSHINE Phase-I construction paper' },
   { source: 'cshine-ssdt', target: 'paper-nima-2022-track', weight: 0.96, relationZh: '双面硅微条高多重度径迹识别', relationEn: 'DSSD multi-hit track recognition' },
@@ -2066,7 +2066,7 @@ export const knowledgeEdges: KnowledgeEdgeData[] = [
   { source: 'nuclear-fission-dynamics', target: 'paper-nst-2022-fission', weight: 0.97, relationZh: 'CSHINE PPAC 裂变事例与平面重建', relationEn: 'CSHINE PPAC fission reconstruction' },
   { source: 'cshine-ssdt', target: 'paper-nst-2022-fission', weight: 0.88, relationZh: '与硅条望远镜联测裂变符合事例', relationEn: 'Coincidence with SSD telescopes' },
   { source: 'fpga-trigger-daq', target: 'paper-nst-2022-fpga', weight: 0.98, relationZh: 'CSHINE FPGA 硬件触发架构实现', relationEn: 'CSHINE FPGA trigger implementation' },
-  { source: 'cshine-hega', target: 'paper-plb-2024-hmt', weight: 0.96, relationZh: 'CSHINE 首次测得硬 γ 高动量尾', relationEn: 'First CSHINE hard-γ HMT signal' },
+  { source: 'cshine-hega', target: 'paper-plb-2024-hmt', weight: 0.96, relationZh: 'CSHINE 测得硬 γ 高动量尾信号', relationEn: 'CSHINE hard-γ HMT measurement' },
   { source: 'np-bremsstrahlung', target: 'paper-plb-2024-hmt', weight: 0.96, relationZh: '25 MeV/u Kr+Sn 韧致辐射谱分析', relationEn: '25 MeV/u Kr+Sn bremsstrahlung analysis' },
   { source: 'rl-source-imaging', target: 'paper-plb-2024-rlgamma', weight: 0.96, relationZh: 'RL 迭代去卷积重建硬光子能谱', relationEn: 'RL unfolding of hard-γ spectrum' },
   { source: 'cshine-hega', target: 'paper-plb-2024-rlgamma', weight: 0.94, relationZh: '扣除 CsI(Tl) 阵列响应矩阵畸变', relationEn: 'Corrects CsI(Tl) response matrix' },

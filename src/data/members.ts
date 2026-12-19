@@ -273,8 +273,8 @@ export const membersData: Member[] = [
     focusEn: 'CSHINE: data analysis; SAMURAI: data analysis (HBT correlation functions & isospin dynamics, PRC Letter 2023 / PLB 2022)',
     tags: ['CSHINE', 'SAMURAI', 'Femtoscopy'],
     projects: ['CSHINE', 'SAMURAI'],
-    currentPositionZh: '北京师范大学副教授',
-    currentPositionEn: 'Associate Professor, Beijing Normal University (BNU)',
+    currentPositionZh: '北京航空航天大学副教授',
+    currentPositionEn: 'Associate Professor, Beihang University',
     accentColor: 'from-amber-500 to-orange-600',
   },
   {
