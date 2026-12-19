@@ -1,0 +1,90 @@
+#shell.offscreen *,
+#shell.offscreen *::before,
+#shell.offscreen *::after {
+  animation-play-state: paused !important;
+}
+#shell .info a {
+  color: var(--water);
+}
+#shell .info a:hover {
+  text-decoration: underline;
+}
+#shell #bar button:focus-visible,
+#shell button:focus-visible {
+  outline: 2px solid var(--water);
+  outline-offset: 1px;
+}
+#shell.immersive #card.readout {
+  max-height: 100%;
+}
+#shell #card .geo-stack {
+  flex: 1 1 42%;
+}
+#shell #card .geo-name {
+  flex: 0 1 auto;
+  max-width: 62%;
+}
+#shell #card .geo-name .name {
+  font-size: 18px;
+  line-height: 1.25;
+}
+#shell #card .geo-name .name.long-id {
+  font-size: 15px;
+}
+#shell #card .geo-name .name:not(.long-id) {
+  white-space: nowrap;
+}
+#shell #card .geo-name .site-globe {
+  width: 20px;
+}
+#shell.immersive #card .geo-site {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@container (max-width: 760px) {
+  #shell.b.immersive {
+    padding: 0 8px 6px;
+  }
+  #shell.immersive main {
+    flex-direction: column;
+    gap: 0;
+  }
+  #shell.immersive:not(.folded) .mapcol {
+    flex: 0 0 42%;
+    min-height: 0;
+    width: 100%;
+  }
+  #shell.immersive #card.readout:not([hidden]) {
+    width: 100%;
+    min-height: 0;
+    flex: 1;
+    max-height: none;
+    height: auto;
+  }
+  #shell.immersive #card .bulletin {
+    display: none;
+  }
+  #shell.immersive #bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 0;
+  }
+  #bar .actions,
+  #bar .filters {
+    justify-content: center;
+    max-width: 100%;
+  }
+  #bar .filters select {
+    font-size: 12px;
+    max-width: 24cqw;
+  }
+  #shell.immersive #bar .actions {
+    gap: 2px;
+  }
+  #shell.immersive #bar .group button {
+    width: 8cqw;
+    max-width: 34px;
+    padding: 2px;
+  }
+}

@@ -1,4 +1,6 @@
 import React from 'react';
+import { LazyMount } from '../components/LazyMount';
+import { NeutrinoObservatory } from '../components/observatory/NeutrinoObservatory';
 import { Compass, FileText, ExternalLink } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { publicationsData } from '../data/publications';
@@ -14,6 +16,16 @@ export const NeutrinoPage: React.FC = () => {
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           {t('大气与海洋中微子探测研究', 'Atmospheric & Deep-Sea Neutrino Detection')}
         </h1>
+      </div>
+
+      <LazyMount minHeight="660px">
+        <NeutrinoObservatory />
+      </LazyMount>
+
+      <div className="space-y-3">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          {t('课题组研究', 'Our Research')}
+        </h2>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-3xl">
           {t(
             '课题组围绕大气中微子与海洋中微子开展模拟与重建研究：利用深海天然水体作为切伦科夫介质，结合海铃计划（TRIDENT）构型探索大气中微子振荡参数测量、图神经网络事件重建及太阳/深海中微子方向性探测。',
@@ -23,7 +35,9 @@ export const NeutrinoPage: React.FC = () => {
       </div>
 
       {/* Interactive Cherenkov Animation */}
-      <NeutrinoCherenkovCanvas />
+      <LazyMount>
+        <NeutrinoCherenkovCanvas />
+      </LazyMount>
 
       {/* Concept Overview + TRIDENT Visual */}
       <div className="rounded-2xl glass-panel overflow-hidden">

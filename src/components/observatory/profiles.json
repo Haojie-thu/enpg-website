@@ -1,0 +1,925 @@
+{
+  "amore": {
+    "goals": [
+      "用毫开尔文温区的钼酸盐闪烁晶体寻找钼-100无中微子双β衰变",
+      "将有效马约拉纳质量灵敏度推进到覆盖倒质量排序区间"
+    ],
+    "source": "https://amore.ibs.re.kr/",
+    "web": "https://amore.ibs.re.kr/",
+    "news": []
+  },
+  "annie": {
+    "goals": [
+      "测量中微子与原子核相互作用产生的出射中子数",
+      "验证快光探测器和掺钆水切伦科夫技术，发展下一代中微子探测器"
+    ],
+    "source": "https://annie.fnal.gov/anniephysics/",
+    "web": "https://annie.fnal.gov/",
+    "news": []
+  },
+  "ara": {
+    "goals": [
+      "利用南极冰中的射电信号搜寻10¹⁷ eV以上的宇生中微子",
+      "为IceCube-Gen2的射电探测器验证技术"
+    ],
+    "source": "https://wipac.wisc.edu/science/projects/ara/",
+    "web": "https://wipac.wisc.edu/science/projects/ara/",
+    "news": [
+      {
+        "published": "2026-11-20",
+        "title": "ARA首次用全阵列数据限制超高能中微子通量",
+        "url": "https://wipac.wisc.edu/first-search-for-ultra-high-energy-neutrinos-with-the-askaryan-radio-array/"
+      }
+    ]
+  },
+  "baikal-gvd": {
+    "goals": [
+      "建设和发展吉吨级贝加尔湖深水中微子望远镜",
+      "开展多信使天文学，寻找超高能中微子的天体源",
+      "寻找暗物质湮灭产生的中微子"
+    ],
+    "source": "https://dlnp.jinr.ru/en/projects/1186/",
+    "web": "https://baikal-gvd.jinr.ru/en/",
+    "news": [
+      {
+        "published": "2026-12-02",
+        "title": "Baikal-GVD报告首批局部天体源搜寻分析结果",
+        "url": "https://www.jinr.ru/posts/jinr-hosting-baikal-gvd-collaboration-meeting/"
+      },
+      {
+        "published": "2026-04-30",
+        "title": "贝加尔湖望远镜单季新增756个光学模块",
+        "url": "https://www.jinr.ru/posts/record-756-optical-modules-in-one-season-discussing-results-of-2026-baikal-expedition/"
+      }
+    ]
+  },
+  "baksan-observatory": {
+    "goals": [
+      "提供地下低本底实验室和地面阵列，支持基础与应用物理研究",
+      "观测太阳和恒星中微子，用人工源研究中微子性质",
+      "支持高能宇宙线和伽马天文学研究"
+    ],
+    "source": "https://www.inr.ru/eng/ebno.html",
+    "web": "https://www.inr.ru/",
+    "news": [
+      {
+        "published": "2026-05-26",
+        "title": "巴克桑低本底装置首次观测到锆-96单β衰变",
+        "url": "https://www.jinr.ru/posts/uchenye-oiyai-zafiksirovali-samyy-redkiy-v-prirode-beta-raspad-tsirkoniya-96/"
+      }
+    ]
+  },
+  "baksan-scintillation-telescope": {
+    "goals": [
+      "长期监测银河系恒星坍缩产生的中微子暴",
+      "测量大气中微子产生的缪子通量并约束中微子振荡",
+      "搜寻局部天体源发出的高能中微子"
+    ],
+    "source": "https://www.inr.ru/rus/bno/lbpst.html",
+    "web": "https://www.inr.ru/rus/bno/lbpst.html",
+    "news": []
+  },
+  "bnb": {
+    "goals": [
+      "为费米实验室短基线中微子计划提供束流，支持SBND、ANNIE及此前的MicroBooNE"
+    ],
+    "source": "https://ad.fnal.gov/ebd/",
+    "web": "https://sbn.fnal.gov/",
+    "news": [
+      {
+        "published": "2026-10-30",
+        "title": "BNB束流支持的SBND发布首批中微子结果",
+        "url": "https://news.fnal.gov/2026/10/the-sbnd-collaboration-releases-first-neutrino-results/"
+      }
+    ]
+  },
+  "boulby": {
+    "goals": [
+      "提供超低本底深地环境，支持暗物质研究、中微子探测器研发和高灵敏度材料筛查",
+      "支持地球与环境科学、天体生物学及量子技术研究"
+    ],
+    "source": "https://www.boulby.stfc.ac.uk/",
+    "web": "https://www.boulby.stfc.ac.uk/",
+    "news": [
+      {
+        "published": "2026-12-03",
+        "title": "Boulby与蒂斯谷签署设施发展和人才培养备忘录",
+        "url": "https://teesvalley-ca.gov.uk/news/tvca-backs-boulby-labs-as-agreement-signed-to-join-forces-on-growth-and-skills/"
+      }
+    ]
+  },
+  "candles": {
+    "goals": [
+      "用氟化钙闪烁体探测器寻找钙-48无中微子双β衰变"
+    ],
+    "source": "https://www.rcnp.osaka-u.ac.jp/candles/index.html?InputContents=Index&Lang=EN",
+    "web": "https://www.rcnp.osaka-u.ac.jp/candles/index.html?InputContents=Index&Lang=EN",
+    "news": []
+  },
+  "canfranc": {
+    "goals": [
+      "利用岩层屏蔽提供低本底实验空间，支持中微子和暗物质稀有过程研究",
+      "提供洁净室、工场和低辐射环境下的生物实验平台"
+    ],
+    "source": "https://lsc-canfranc.es/en/description/",
+    "web": "https://lsc-canfranc.es/",
+    "news": [
+      {
+        "published": "2026-09-25",
+        "title": "Canfranc参与研制的Hyper-K水槽顶部部件完成制造",
+        "url": "https://lsc-canfranc.es/en/from-canfranc-to-japan-the-journey-of-hyper-kamiokande-components-begins/"
+      },
+      {
+        "published": "2026-05-29",
+        "title": "Canfranc的JASC项目迎来第二台GeRysy探测器",
+        "url": "https://lsc-canfranc.es/en/arrival-of-the-second-gerysy-detector-for-the-jasc-lsc-project/"
+      }
+    ]
+  },
+  "cjpl": {
+    "goals": [
+      "提供低宇宙线和低辐射本底环境，支持暗物质与中微子实验",
+      "支持岩体力学、地球结构演化和低放射性材料检测"
+    ],
+    "source": "https://cjpl.tsinghua.edu.cn/column/sysyg_sysgs",
+    "web": "https://cjpl.tsinghua.edu.cn/",
+    "news": [
+      {
+        "published": "2026-11-26",
+        "title": "锦屏中微子团队实现千米级山体缪子成像",
+        "url": "https://hep.tsinghua.edu.cn/news/20261126.html"
+      },
+      {
+        "published": "2026-11-10",
+        "title": "锦屏测量地下高能缪子通量研究广延大气簇射",
+        "url": "https://hep.tsinghua.edu.cn/news/20261110.html"
+      }
+    ]
+  },
+  "coherent": {
+    "goals": [
+      "利用橡树岭散裂中子源的中微子测量相干弹性中微子–原子核散射",
+      "分阶段部署多种探测器，用精密散射数据检验标准模型并研究核结构"
+    ],
+    "source": "https://coherent.ornl.gov/",
+    "web": "https://sites.duke.edu/coherent/",
+    "news": []
+  },
+  "connie": {
+    "goals": [
+      "用硅Skipper-CCD研究反应堆反中微子的相干弹性核散射",
+      "搜寻轻媒介粒子等超越标准模型的新物理",
+      "发展低能阈值的Skipper-CCD测量技术"
+    ],
+    "source": "https://lape.if.ufrj.br/?page_id=1115",
+    "web": "https://lape.if.ufrj.br/?page_id=1115",
+    "news": []
+  },
+  "cupid": {
+    "goals": [
+      "用富集钼-100的钼酸锂低温闪烁晶体寻找无中微子双β衰变",
+      "在极低本底下提高稀有衰变搜索灵敏度"
+    ],
+    "source": "https://cupidexperiment.org/",
+    "web": "https://cupidexperiment.org/",
+    "news": [
+      {
+        "published": "2026-11-27",
+        "title": "CUPID开始制备晶体并筹备低温系统改造",
+        "url": "https://jornal.usp.br/uspnews/physics-experiment-seeks-to-uncover-the-origin-of-the-matter-that-makes-up-the-universe/"
+      }
+    ]
+  },
+  "danss": {
+    "goals": [
+      "检验短基线反应堆反中微子是否振荡成惰性中微子",
+      "长期测量反中微子通量以监测反应堆运行"
+    ],
+    "source": "https://dlnp.jinr.ru/en/projects/1211/",
+    "web": "https://dlnp.jinr.ru/en/projects/1211/",
+    "news": [
+      {
+        "published": "2026-10-09",
+        "title": "DANSS一期数据分析收尾，升级版开始筹备组装",
+        "url": "https://dlnp.jinr.ru/en/news/3901"
+      }
+    ]
+  },
+  "dune": {
+    "goals": [
+      "比较中微子与反中微子的振荡，寻找轻子CP破坏的证据",
+      "观测超新星中微子，研究中子星或黑洞的形成",
+      "寻找质子衰变，检验大统一理论"
+    ],
+    "source": "https://lbnf-dune.fnal.gov/about/science-goals/",
+    "web": "https://www.dunescience.org/",
+    "news": [
+      {
+        "published": "2026-11-10",
+        "title": "DUNE远端探测器低温容器钢结构开始组装",
+        "url": "https://news.fnal.gov/2026/11/construction-begins-on-massive-underground-neutrino-experiment-designed-to-unlock-the-secrets-of-the-universe/"
+      }
+    ]
+  },
+  "essnusb": {
+    "goals": [
+      "设计利用欧洲散裂源质子束的高强度中微子束",
+      "在第二振荡极大值精密测量轻子CP破坏，研究宇宙正反物质不对称"
+    ],
+    "source": "https://essnusb.eu/about-us-2/",
+    "web": "https://essnusb.eu/",
+    "news": []
+  },
+  "faser": {
+    "goals": [
+      "探测LHC碰撞产生的前向高能中微子",
+      "用专用子探测器记录中微子相互作用，探索此前未测的能区"
+    ],
+    "source": "https://faser.web.cern.ch/about-the-experiment/",
+    "web": "https://faser.web.cern.ch/",
+    "news": [
+      {
+        "published": "2026-12-14",
+        "title": "CERN批准FASER在LHC第四轮运行的中微子升级",
+        "url": "https://www.pi.uni-bonn.de/en/news/neutrinos-from-the-lhc-cern-approves-faser-upgrade-for-run-4"
+      },
+      {
+        "published": "2026-03-25",
+        "title": "FASERν用核乳胶记录TeV级中微子相互作用",
+        "url": "https://faser.web.cern.ch/briefing-20260325/"
+      }
+    ]
+  },
+  "grand": {
+    "goals": [
+      "建造大规模射电阵列，开展10¹⁷ eV以上的中微子天文学",
+      "探测超高能宇宙射线和光子"
+    ],
+    "source": "https://grand.cnrs.fr/overview/",
+    "web": "https://grand.cnrs.fr/",
+    "news": [
+      {
+        "published": "2026-10-15",
+        "title": "敦煌GRANDProto300扩建部署65个探测单元的机械结构",
+        "url": "https://grand.cnrs.fr/fr/grandproto300-prend-de-lampleur/"
+      },
+      {
+        "published": "2026-10-14",
+        "title": "GRAND选出布斯塔曼特和张毅为联合发言人",
+        "url": "https://grand.cnrs.fr/zh/%e6%af%9b%e9%87%8c%e8%a5%bf%e5%a5%a5%c2%b7%e5%b8%83%e6%96%af%e5%a1%94%e6%9b%bc%e7%89%b9%e5%92%8c%e5%bc%a0%e6%af%85%e6%88%90%e4%b8%bagrand%e7%9a%84%e6%96%b0%e4%bb%bb%e8%81%94%e5%90%88%e5%8f%91%e8%a8%80/"
+      }
+    ]
+  },
+  "halo": {
+    "goals": [
+      "用铅靶和氦中子探测器捕捉附近超新星的中微子暴",
+      "参与超新星早期预警系统SNEWS"
+    ],
+    "source": "https://www.snolab.ca/experiment/halo/",
+    "web": "https://www.snolab.ca/experiment/halo/",
+    "news": [
+      {
+        "published": "2026-06-04",
+        "title": "HALO探测器的运行编号达到10,000",
+        "url": "https://www.snolab.ca/news/halo-odometer-rolls-over-to-run-10000/"
+      }
+    ]
+  },
+  "hunt": {
+    "goals": [
+      "研制大型水下中微子望远镜，探测银河系内外的高能中微子点源",
+      "用高能中微子追踪宇宙线加速机制和天体起源"
+    ],
+    "source": "https://ihep.cas.cn/astro/en/research/sf/ucp/202510/t20251011_7986821.html",
+    "web": "https://ihep.cas.cn/astro/en/research/sf/ucp/202510/t20251011_7986821.html",
+    "news": [
+      {
+        "published": "2026-11-06",
+        "title": "Baikal-HUNT启动中方光学模块标定",
+        "url": "https://mephi.ru/press/news/26737"
+      }
+    ]
+  },
+  "hyper-kamiokande": {
+    "goals": [
+      "精密研究中微子振荡和轻子CP破坏",
+      "观测太阳及超新星中微子",
+      "寻找质子衰变，检验大统一理论"
+    ],
+    "source": "https://www-sk.icrr.u-tokyo.ac.jp/en/hk/about/research/",
+    "web": "https://www.hyperk.org/",
+    "news": [
+      {
+        "published": "2026-09-25",
+        "title": "Hyper-K水槽顶部穹顶和钢制锥形部件完成制造",
+        "url": "https://lsc-canfranc.es/en/from-canfranc-to-japan-the-journey-of-hyper-kamiokande-components-begins/"
+      },
+      {
+        "published": "2026-08-04",
+        "title": "Hyper-K探测器圆筒形水槽内衬施工完成",
+        "url": "https://www-sk.icrr.u-tokyo.ac.jp/news/detail/2474/"
+      }
+    ]
+  },
+  "icarus": {
+    "goals": [
+      "寻找短基线振荡中惰性中微子的迹象",
+      "研究中微子与物质的相互作用",
+      "为 DUNE 等大型液氩探测器积累技术经验"
+    ],
+    "source": "https://icarus.fnal.gov/",
+    "web": "https://icarus.fnal.gov/",
+    "news": []
+  },
+  "icecube": {
+    "goals": [
+      "探测高能宇宙中微子并寻找其天体来源",
+      "开展中微子与其他信使的联合观测",
+      "精密测量中微子性质并搜寻暗物质"
+    ],
+    "source": "https://icecube.wisc.edu/science/",
+    "web": "https://icecube.wisc.edu/",
+    "news": [
+      {
+        "published": "2026-12-09",
+        "title": "IceCube 搜索引力波与低能中微子的共同来源",
+        "url": "https://icecube.wisc.edu/news/research/2026/12/search-for-sources-of-gravitational-waves-and-lower-energy-neutrinos/"
+      },
+      {
+        "published": "2026-10-06",
+        "title": "IceCube 首席研究员弗朗西斯·哈尔岑获诺贝尔物理学奖",
+        "url": "https://icecube.wisc.edu/news/awards/2026/10/francis-halzen-icecube-principal-investigator-wins-2026-physics-nobel-prize/"
+      }
+    ]
+  },
+  "icecube-gen2": {
+    "goals": [
+      "在更高能区探测宇宙中微子并追踪其源头",
+      "提高瞬变源告警能力，推动多信使联合观测",
+      "研究跨宇宙距离的高能中微子振荡"
+    ],
+    "source": "https://www.icecube-gen2.de/forschung/forschungsfragen/index_ger.html",
+    "web": "https://www.icecube-gen2.de/",
+    "news": [
+      {
+        "published": "2026-12-15",
+        "title": "美国国家科学基金会资助 IceCube-Gen2 设计与研发",
+        "url": "https://icecube.wisc.edu/news/awards/2026/12/the-u-s-national-science-foundation-award-propels-the-next-generation-of-icecube/"
+      }
+    ]
+  },
+  "ino-ical": {
+    "goals": [
+      "利用大气中微子判定中微子质量顺序",
+      "用磁化铁量能器精确测量大气中微子振荡参数"
+    ],
+    "source": "https://www.ino.tifr.res.in/ino/Talks/2015/BSA-INO-AIP2015-UWM-5May2015.pdf",
+    "web": "https://www.ino.tifr.res.in/ino/",
+    "news": []
+  },
+  "j-parc-beam": {
+    "goals": [
+      "为通往神冈的长基线振荡实验产生高强度中微子束",
+      "监测束流方向和强度，测量初始能谱及本征电子中微子污染"
+    ],
+    "source": "https://www.j-parc.jp/Neutrino/en/nu-facility.html",
+    "web": "https://j-parc.jp/",
+    "news": [
+      {
+        "published": "2026-11-05",
+        "title": "J-PARC 为 1.3 兆瓦束流升级安装新靶",
+        "url": "https://www.j-parc.jp/c/en/topics/2026/11/05001915.html"
+      }
+    ]
+  },
+  "jinping-neutrino-experiment": {
+    "goals": [
+      "利用锦屏地下低本底环境研究太阳中微子",
+      "寻找超新星遗迹及爆发中微子",
+      "研究地球中微子和大气中微子"
+    ],
+    "source": "https://jinping.hep.tsinghua.edu.cn/",
+    "web": "https://jinping.hep.tsinghua.edu.cn/",
+    "news": [
+      {
+        "published": "2026-11-26",
+        "title": "锦屏中微子实验团队用高能缪子为千米深山体成像",
+        "url": "https://hep.tsinghua.edu.cn/news/20261126.html"
+      },
+      {
+        "published": "2026-11-10",
+        "title": "锦屏实验原型测量地下缪子通量，约束大气簇射模型",
+        "url": "https://hep.tsinghua.edu.cn/news/20261110.html"
+      }
+    ]
+  },
+  "jsns2": {
+    "goals": [
+      "利用 J-PARC 散裂中子源产生的中微子寻找惰性中微子"
+    ],
+    "source": "https://www-neutrino.kek.jp/en/project/jsns2/",
+    "web": "https://www-neutrino.kek.jp/en/project/jsns2/",
+    "news": [
+      {
+        "published": "2026-11-05",
+        "title": "JSNS²-II 调试远探测器，筹备近远端联合取数",
+        "url": "https://j-parc.jp/c/en/topics/2026/11/05001915.html"
+      }
+    ]
+  },
+  "juno": {
+    "goals": [
+      "用反应堆反中微子测定中微子质量顺序",
+      "精确测量中微子混合参数",
+      "研究超新星、太阳、大气和地球中微子"
+    ],
+    "source": "https://www.ihep.cas.cn/dkxzz/juno/",
+    "web": "http://juno.ihep.cas.cn/",
+    "news": [
+      {
+        "published": "2026-11-23",
+        "title": "JUNO 中心探测器结构获世界结构大奖最高奖",
+        "url": "https://www.ihep.cas.cn/xwdt2022/rd/202611/t20261123_8312963.html",
+        "event": "t20261123_8312963"
+      },
+      {
+        "published": "2026-06-23",
+        "title": "JUNO 报告中微子质量顺序倾向正序的迹象",
+        "url": "https://ihep.cas.cn/dkxzz/juno/JUNO_dongtai/202606/t20260625_8233590.html"
+      }
+    ]
+  },
+  "kamioka": {
+    "goals": [
+      "为超级神冈、顶级神冈等中微子观测项目提供地下研究平台",
+      "支持跨校合作和暗物质直接探测"
+    ],
+    "source": "https://www-sk.icrr.u-tokyo.ac.jp/en/",
+    "web": "https://www-sk.icrr.u-tokyo.ac.jp/en/",
+    "news": [
+      {
+        "published": "2026-08-04",
+        "title": "顶级神冈完成探测器水箱内衬施工",
+        "url": "https://www-sk.icrr.u-tokyo.ac.jp/en/news/detail/1301"
+      },
+      {
+        "published": "2026-06-26",
+        "title": "超级神冈报告弥散超新星中微子本底的初步迹象",
+        "url": "https://www-sk.icrr.u-tokyo.ac.jp/en/news/detail/1258"
+      }
+    ]
+  },
+  "orca": {
+    "goals": [
+      "利用大气中微子研究振荡",
+      "利用中微子穿过地球时的物质效应判定质量顺序"
+    ],
+    "source": "https://www.km3net.org/research/physics/particle-physics-with-orca/",
+    "web": "https://www.km3net.org/research/detector/arca-and-orca-detector/",
+    "news": [
+      {
+        "published": "2026-10-09",
+        "title": "ORCA 扩建至 44 条探测单元",
+        "url": "https://www.km3net.org/two-more-successes-in-the-construction-of-arca-and-orca/"
+      }
+    ]
+  },
+  "arca": {
+    "goals": [
+      "探测极高能宇宙中微子并寻找其天体来源",
+      "测量宇宙中微子的能谱和味组成"
+    ],
+    "source": "https://www.km3net.org/research/physics/astronomy-with-arca/",
+    "web": "https://www.km3net.org/research/detector/arca-and-orca-detector/",
+    "news": [
+      {
+        "published": "2026-11-20",
+        "title": "ARCA 用两年数据搜索全天及银脊弥散中微子辐射",
+        "url": "https://www.km3net.org/all-sky-and-galactic-ridge-neutrino-emission/"
+      },
+      {
+        "published": "2026-10-09",
+        "title": "ARCA 安装第三座海底电缆终端框架",
+        "url": "https://www.km3net.org/two-more-successes-in-the-construction-of-arca-and-orca/"
+      }
+    ]
+  },
+  "lbnf": {
+    "goals": [
+      "为 DUNE 建设长基线高强度中微子束",
+      "为 DUNE 近端和远端探测器建设实验设施，包括远端地下洞室和低温系统"
+    ],
+    "source": "https://lbnf-dune.fnal.gov/",
+    "web": "https://lbnf-dune.fnal.gov/",
+    "news": [
+      {
+        "published": "2026-12-13",
+        "title": "费米实验室确认 LBNF 首台聚焦磁喇叭已完成制造与测试",
+        "url": "https://news.fnal.gov/2026/12/fermilabs-2026-building-toward-big-discoveries-and-leading-innovation/"
+      },
+      {
+        "published": "2026-11-10",
+        "title": "LBNF 远端地下开始组装 DUNE 低温容器钢结构",
+        "url": "https://news.fnal.gov/2026/11/construction-begins-on-massive-underground-neutrino-experiment-designed-to-unlock-the-secrets-of-the-universe/"
+      }
+    ]
+  },
+  "legend": {
+    "goals": [
+      "以富集锗-76 寻找无中微子双贝塔衰变",
+      "检验轻子数是否破坏、中微子是否是自身的反粒子",
+      "分阶段提高探测灵敏度，目标半衰期超过 10²⁸ 年"
+    ],
+    "source": "https://legend-exp.org/",
+    "web": "https://legend-exp.org/",
+    "news": []
+  },
+  "lngs": {
+    "goals": [
+      "为国际中微子与天体粒子实验提供深地研究设施",
+      "支持暗物质搜索、核天体物理及跨学科实验"
+    ],
+    "source": "https://www.lngs.infn.it/en/lngs-overview/",
+    "web": "https://www.lngs.infn.it/",
+    "news": [
+      {
+        "published": "2026-12-04",
+        "title": "格兰萨索国家实验室启用高性能计算中心",
+        "url": "https://www.lngs.infn.it/it/news/inaugurazione-hpc-04-12-26/"
+      },
+      {
+        "published": "2026-10-05",
+        "title": "CUORE 达到 3 吨·年曝光量，完成实验计划",
+        "url": "https://www.lngs.infn.it/en/news/cuore-end-ott-26/"
+      }
+    ]
+  },
+  "lvd": {
+    "goals": [
+      "监测银河系核心坍缩超新星的中微子暴",
+      "通过 SNEWS 向天文界提供超新星预警"
+    ],
+    "source": "https://www.lngs.infn.it/en/lvd/",
+    "web": "https://www.lngs.infn.it/en/lvd/",
+    "news": []
+  },
+  "modane": {
+    "goals": [
+      "提供低放射性深地环境，支持中微子性质和暗物质直接探测",
+      "用伽马谱仪筛选超低放射性材料，服务低本底实验"
+    ],
+    "source": "https://lsm.in2p3.fr/",
+    "web": "https://lsm.in2p3.fr/",
+    "news": []
+  },
+  "na61-shine": {
+    "goals": [
+      "测量强子产生，为长基线振荡实验约束初始中微子束流通量",
+      "研究强相互作用物质的退禁闭起点和临界点",
+      "用固定靶数据改进宇宙线大气簇射模拟"
+    ],
+    "source": "https://shine.web.cern.ch/about-us/",
+    "web": "https://shine.web.cern.ch/about-us/",
+    "news": []
+  },
+  "nexo": {
+    "goals": [
+      "用富集氙-136 寻找无中微子双贝塔衰变",
+      "将半衰期探测灵敏度推进至 10²⁸ 年量级"
+    ],
+    "source": "https://nexo.llnl.gov/nexo-overview",
+    "web": "https://nexo.llnl.gov/",
+    "news": []
+  },
+  "next": {
+    "goals": [
+      "用高压气态氙探测器寻找氙-136 无中微子双贝塔衰变",
+      "在百公斤尺度验证 NEXT-White 的本底模型和探测性能"
+    ],
+    "source": "https://next-experiment.org/next-100/",
+    "web": "https://next.ific.uv.es/",
+    "news": [
+      {
+        "published": "2026-07-08",
+        "title": "NEXT 新原型 HD-DEMO 在 DIPC 开始调试",
+        "url": "https://next-experiment.org/2026/07/08/hd-demo-a-new-prototype-detector-begins-commissioning-at-dipc/"
+      }
+    ]
+  },
+  "nova": {
+    "goals": [
+      "精确测量缪中微子向电子中微子的振荡",
+      "测定中微子质量顺序",
+      "比较中微子和反中微子振荡，检验 CP 破坏"
+    ],
+    "source": "https://novaexperiment.fnal.gov/research-goals/",
+    "web": "https://novaexperiment.fnal.gov/",
+    "news": [
+      {
+        "published": "2026-06-22",
+        "title": "琳达·克雷莫内西当选 NOvA 合作组共同发言人",
+        "url": "https://news.fnal.gov/2026/06/linda-cremonesi-elected-as-co-spokesperson-for-nova-neutrino-experiment/"
+      }
+    ]
+  },
+  "nucleus": {
+    "goals": [
+      "用低温探测器精确测量反应堆反中微子的相干弹性核散射",
+      "利用低能散射搜寻超出标准模型的现象"
+    ],
+    "source": "https://nucleus-experiment.org/",
+    "web": "https://nucleus-experiment.org/",
+    "news": []
+  },
+  "nugen": {
+    "goals": [
+      "用低阈值锗探测器研究反应堆反中微子的相干弹性核散射",
+      "寻找中微子磁矩及其他罕见过程"
+    ],
+    "source": "https://dlnp.jinr.ru/en/projects/1211/",
+    "web": "https://dlnp.jinr.ru/en/projects/1211/",
+    "news": []
+  },
+  "numi": {
+    "goals": [
+      "为 NOvA 提供中微子束，支持长基线振荡研究",
+      "曾为 MINOS 和 MINERvA 提供中微子束"
+    ],
+    "source": "https://minerva.fnal.gov/how-it-works/",
+    "web": "https://www.fnal.gov/",
+    "news": [
+      {
+        "published": "2026-12-13",
+        "title": "费米实验室主注入器恢复运行并向 NuMI 供束",
+        "url": "https://news.fnal.gov/2026/12/fermilabs-2026-building-toward-big-discoveries-and-leading-innovation/"
+      }
+    ]
+  },
+  "p-one": {
+    "goals": [
+      "寻找已知和未知的高能天体中微子源",
+      "测量弥散高能中微子通量"
+    ],
+    "source": "https://www.pacific-neutrino.org/p-one",
+    "web": "https://www.pacific-neutrino.org/",
+    "news": [
+      {
+        "published": "2026-12-03",
+        "title": "P-ONE 首根全尺寸探测串列的技术论文发布",
+        "url": "https://www.pacific-neutrino.org/main-menu/news/p-one-1-instrumentation-paper-published-in-highlights-in-high-energy-physics"
+      },
+      {
+        "published": "2026-12-03",
+        "title": "P-ONE 合作组将首根探测串列的部署计划更新为 2027 年",
+        "url": "https://www.pacific-neutrino.org/main-menu/news/quirks-gets-a-sneak-peek-at-canadas-newest-neutrino-detector"
+      }
+    ]
+  },
+  "pierre-auger": {
+    "goals": [
+      "观测超高能宇宙线并追溯其起源",
+      "结合地面阵列和荧光探测研究广延空气簇射"
+    ],
+    "source": "https://www.auger.org/observatory",
+    "web": "https://www.auger.org/",
+    "news": [
+      {
+        "published": "2026-11-27",
+        "title": "皮埃尔·奥热合作组选出两位新发言人",
+        "url": "https://www.auger.org/news/news/365-new-spokespersons-2026-for-the-pierre-auger-observatory"
+      },
+      {
+        "published": "2026-09-28",
+        "title": "奥热合作组用缪子涨落约束洛伦兹不变性破坏",
+        "url": "https://www.auger.org/news/scientific-highlights/363-probing-physics-beyond-the-standard-model-bounds-on-lorentz-invariance-violation-from-muon-fluctuations"
+      }
+    ]
+  },
+  "project-8": {
+    "goals": [
+      "利用氚 β 衰变能谱末端直接测量中微子绝对质量",
+      "发展回旋辐射发射谱测量技术"
+    ],
+    "source": "https://www.project8.org/about",
+    "web": "https://www.project8.org/",
+    "news": [
+      {
+        "published": "2026-10-28",
+        "title": "Project 8 发表谐振腔回旋辐射信号研究",
+        "url": "https://www.project8.org/home"
+      }
+    ]
+  },
+  "ptolemy": {
+    "goals": [
+      "利用 β 不稳定靶俘获遗迹中微子，探测宇宙中微子背景",
+      "发展超灵敏的中微子质量测量技术"
+    ],
+    "source": "https://ptolemy.lngs.infn.it/",
+    "web": "https://ptolemy.lngs.infn.it/",
+    "news": []
+  },
+  "ricochet": {
+    "goals": [
+      "精确测量反应堆中微子与原子核的低反冲相干弹性散射",
+      "检验标准模型并寻找新物理迹象"
+    ],
+    "source": "https://ricochet-experiment.github.io/",
+    "web": "https://ricochet-experiment.github.io/",
+    "news": []
+  },
+  "rno-g": {
+    "goals": [
+      "利用格陵兰冰层中的射电阵列搜寻超高能中微子",
+      "结合冰面与深冰台站重建中微子事件"
+    ],
+    "source": "https://wipac.wisc.edu/science/projects/rno-g/",
+    "web": "https://rno-g.org/",
+    "news": []
+  },
+  "sage": {
+    "goals": [
+      "用镓靶测量低能太阳中微子并估计 pp 电子中微子通量",
+      "为约束太阳中微子振荡参数提供数据"
+    ],
+    "source": "https://www.inr.ru/eng/int_col/sl78e.html",
+    "web": "https://www.inr.ru/eng/int_col/sl78e.html",
+    "news": []
+  },
+  "sbnd": {
+    "goals": [
+      "测量尚未发生显著振荡的近端束流，为短基线振荡搜索提供基准",
+      "精确研究 GeV 能区的中微子和氩相互作用"
+    ],
+    "source": "https://sbn-nd.fnal.gov/",
+    "web": "https://sbn-nd.fnal.gov/",
+    "news": [
+      {
+        "published": "2026-10-30",
+        "title": "SBND 发布首批中微子与氩相互作用结果",
+        "url": "https://news.fnal.gov/2026/10/the-sbnd-collaboration-releases-first-neutrino-results/"
+      }
+    ]
+  },
+  "snews": {
+    "goals": [
+      "汇集全球中微子探测器信号，为银河系核心坍缩超新星及时预警",
+      "协调电磁波、引力波和中微子多信使观测"
+    ],
+    "source": "https://snews2.org/",
+    "web": "https://snews2.org/",
+    "news": []
+  },
+  "sno-plus": {
+    "goals": [
+      "寻找无中微子双 β 衰变",
+      "观测低能太阳中微子与反应堆反中微子"
+    ],
+    "source": "https://snoplus.phy.queensu.ca/science.html",
+    "web": "https://snoplus.phy.queensu.ca/",
+    "news": []
+  },
+  "snolab": {
+    "goals": [
+      "提供深地下洁净空间和工程运行支持，减小宇宙线干扰",
+      "承载天体粒子物理实验，并支持生命科学和量子技术研究"
+    ],
+    "source": "https://www.snolab.ca/about/about-snolab/",
+    "web": "https://www.snolab.ca/",
+    "news": [
+      {
+        "published": "2026-10-30",
+        "title": "SNOLAB 公布 DEAP-3600 与 NEWS-G 探测器升级进展",
+        "url": "https://www.snolab.ca/news/the-search-for-dark-matter-at-snolab/"
+      }
+    ]
+  },
+  "sns": {
+    "goals": [
+      "为中子散射研究和工业研发提供加速器脉冲中子束",
+      "利用伴生中微子源支持 COHERENT 等研究"
+    ],
+    "source": "https://www.ornl.gov/news/welcome-neutrino-alley-qa-ornls-marcel-demarteau/",
+    "web": "https://neutrons.ornl.gov/sns",
+    "news": [
+      {
+        "published": "2026-12-16",
+        "title": "SNS 验证自动快冷系统，缩短中子实验样品冷却时间",
+        "url": "https://www.ornl.gov/news/rapid-automated-cooling-system-speeds-neutron-experiments"
+      }
+    ]
+  },
+  "super-kamiokande": {
+    "goals": [
+      "观测太阳和大气中微子，研究中微子振荡",
+      "探测超新星暴发中微子并搜寻弥散超新星中微子背景",
+      "搜寻质子衰变"
+    ],
+    "source": "https://www-sk.icrr.u-tokyo.ac.jp/en/sk/about/research/",
+    "web": "https://www-sk.icrr.u-tokyo.ac.jp/en/",
+    "news": [
+      {
+        "published": "2026-11-11",
+        "title": "超级神冈公布两种双中性π介子末态的质子衰变搜寻",
+        "url": "https://www.icrr.u-tokyo.ac.jp/en/news/18677/"
+      }
+    ]
+  },
+  "supl": {
+    "goals": [
+      "提供深地下低本底环境，支持高精度测量和材料筛查",
+      "承载 SABRE South，搜寻暗物质候选粒子 WIMP"
+    ],
+    "source": "https://supl.org.au/research-at-supl",
+    "web": "https://supl.org.au/",
+    "news": [
+      {
+        "published": "2026-11-04",
+        "title": "SABRE South 首批屏蔽部件运抵斯托尔",
+        "url": "https://www.centredarkmatter.org/all/dark-matter-physicists-welcome-experiment-components"
+      }
+    ]
+  },
+  "surf": {
+    "goals": [
+      "提供深地下低宇宙线环境，支持暗物质搜寻和中微子性质研究",
+      "承载微生物、地热与工程等跨学科实验"
+    ],
+    "source": "https://sanfordlab.org/about-the-facility",
+    "web": "https://www.sanfordlab.org/",
+    "news": [
+      {
+        "published": "2026-12-15",
+        "title": "SURF 完成 1250 标高层排水泵房改造",
+        "url": "https://sanfordlab.org/news/surf-completes-1250-level-pump-room-overhaul-ongoing-dewatering-system-upgrade"
+      },
+      {
+        "published": "2026-11-10",
+        "title": "DUNE 远端探测器在 SURF 开始地下组装",
+        "url": "https://sanfordlab.org/news/construction-begins-massive-underground-neutrino-experiment-designed-unlock-secrets-universe"
+      }
+    ]
+  },
+  "t2k": {
+    "goals": [
+      "测量电子中微子出现和缪中微子消失，约束振荡参数",
+      "比较中微子与反中微子振荡，检验轻子部门 CP 破坏"
+    ],
+    "source": "https://t2k-experiment.org/t2k/physics-goals/",
+    "web": "https://t2k-experiment.org/",
+    "news": []
+  },
+  "texono": {
+    "goals": [
+      "利用台湾核二厂反应堆数据搜寻低能中微子与原子核的相干弹性散射",
+      "研发低阈值锗电离探测器，提高低能信号灵敏度"
+    ],
+    "source": "https://www.sinica.edu.tw/en/news_content/36/3113",
+    "web": "https://www.sinica.edu.tw/en/news_content/36/3113",
+    "news": []
+  },
+  "theia": {
+    "goals": [
+      "发展可区分切伦科夫光与闪烁光的混合光学探测技术",
+      "测量长基线中微子振荡、检验 CP 破坏并精测太阳中微子",
+      "搜寻无中微子双 β 衰变"
+    ],
+    "source": "https://nuclearscience.lbl.gov/research/research-programs/neutrinos/neutrinos-research/neutrino-detection-for-science-and-nonproliferation/neutrino-detection-for-science-and-nonproliferation-research/theia/",
+    "web": "https://nuclearscience.lbl.gov/research/research-programs/neutrinos/neutrinos-research/neutrino-detection-for-science-and-nonproliferation/neutrino-detection-for-science-and-nonproliferation-research/theia/",
+    "news": []
+  },
+  "trident": {
+    "goals": [
+      "在南海建设大型深海中微子望远镜，寻找高能天体中微子源",
+      "提高对各味宇宙中微子的测量能力"
+    ],
+    "source": "https://trident.sjtu.edu.cn/en",
+    "web": "https://trident.sjtu.edu.cn/en",
+    "news": [
+      {
+        "published": "2026-10-16",
+        "title": "海铃首根全功能探测串列运行并探测到大气缪子",
+        "url": "https://tdli.sjtu.edu.cn/post/16376"
+      }
+    ]
+  },
+  "yemilab": {
+    "goals": [
+      "提供深地下实验空间，支持 COSINE 暗物质搜寻",
+      "承载 AMoRE，搜寻钼-100 无中微子双 β 衰变",
+      "支持低本底技术及跨学科研究"
+    ],
+    "source": "https://indico.ibs.re.kr/event/701/contributions/7234/",
+    "web": "https://centers.ibs.re.kr/html/yemilab/",
+    "news": []
+  },
+  "tao": {
+    "goals": [
+      "高精度测量台山反应堆反中微子能谱，解析精细结构",
+      "向 JUNO 提供参考能谱，支持其物理分析"
+    ],
+    "source": "https://english.ihep.cas.cn/ju/jo/202211/t20221117_324066.html",
+    "web": "https://juno.ihep.cas.cn/",
+    "news": []
+  }
+}

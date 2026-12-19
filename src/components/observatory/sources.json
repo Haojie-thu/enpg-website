@@ -1,0 +1,594 @@
+{
+  "amore": {
+    "name": "Yeongduk Kim",
+    "role": "AMoRE 合作组共同发言人",
+    "person": "https://centers.ibs.re.kr/_prog/_personnel/index.php?menu_dvs_cd=0211&mode=SP&posi_dvs_cd=1990&site_dvs_cd=cup_en",
+    "url": "https://indico.mpp.mpg.de/event/12215/contributions/44152/attachments/22920/29972/IBS-Munich-amore-ydkim.pdf",
+    "note": "IBS 发言人 2026 年 9 月报告 AMoRE-II 分阶段安装富集钼-100 的低温闪烁量热晶体，未确认正式取数。AMoRE 官网列有两位发言人。",
+    "date": "2026-12-14"
+  },
+  "annie": {
+    "name": "Mayly C. Sanchez",
+    "role": "ANNIE 合作组共同发言人",
+    "person": "https://www.physics.fsu.edu/person/mayly-sanchez",
+    "url": "https://indico.fnal.gov/event/72820/contributions/341232/",
+    "note": "费米实验室 2026 年 7 月状态报告确认 BNB 束线上的 26 吨掺钆水切伦科夫探测器；实验室将 ANNIE 列为运行。",
+    "date": "2026-12-14"
+  },
+  "ara": {
+    "name": "Pisin Chen（陳丕燊）",
+    "role": "ARA 合作组国际共同发言人",
+    "person": "https://phys.ntu.edu.tw/news_content_n_39687_sms_44717_s_50036.html",
+    "url": "https://ara.wipac.wisc.edu/",
+    "note": "项目官网确认南极冰下射电阵列；合作组 2025 年升级报告确认仍在运行，部分站点重新调试（arXiv:2509.18368）。",
+    "date": "2026-12-14"
+  },
+  "baikal-gvd": {
+    "name": "Zhan-Arys Dzhilkibaev",
+    "role": "Baikal-GVD 合作组发言人",
+    "person": "https://new.inr.ru/news/zhanu-arysu-magisovichu-dzhilkibaevu-75-let/",
+    "url": "https://www.jinr.ru/posts/record-756-optical-modules-in-one-season-discussing-results-of-2026-baikal-expedition/",
+    "note": "JINR 确认深湖光学阵列 2026 年扩至 16 个簇，4 月 6 日起取数；仍在扩建。",
+    "date": "2026-12-14"
+  },
+  "baksan-observatory": {
+    "name": "Валерий Петков",
+    "role": "观测所分部负责人",
+    "person": "https://new.inr.ru/en/staff/leading-scientists/petkov-valeriy-borisovich/",
+    "url": "https://new.inr.ru/en/staff/leading-scientists/petkov-valeriy-borisovich/",
+    "note": "俄罗斯巴克桑地下观测所；机构名录证实负责人，非连续取数证明。",
+    "date": "2026-12-14"
+  },
+  "baksan-scintillation-telescope": {
+    "name": "Valery B. Petkov",
+    "role": "巴克桑地下闪烁体望远镜实验室主任",
+    "person": "https://www.inr.ru/rus/structura/obno.html",
+    "url": "https://indico.inp.nsk.su/event/140/contributions/3403/",
+    "note": "INR RAS 将 BUST 列为地下液闪阵列；负责人在 2026 年 3 月报告该阵列的超新星中微子监测。",
+    "date": "2026-12-14"
+  },
+  "bnb": {
+    "name": "",
+    "role": "",
+    "person": "",
+    "url": "https://pac.fnal.gov/wp-content/uploads/2026/10/Final_Public_PAC_Report_Sept2026.pdf",
+    "note": "费米实验室 Booster 中微子束。2026 财年该轮供束已结束，后续另有计划；不等于设施退役。",
+    "date": "2026-12-14"
+  },
+  "boulby": {
+    "name": "Sean Paling",
+    "role": "实验室主任",
+    "person": "https://www.ppd.stfc.ac.uk/team/sean-paling/",
+    "url": "https://www.ukri.org/news/uk-underground-laboratory-host-worlds-deepest-farming-study/",
+    "note": "英国布尔比矿井地下实验室。2026 年有在研项目。",
+    "date": "2026-12-14"
+  },
+  "candles": {
+    "name": "",
+    "role": "",
+    "person": "",
+    "url": "https://www.rcnp.osaka-u.ac.jp/candles/index.html?InputContents=Index&Lang=EN",
+    "note": "大阪大学确认神冈 CaF₂ 闪烁体的钙-48 双贝塔衰变实验；2026 年仍发布研究，未核实现装置是否还在取数，也未核实正式负责人。",
+    "date": "2026-12-14"
+  },
+  "canfranc": {
+    "name": "Carlos Peña Garay",
+    "role": "实验室主任",
+    "person": "https://lsc-canfranc.es/director-del-lsc/",
+    "url": "https://lsc-canfranc.es/director-del-lsc/",
+    "note": "西班牙坎弗兰克地下实验室，主任及地址见实验室目录。",
+    "date": "2026-12-14"
+  },
+  "ccm": {
+    "name": "",
+    "role": "",
+    "person": "",
+    "url": "https://indico.global/event/17941/contributions/154034/attachments/70370/136769/DMNI_SmallExperiments_Winslow_v2.pdf",
+    "note": "LANL 的 2026 年报告确认 10 吨液氩 CCM200 已完成 2022–2025 年束流运行，转入数据分析。",
+    "date": "2026-12-14"
+  },
+  "cjpl": {
+    "name": "程建平",
+    "role": "实验室主任",
+    "person": "https://cjpl.tsinghua.edu.cn/column/sysgs_zzjg",
+    "url": "https://cjpl.tsinghua.edu.cn/column/sysgs_zzjg",
+    "note": "中国锦屏地下实验室；不与锦屏中微子实验混作一项。",
+    "date": "2026-12-14"
+  },
+  "coherent": {
+    "name": "Kate Scholberg",
+    "role": "COHERENT 合作组发言人",
+    "person": "https://scholars.duke.edu/person/schol",
+    "url": "https://www.ornl.gov/news/ornls-jason-newby-advances-neutrino-research-frontiers/",
+    "note": "ORNL 2026 年更新确认在 SNS 部署锗探测器；COHERENT 使用多种探测器测相干弹性中微子–核散射。",
+    "date": "2026-12-14"
+  },
+  "connie": {
+    "name": "Carla Bonifazi",
+    "role": "CONNIE 合作组发言人",
+    "person": "https://www.if.ufrj.br/carla-brenda-bonifazi/",
+    "url": "https://lape.if.ufrj.br/?page_id=1115",
+    "note": "巴西里约热内卢联邦大学 2026 年 2 月确认装置在 Angra-2 用硅 Skipper-CCD 取数，并列 Bonifazi 为发言人。",
+    "date": "2026-12-14"
+  },
+  "conus": {
+    "name": "Christian Buck",
+    "role": "原 CONUS 项目共同负责人",
+    "person": "https://www.mpi-hd.mpg.de/mpi/en/forschung/abteilungen-und-gruppen/astroteilchenphysik/mitglieder/christian-buck",
+    "url": "https://www3.mpi-hd.mpg.de/mpi/en/public-relations/news/news-item/default-1ae2ef70f6",
+    "note": "MPIK 确认原高纯锗 CONUS 在布罗克多夫取数至 2022 年；瑞士莱布施塔特接续装置是 CONUS+。MPIK 将 Buck 列为原 CONUS 的共同负责人。",
+    "date": "2026-12-14"
+  },
+  "cuore": {
+    "name": "Carlo Bucci",
+    "role": "CUORE 合作组发言人",
+    "person": "https://www.lngs.infn.it/en/news/bucci-spokesperson-cuore-en/",
+    "url": "https://www.infn.it/en/cuore-completes-its-scientific-programme-and-opens-up-a-new-frontier-in-neutrino-research/",
+    "note": "INFN 确认碲氧化物低温量热器达到 3 吨年曝光，于 2026 年 10 月 5 日完成科学计划。",
+    "date": "2026-12-14"
+  },
+  "cupid": {
+    "name": "Karsten Heeger",
+    "role": "CUPID 合作组国际发言人",
+    "person": "https://physics.yale.edu/profile/karsten-heeger",
+    "url": "https://www.pd.infn.it/eng/group-ii-astroparticle-physics/x-astroparticle-physics/",
+    "note": "INFN 帕多瓦分部称 CUORE 后继低温量热探测器在建；LNGS 合作组页列 Heeger 为国际发言人，采用富集钼-100 晶体。",
+    "date": "2026-12-14"
+  },
+  "danss": {
+    "name": "Igor Zhitnikov",
+    "role": "JINR 短基线反应堆中微子项目负责人（包括 DANSS）",
+    "person": "https://dlnp.jinr.ru/en/projects/1211/",
+    "url": "https://dlnp.jinr.ru/en/news/3901",
+    "note": "2026 年 2 月停止取数升级；JINR 10 月确认一期分析收尾、在准备组装 DANSS-II 塑闪探测器。",
+    "date": "2026-12-14"
+  },
+  "daya-bay": {
+    "name": "王贻芳",
+    "role": "实验发起与建设",
+    "person": "https://ihep.cas.cn/kydw/yszj/202312/t20231206_6906983.html",
+    "url": "",
+    "note": "",
+    "date": "2026-12-14"
+  },
+  "dune": {
+    "name": "Dave Newbold",
+    "role": "DUNE 合作组共同发言人",
+    "person": "https://news.fnal.gov/2026/03/dave-newbold-elected-co-spokesperson-of-dune-collaboration/",
+    "url": "https://news.fnal.gov/2026/11/construction-begins-on-massive-underground-neutrino-experiment-designed-to-unlock-the-secrets-of-the-universe/",
+    "note": "费米实验室 2026 年 11 月确认 SURF 地下液氩远端探测器进入低温容器施工，Newbold 自 2026 年 4 月任共同发言人。",
+    "date": "2026-12-14"
+  },
+  "essnusb": {
+    "name": "Marcos Dracos",
+    "role": "ESSnuSB+ 项目协调人",
+    "person": "https://essnusb.eu/management-team-essnusb/",
+    "url": "https://essnusb.eu/management-team-essnusb/",
+    "note": "欧洲散裂中子源中微子束方案；隆德标注束源，不代表远端探测器已建成。",
+    "date": "2026-12-14"
+  },
+  "faser": {
+    "name": "Jonathan Feng",
+    "role": "FASER 共同发言人",
+    "person": "https://colloquium.slac.stanford.edu/events/2026-04-29-fall-and-rise-forward-physics",
+    "url": "https://home.cern/science/experiments/faser/",
+    "note": "FASERν 用钨靶与核乳胶测对撞机中微子；LHC 已于 2026 年 6 月进入 LS3 停机。",
+    "date": "2026-12-14"
+  },
+  "grand": {
+    "name": "Mauricio Bustamante、张毅",
+    "role": "联合发言人",
+    "person": "https://grand.cnrs.fr/zh/%e6%af%9b%e9%87%8c%e8%a5%bf%e5%a5%a5%c2%b7%e5%b8%83%e6%96%af%e5%a1%94%e6%9b%bc%e7%89%b9%e5%92%8c%e5%bc%a0%e6%af%85%e6%88%90%e4%b8%bagrand%e7%9a%84%e6%96%b0%e4%bb%bb%e8%81%94%e5%90%88%e5%8f%91%e8%a8%80/",
+    "url": "https://grand.cnrs.fr/zh/%e6%af%9b%e9%87%8c%e8%a5%bf%e5%a5%a5%c2%b7%e5%b8%83%e6%96%af%e5%a1%94%e6%9b%bc%e7%89%b9%e5%92%8c%e5%bc%a0%e6%af%85%e6%88%90%e4%b8%bagrand%e7%9a%84%e6%96%b0%e4%bb%bb%e8%81%94%e5%90%88%e5%8f%91%e8%a8%80/",
+    "note": "GRANDProto300 扩建调试中，完整阵列仍属规划。",
+    "date": "2026-12-14"
+  },
+  "halo": {
+    "name": "Clarence Virtue",
+    "role": "HALO 发言人",
+    "person": "https://www.snolab.ca/people/dr-clarence-virtue/",
+    "url": "https://www.snolab.ca/experiment/halo/",
+    "note": "SNOLAB 列为运行中；以铅靶和氦-3 计数器监测超新星中微子，成员页确认 Virtue 为发言人。",
+    "date": "2026-12-14"
+  },
+  "hunt": {
+    "name": "",
+    "role": "",
+    "person": "",
+    "url": "https://ihep.cas.cn/xwdt2022/gnxw/zhxw_1/2026/202604/t20260415_8185673.html",
+    "note": "贝加尔湖及南海开展过样机测试；项目方案不等同于整阵取数。",
+    "date": "2026-12-14"
+  },
+  "hyper-kamiokande": {
+    "name": "Francesca Di Lodovico",
+    "role": "Hyper-Kamiokande 共同发言人",
+    "person": "https://www.tc.u-tokyo.ac.jp/en/members/17763/",
+    "url": "https://www-sk.icrr.u-tokyo.ac.jp/en/news/detail/1330",
+    "note": "2026 年 10 月官网通报探测器水槽及光传感器建设；为地下大型水切伦科夫探测器。",
+    "date": "2026-12-14"
+  },
+  "icarus": {
+    "name": "Carlo Rubbia",
+    "role": "ICARUS 发言人（1983 年照片）",
+    "person": "https://news.fnal.gov/2026/04/icarus-experiment-marks-major-milestone-in-first-neutrino-science-results/",
+    "url": "https://news.fnal.gov/2026/04/icarus-experiment-marks-major-milestone-in-first-neutrino-science-results/",
+    "note": "费米实验室 2026 年 4 月确认液氩 TPC 已验证并运行，发布首批短基线振荡结果。",
+    "date": "2026-12-14"
+  },
+  "icecube": {
+    "name": "Erin O’Sullivan",
+    "role": "IceCube 发言人",
+    "person": "https://icecube.wisc.edu/news/collaboration/2025/04/erin-osullivan-elected-icecubes-next-spokesperson/",
+    "url": "https://icecube.wisc.edu/news/press-releases/2026/02/the-icecube-neutrino-observatory-gets-a-major-upgrade-beneath-the-ice/",
+    "note": "南极冰切伦科夫阵列；2026 年 2 月官网确认新增探测串已完成部署。",
+    "date": "2026-12-14"
+  },
+  "icecube-gen2": {
+    "name": "",
+    "role": "",
+    "person": "",
+    "url": "https://icecube.wisc.edu/news/icecube-gen2/2025/07/icecube-gen2-selected-for-german-research-infrastructure-prioritization-short-list/",
+    "note": "南极扩建方案，不与现有阵列或 Upgrade 合并。",
+    "date": "2026-12-14"
+  },
+  "ino-ical": {
+    "name": "",
+    "role": "",
+    "person": "",
+    "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=1657311",
+    "note": "印度 Theni 地区拟议磁化铁量能器。政府文件仅确认选址方案，不代表已经开工。",
+    "date": "2026-12-14"
+  },
+  "j-parc-beam": {
+    "name": "Takashi Kobayashi",
+    "role": "J-PARC 中心主任",
+    "person": "https://j-parc.jp/c/en/information/2021/02/24000658.html",
+    "url": "https://www.j-parc.jp/Neutrino/en/nu-facility.html",
+    "note": "日本东海村中微子束源；区别于神冈远端。",
+    "date": "2026-12-14"
+  },
+  "jinping-neutrino-experiment": {
+    "name": "陈少敏",
+    "role": "项目负责人（2024 年会议）",
+    "person": "https://hep.tsinghua.edu.cn/news/20241030.html",
+    "url": "https://hep.tsinghua.edu.cn/news/20260803.html",
+    "note": "一吨级原型机已于 2026 年 8 月重启取数；此条以拟建的 500 吨级装置为准。",
+    "date": "2026-12-14"
+  },
+  "jsns2": {
+    "name": "Takasumi Maruyama",
+    "role": "JSNS² 发言人",
+    "person": "https://www2.kek.jp/ksc/12th_2018/head-teacher.html",
+    "url": "https://j-parc.jp/c/en/topics/2026/11/05001915.html",
+    "note": "在 J-PARC MLF 检验 LSND 异常；2026 年 11 月通报正在准备下一轮近远联合取数，远端仍在调试，未确认已复测。",
+    "date": "2026-12-14"
+  },
+  "juno": {
+    "name": "王贻芳",
+    "role": "JUNO 合作组发言人、项目经理",
+    "person": "https://ihep.cas.cn/sourcedb_ihep_cas/zw/expert/yjy/200910/t20091012_6033858.html",
+    "url": "https://english.ihep.cas.cn/juno0815/PPjuno/202601/t20260130_1147738.html",
+    "note": "液体闪烁体中微子探测器；2025 年 8 月 26 日开始物理取数，2025 年 11 月公布首批结果。",
+    "date": "2026-12-14"
+  },
+  "kamioka": {
+    "name": "Masato Shiozawa",
+    "role": "观测所所长",
+    "person": "https://www-sk.icrr.u-tokyo.ac.jp/en/news/detail/1105",
+    "url": "https://www-sk.icrr.u-tokyo.ac.jp/en/news/detail/1105",
+    "note": "日本岐阜县飞驒市神冈观测所，独立于各实验。",
+    "date": "2026-12-14"
+  },
+  "kamland": {
+    "name": "Kunio Inoue",
+    "role": "KamLAND 原发言人",
+    "person": "https://www.tohoku.ac.jp/en/research/research_highlights/research_highlight_04.html",
+    "url": "https://www.awa.tohoku.ac.jp/en/kamland/News/2024/Completion_KamLAND_Aug_in2024-kl.html",
+    "note": "原液体闪烁体探测器于 2024 年 8 月 27 日结束取数；在建 KamLAND2 是后续项目。",
+    "date": "2026-12-14"
+  },
+  "kamland-zen": {
+    "name": "Kunio Inoue",
+    "role": "曾任 KamLAND-Zen 发言人",
+    "person": "https://www.tohoku.ac.jp/en/research/research_highlights/research_highlight_04.html",
+    "url": "https://www.awa.tohoku.ac.jp/en/kamland/News/2024/Completed_KamLAND_Zen_800_eng.html",
+    "note": "载氙液闪无中微子双β实验；Zen 800 于 2024 年 1 月 12 日完成，KamLAND2-Zen 是后续阶段。",
+    "date": "2026-12-14"
+  },
+  "orca": {
+    "name": "Paul de Jong",
+    "role": "KM3NeT 合作组发言人（覆盖 ARCA 和 ORCA）",
+    "person": "https://www.km3net.org/the-km3net-collaboration-has-elected-a-new-management-team/",
+    "url": "https://www.km3net.org/research/physics/particle-physics-with-orca/",
+    "note": "深海光学阵列用于大气中微子振荡；ORCA6已产出结果，2026年7月继续扩阵。发言人属KM3NeT总合作组。",
+    "date": "2026-12-14"
+  },
+  "arca": {
+    "name": "Paul de Jong",
+    "role": "KM3NeT 合作组发言人（覆盖 ARCA 和 ORCA）",
+    "person": "https://www.km3net.org/the-km3net-collaboration-has-elected-a-new-management-team/",
+    "url": "https://www.km3net.org/welcome-arca62/",
+    "note": "KM3NeT 2026 年 9 月报告海底光学探测线增至 62 条，新光模块可用；阵列运行并继续扩建。",
+    "date": "2026-12-14"
+  },
+  "lbnf": {
+    "name": "Jim Kerby",
+    "role": "LBNF/DUNE-US 项目主任",
+    "person": "https://news.fnal.gov/2026/10/momentum-builds-for-world-leading-neutrino-experiment-hosted-by-fermilab/",
+    "url": "https://news.fnal.gov/2026/10/momentum-builds-for-world-leading-neutrino-experiment-hosted-by-fermilab/",
+    "note": "长基线设施在建，地图标费米实验室束源；远端位于南达科他州。",
+    "date": "2026-12-14"
+  },
+  "legend": {
+    "name": "Steve Elliott",
+    "role": "LEGEND 共同发言人",
+    "person": "https://legend-exp.org/about-us/collaboration/contact",
+    "url": "https://link.springer.com/article/10.1140/epjc/s10052-026-16213-x",
+    "note": "合作组 2026 年 12 月论文确认 LEGEND-200 仍在进行；用富集高纯锗搜索无中微子双β衰变。",
+    "date": "2026-12-14"
+  },
+  "lngs": {
+    "name": "Ezio Previtali",
+    "role": "实验室主任",
+    "person": "https://www.lngs.infn.it/en/director/",
+    "url": "https://www.lngs.infn.it/en/director/",
+    "note": "意大利格兰萨索国家实验室。",
+    "date": "2026-12-14"
+  },
+  "lvd": {
+    "name": "Walter Fulgione",
+    "role": "LVD 现场及本地负责人",
+    "person": "https://www.to.infn.it/attivita-scientifica/fisica-astroparticellare/lvd/",
+    "url": "https://indico.cern.ch/event/1567687/contributions/7299755/attachments/3385412/6080830/ECFA_LNGS_19-11-26.pdf#page=7",
+    "note": "液闪超新星中微子探测器；2026 年 11 月 LNGS 报告将其列为运行中。",
+    "date": "2026-12-14"
+  },
+  "microboone": {
+    "name": "Bonnie Fleming",
+    "role": "曾任联合发言人",
+    "person": "https://www.dunescience.org/facesofdune/bonnie-fleming/",
+    "url": "",
+    "note": "",
+    "date": "2026-12-14"
+  },
+  "modane": {
+    "name": "Silvia Scorza",
+    "role": "平台主任",
+    "person": "https://lpsc.in2p3.fr/?page_id=3534",
+    "url": "https://lpsc.in2p3.fr/?page_id=3534",
+    "note": "法国莫达讷地下实验室，平台主任与运行经理为不同岗位。 照片：Christophe Vescovi / LPSC。",
+    "date": "2026-12-14"
+  },
+  "na61-shine": {
+    "name": "Eric Daniel Zimmerman",
+    "role": "NA61/SHINE 共同发言人",
+    "person": "https://www.colorado.edu/physics/eric-d-zimmerman",
+    "url": "https://indico.cern.ch/event/1727678/contributions/7265568/attachments/3339927/5985524/20260825-eatm-minutes-v2.pdf",
+    "note": "CERN SPS H2 束线强子谱仪，为中微子束流建模提供输入，并不直接探测中微子；2026 年 8 月 CERN 纪要确认已休眠。",
+    "date": "2026-12-14"
+  },
+  "nemo-3": {
+    "name": "Fabrice Piquemal",
+    "role": "NEMO-3 原发言人",
+    "person": "https://www.in2p3.cnrs.fr/fr/personne/fabrice-piquemal",
+    "url": "https://web.archive.org/web/20200529194244/http:/nemo.in2p3.fr/nemow3/",
+    "note": "合作组存档确认 NEMO-3 于 2011 年 1 月 11 日停机；在取数的是后继 SuperNEMO 示范模块。",
+    "date": "2026-12-14"
+  },
+  "nexo": {
+    "name": "Giorgio Gratta",
+    "role": "机构文章所列发言人",
+    "person": "https://str.llnl.gov/sites/str/files/2024-04/08.16.4.pdf",
+    "url": "https://nexo.llnl.gov/",
+    "note": "液氙时间投影室方案；SNOLAB 是拟议部署地点，不代表已安装。",
+    "date": "2026-12-14"
+  },
+  "next": {
+    "name": "Juan José Gómez Cadenas",
+    "role": "NEXT 发言人",
+    "person": "https://dipc.ehu.eus/en/dipc/people/permanent-researchers/juan-jose-gomez-cadenas?set_language=en",
+    "url": "https://next-experiment.org/next-100/",
+    "note": "合作组官网确认 NEXT-100 正在以氙取数；在坎弗兰克地下实验室用高压氙气 TPC 搜索无中微子双β衰变。",
+    "date": "2026-12-14"
+  },
+  "nova": {
+    "name": "Linda Cremonesi",
+    "role": "NOvA 共同发言人",
+    "person": "https://news.fnal.gov/2026/06/linda-cremonesi-elected-as-co-spokesperson-for-nova-neutrino-experiment/",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7519057608763404288",
+    "note": "NOvA 合作组 2026 年 10 月 22 日宣布恢复 NuMI 束流取数；远端在阿什河，近端在费米实验室。",
+    "date": "2026-12-14"
+  },
+  "nucleus": {
+    "name": "Raimund Strauss",
+    "role": "NUCLEUS 合作组发言人",
+    "person": "https://www.mpp.mpg.de/presse/raimund-strauss-erhaelt-hochdotierten-erc-starting-grant",
+    "url": "https://plan.events.mpg.de/event/603/contributions/3493/",
+    "note": "2026年7月官方会议报告仍在调试；反应堆旁的低温核反冲探测器位于舒兹。",
+    "date": "2026-12-14"
+  },
+  "nugen": {
+    "name": "Alexey V. Lubashevskiy",
+    "role": "JINR 的 DANSS、Ricochet、νGeN 联合项目负责人",
+    "person": "https://dlnp.jinr.ru/person/lubashevskij-aleksej-vladimirovich/",
+    "url": "https://indico.particle.mephi.ru/event/626/contributions/6246/attachments/3539/6655/Ponomarev_ICPPA_2026.pdf",
+    "note": "JINR团队2026年10月报告：加里宁核电站3号机组的高纯锗探测器仍在取数。",
+    "date": "2026-12-14"
+  },
+  "numi": {
+    "name": "",
+    "role": "",
+    "person": "",
+    "url": "https://pac.fnal.gov/wp-content/uploads/2026/10/Final_Public_PAC_Report_Sept2026.pdf",
+    "note": "费米实验室主注入器中微子束，供束按运行计划安排。",
+    "date": "2026-12-14"
+  },
+  "p-one": {
+    "name": "Matthias Danninger",
+    "role": "P-ONE 科学发言人",
+    "person": "https://www.pacific-neutrino.org/main-menu/about-us",
+    "url": "https://www.pacific-neutrino.org/main-menu/news/successful-integration-of-first-detector-line-p-one-1-1",
+    "note": "项目官网称首条深海光学探测线已完成集成、可部署；目标址在卡斯卡迪亚海盆，未证实全阵列运行。",
+    "date": "2026-12-14"
+  },
+  "pierre-auger": {
+    "name": "Markus Roth",
+    "role": "Pierre Auger 合作组发言人",
+    "person": "https://www.auger.org/collaboration/spokespersons",
+    "url": "https://www.auger.org/observatory",
+    "note": "以地表水切伦科夫和荧光望远镜观测广延大气簇射，主体是宇宙线天文台，并兼做超高能中微子搜寻。",
+    "date": "2026-12-14"
+  },
+  "project-8": {
+    "name": "Joseph A. Formaggio",
+    "role": "Project 8 实验发言人",
+    "person": "https://cqe.mit.edu/joseph-formaggio/",
+    "url": "https://www.project8.org/photos",
+    "note": "氚β端点回旋辐射谱仪；II期已有测量，官网把III期及以后列作多地研发，未证实下一阶段正式取数。",
+    "date": "2026-12-14"
+  },
+  "ptolemy": {
+    "name": "C. Tully",
+    "role": "联合发言人（LNGS 名录）",
+    "person": "https://www.lngs.infn.it/it/pagine/ruoli-esperimenti/",
+    "url": "https://www.lngs.infn.it/it/pagine/ruoli-esperimenti/",
+    "note": "意大利 LNGS 实验名录列有该项目；研发不代表已开展遗迹中微子观测。",
+    "date": "2026-12-14"
+  },
+  "ricochet": {
+    "name": "Julien Billard",
+    "role": "RICOCHET 项目协调人",
+    "person": "https://www.cnrs.fr/fr/personne/julien-billard",
+    "url": "https://www.in2p3.cnrs.fr/en/cnrsinfo/ricochet-lookout-neutrinonucleus-interaction",
+    "note": "CNRS确认格勒诺布尔ILL反应堆旁的低温锗探测器自2025年7月开始物理取数，并指名项目协调人。",
+    "date": "2026-12-14"
+  },
+  "rno-g": {
+    "name": "Stephanie Wissel",
+    "role": "RNO-G 的宾州州立大学 NSF 合作项目 PI",
+    "person": "https://pure.psu.edu/en/persons/stephanie-wissel/",
+    "url": "https://wipac.wisc.edu/science/projects/rno-g/",
+    "note": "格陵兰萨米特站冰内射电阵列已有站点运行，全阵列仍在建设，规划35站。宾州州立大学官方项目库列 Wissel 为该校 NSF 合作项目 PI。",
+    "date": "2026-12-14"
+  },
+  "sage": {
+    "name": "Vladimir N. Gavrin",
+    "role": "SAGE 俄方历史负责人／巴克桑镓–锗中微子望远镜实验室负责人",
+    "person": "https://www.ras.ru/news/shownews.aspx?id=62abd308-bd61-4221-a3c9-02fdd065faf8",
+    "url": "https://www.inr.ru/eng/int_col/sl78e.html",
+    "note": "INR确认巴克桑镓–锗放射化学太阳中微子实验；INSPIRE仍标运行，但未找到近年官方常规取数记录。",
+    "date": "2026-12-14"
+  },
+  "sbnd": {
+    "name": "Andrzej Szelc",
+    "role": "SBND 合作组联合发言人",
+    "person": "https://news.fnal.gov/2025/09/andrzej-szelc-elected-co-spokesperson-for-sbnd-collaboration/",
+    "url": "https://news.fnal.gov/2026/10/the-sbnd-collaboration-releases-first-neutrino-results/",
+    "note": "短基线近端液氩时间投影室，2026年10月发布首批中微子结果。",
+    "date": "2026-12-14"
+  },
+  "snews": {
+    "name": "Alec Habig",
+    "role": "共同首席研究员之一",
+    "person": "https://snews2.org/contact/",
+    "url": "https://snews2.org/contact/",
+    "note": "跨探测器的全球超新星预警网络，无单一站址。",
+    "date": "2026-12-14"
+  },
+  "sno-plus": {
+    "name": "Mark Chen",
+    "role": "SNO+ 项目主任兼发言人",
+    "person": "https://www.queensu.ca/snoplus/people/faculty",
+    "url": "https://www.snolab.ca/experiment/sno/",
+    "note": "SNOLAB 将 SNO+ 列为运行中。",
+    "date": "2026-12-14"
+  },
+  "snolab": {
+    "name": "Jodi Cooley",
+    "role": "执行主任",
+    "person": "https://www.snolab.ca/people/dr-jodi-cooley/",
+    "url": "https://www.snolab.ca/people/dr-jodi-cooley/",
+    "note": "加拿大萨德伯里地下实验室，主任信息见实验室官网。",
+    "date": "2026-12-14"
+  },
+  "sns": {
+    "name": "Fulvia C. Pilat",
+    "role": "SNS 设施运行经理",
+    "person": "https://www.ornl.gov/staff/fulvia-c-pilat/",
+    "url": "https://neutrons-user-facilities.ornl.gov/facilities/sns/",
+    "note": "橡树岭散裂中子源，以脉冲质子束产生中子与中微子。",
+    "date": "2026-12-14"
+  },
+  "super-kamiokande": {
+    "name": "Hiroyuki Sekiya",
+    "role": "Super-Kamiokande 合作组发言人",
+    "person": "https://www-sk.icrr.u-tokyo.ac.jp/en/news/detail/885",
+    "url": "https://www-sk.icrr.u-tokyo.ac.jp/en/sk/about/detector/",
+    "note": "神冈地下超纯水切伦科夫装置；2024年11月官方选举公告确认发言人。",
+    "date": "2026-12-14"
+  },
+  "supl": {
+    "name": "Richard Garrett",
+    "role": "首席科学家",
+    "person": "https://supl.org.au/about-us",
+    "url": "https://supl.org.au/about-us",
+    "note": "澳大利亚维多利亚州斯托尔金矿地下实验室。",
+    "date": "2026-12-14"
+  },
+  "surf": {
+    "name": "Mike Headley",
+    "role": "实验室主任",
+    "person": "https://sanfordlab.org/people/mike-headley",
+    "url": "https://sanfordlab.org/people/mike-headley",
+    "note": "美国南达科他州利德地下研究设施。",
+    "date": "2026-12-14"
+  },
+  "t2k": {
+    "name": "Ken Sakashita",
+    "role": "T2K 合作组发言人",
+    "person": "https://www-neutrino.kek.jp/members/",
+    "url": "https://www.j-parc.jp/c/en/topics/2026/01/27001722.html",
+    "note": "J-PARC加速器至神冈的长基线振荡实验；2026年1月通报已恢复稳定供束。",
+    "date": "2026-12-14"
+  },
+  "texono": {
+    "name": "Henry Tsz-King Wong（王子敬）",
+    "role": "TEXONO 国际团队负责人",
+    "person": "https://www.phys.sinica.edu.tw/directory.php?directory=11&id_key=34",
+    "url": "https://www.sinica.edu.tw/en/news_content/36/3113",
+    "note": "中研院确认原址为国圣核二厂而非金山核一厂；以高纯锗等技术探测反应堆中微子。2025年发布旧址数据，未证实仍取数。",
+    "date": "2026-12-14"
+  },
+  "theia": {
+    "name": "Gabriel Orebi Gann",
+    "role": "Theia 合作组发言人",
+    "person": "https://physics.berkeley.edu/people/faculty/gabriel-orebi-gann",
+    "url": "https://arxiv.org/abs/1911.03501",
+    "note": "水基液闪探测器方案，SURF 为候选位置而非已建站址。",
+    "date": "2026-12-14"
+  },
+  "trident": {
+    "name": "徐东莲",
+    "role": "项目首席科学家",
+    "person": "https://news.sjtu.edu.cn/mtjj/20260223/219868.html",
+    "url": "https://tdli.sjtu.edu.cn/post/16362",
+    "note": "原型串已接入海底观测网，一期十串阵列推进中；不将完整阵列视为已运行。",
+    "date": "2026-12-14"
+  },
+  "yemilab": {
+    "name": "",
+    "role": "",
+    "person": "",
+    "url": "https://indico.ibs.re.kr/event/701/contributions/7234/attachments/4972/7637/inpc-yemilab-v2.pdf",
+    "note": "韩国旌善地下实验室，分期建成；不把研究中心主任当作实验室负责人。",
+    "date": "2026-12-14"
+  },
+  "tao": {
+    "name": "李依宸",
+    "role": "台山中微子实验负责人",
+    "person": "https://ihep.cas.cn/sourcedb_ihep_cas/zw/expert/tpqnyjy2023/202305/t20230509_6750903.html",
+    "url": "https://www.ihep.cas.cn/xwdt2022/rd/202606/t20260623_8231992.html",
+    "note": "高能所2026年6月确认JUNO液闪卫星探测器稳定运行取数，并指名实验负责人。",
+    "date": "2026-12-14"
+  }
+}

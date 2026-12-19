@@ -1,0 +1,2 @@
+export const nuGlyph = (name) =>
+  `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${{ prev: 'M15 6l-6 6 6 6', next: 'M9 6l6 6-6 6', play: 'M7 4l12 8-12 8Z', pause: 'M8 5v14M16 5v14', reset: 'M4 10a8 8 0 1 1 2 8M4 4v6h6', news: 'M2 12h5l3-8 4 16 3-8h5' }[name]}"/></svg>`;
