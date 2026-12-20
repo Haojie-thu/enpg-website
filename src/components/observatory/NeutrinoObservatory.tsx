@@ -45,7 +45,7 @@ export function NeutrinoObservatory() {
         </h2>
         <FullscreenButton targetRef={section} />
       </div>
-      <div className="relative h-[740px] flex-auto bg-[#050b16] md:h-[580px]">
+      <div className="relative h-[880px] min-h-0 flex-auto bg-[#050b16] min-[852px]:h-[clamp(760px,82svh,890px)]">
         <div data-observatory="" ref={layer} className="absolute inset-0" />
         {state !== 'ready' && (
           <div
@@ -62,30 +62,6 @@ export function NeutrinoObservatory() {
           </div>
         )}
       </div>
-      <p className="px-4 py-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400 sm:px-5">
-        {t(
-          '拖动地球，点选站点或搜索实验。站址为近似位置，事例演示为示意，并非实测数据。',
-          'Drag the globe, select a marker or search for an experiment. Locations are approximate. Event displays are illustrative, not data. News and detailed studies are in Chinese.',
-        )}
-        {' · '}
-        <a
-          className="underline underline-offset-2"
-          href="https://neutrino-atlas.com/data/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Neutrino Atlas
-        </a>
-        {' · 2026-12 · '}
-        <a
-          className="underline underline-offset-2"
-          href="https://creativecommons.org/licenses/by/4.0/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          CC BY 4.0
-        </a>
-      </p>
     </section>
   );
 }

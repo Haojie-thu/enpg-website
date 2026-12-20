@@ -2953,15 +2953,6 @@ a[href]:not(.site-globe, .local-news a):hover,
     display: none;
   }
 }
-@media (max-width: 760px) {
-  #shell.immersive:not(.folded) #card:has(.ice-demo) {
-    max-height: 62% !important;
-    height: 58vh !important;
-    min-height: 330px;
-    overflow: clip;
-    flex: 0 0 58vh !important;
-  }
-}
 
 #nu-sheet .ic-components {
   table-layout: fixed;
@@ -3265,23 +3256,7 @@ a[href]:not(.site-globe, .local-news a):hover,
     display: none;
   }
 }
-@media (max-width: 760px) and (max-height: 920px) {
-  #shell.immersive:not(.folded) #card:has(.jn-demo) {
-    height: 66vh !important;
-    flex: 0 0 66vh !important;
-    max-height: 74% !important;
-  }
-  #card:has(.jn-demo) .bulletin {
-    height: 96px;
-    padding-block: 4px;
-  }
-  #card:has(.jn-demo) .stories article p {
-    display: none;
-  }
-  #card:has(.jn-demo) .nu-scroll {
-    padding-block: 3px;
-  }
-}
+
 #card .nu-scroll:has(.jn-demo) {
   overflow-y: auto;
   touch-action: pan-y;

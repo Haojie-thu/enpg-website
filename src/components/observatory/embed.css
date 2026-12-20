@@ -44,7 +44,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-@container (max-width: 760px) {
+@container (max-width: 800px) {
   #shell.b.immersive {
     padding: 0 8px 6px;
   }
@@ -53,11 +53,11 @@
     gap: 0;
   }
   #shell.immersive:not(.folded) .mapcol {
-    flex: 0 0 42%;
+    flex: 0 0 39%;
     min-height: 0;
     width: 100%;
   }
-  #shell.immersive #card.readout:not([hidden]) {
+  #shell.immersive:not(.folded) #card.readout:not([hidden]) {
     width: 100%;
     min-height: 0;
     flex: 1;
