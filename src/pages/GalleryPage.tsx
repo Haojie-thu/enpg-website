@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import React, { useState } from 'react';
+import { ZoomIn } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { galleryData, GalleryCategory } from '../data/gallery';
+import { ImageZoomModal, ZoomableImageItem } from '../components/ImageZoomModal';
 
 export const GalleryPage: React.FC = () => {
   const { lang, t } = useApp();
@@ -20,19 +21,15 @@ export const GalleryPage: React.FC = () => {
   const filtered =
     category === 'ALL' ? galleryData : galleryData.filter((item) => item.category === category);
 
-  useEffect(() => {
-    if (lightboxIdx === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxIdx(null);
-      if (e.key === 'ArrowRight') setLightboxIdx((i) => (i === null ? null : (i + 1) % filtered.length));
-      if (e.key === 'ArrowLeft')
-        setLightboxIdx((i) => (i === null ? null : (i - 1 + filtered.length) % filtered.length));
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [lightboxIdx, filtered.length]);
-
-  const activeItem = lightboxIdx !== null ? filtered[lightboxIdx] : null;
+  const zoomItems: ZoomableImageItem[] = filtered.map((item) => ({
+    id: item.id,
+    src: item.src,
+    titleZh: item.titleZh,
+    titleEn: item.titleEn,
+    captionZh: item.captionZh,
+    captionEn: item.captionEn,
+    meta: item.date ? `${item.category} · ${item.date}` : item.category,
+  }));
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
@@ -84,6 +81,9 @@ export const GalleryPage: React.FC = () => {
                 decoding="async"
                 className="h-full w-full object-cover"
               />
+              <div className="absolute right-2.5 bottom-2.5 p-1.5 rounded-md bg-slate-950/75 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                <ZoomIn className="h-4 w-4" />
+              </div>
             </div>
 
             <div className="p-4 flex-1 flex flex-col justify-between space-y-2 border-t border-slate-200 dark:border-slate-800">
@@ -104,67 +104,13 @@ export const GalleryPage: React.FC = () => {
         ))}
       </div>
 
-      {/* Lightbox Modal */}
-      {activeItem && lightboxIdx !== null && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4"
-          onClick={() => setLightboxIdx(null)}
-        >
-          <div
-            className="relative max-w-4xl w-full rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              onClick={() => setLightboxIdx(null)}
-              className="absolute right-3 top-3 z-10 rounded-full bg-slate-900/75 p-2 text-white hover:bg-slate-800 transition"
-              aria-label="Close"
-            >
-              <X className="h-4 w-4" />
-            </button>
-
-            <div className="relative bg-slate-100 dark:bg-slate-950 flex items-center justify-center max-h-[68vh]">
-              <img
-                src={activeItem.src}
-                alt={activeItem.titleEn}
-                className="max-h-[68vh] w-auto object-contain"
-              />
-              {filtered.length > 1 && (
-                <>
-                  <button
-                    onClick={() => setLightboxIdx((lightboxIdx - 1 + filtered.length) % filtered.length)}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-slate-900/70 p-2 text-white hover:bg-slate-800 transition"
-                    aria-label="Previous"
-                  >
-                    <ChevronLeft className="h-5 w-5" />
-                  </button>
-                  <button
-                    onClick={() => setLightboxIdx((lightboxIdx + 1) % filtered.length)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-slate-900/70 p-2 text-white hover:bg-slate-800 transition"
-                    aria-label="Next"
-                  >
-                    <ChevronRight className="h-5 w-5" />
-                  </button>
-                </>
-              )}
-            </div>
-
-            <div className="p-5 space-y-1.5 border-t border-slate-200 dark:border-slate-800">
-              <div className="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
-                <span>{activeItem.category}</span>
-                <span>
-                  {lightboxIdx + 1} / {filtered.length}
-                </span>
-              </div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                {lang === 'zh' ? activeItem.titleZh : activeItem.titleEn}
-              </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                {lang === 'zh' ? activeItem.captionZh : activeItem.captionEn}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Unified Zoom & Pan Viewer Modal */}
+      <ImageZoomModal
+        items={zoomItems}
+        index={lightboxIdx}
+        onClose={() => setLightboxIdx(null)}
+        onChangeIndex={setLightboxIdx}
+      />
     </div>
   );
 };

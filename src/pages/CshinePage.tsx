@@ -1,15 +1,28 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CalendarClock, CheckCircle2, Clock, Camera, Terminal, ArrowRight, Activity, Layers } from 'lucide-react';
+import { CalendarClock, CheckCircle2, Clock, Camera, Terminal, ArrowRight, Activity, Layers, ZoomIn } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { cshineTimeline } from '../data/timeline';
 import { galleryData } from '../data/gallery';
 import { CshineInteractiveScene } from '../components/three/CshineInteractiveScene';
 import { Ssd3DModel } from '../components/three/Ssd3DModel';
 import { LazyMount } from '../components/LazyMount';
+import { ImageZoomModal, ZoomableImageItem } from '../components/ImageZoomModal';
 
 export const CshinePage: React.FC = () => {
   const { lang, t } = useApp();
+  const [zoomIdx, setZoomIdx] = useState<number | null>(null);
+
+  const cshineGallery = galleryData.filter((g) => g.category === 'CSHINE');
+  const zoomItems: ZoomableImageItem[] = cshineGallery.map((g) => ({
+    id: g.id,
+    src: g.src,
+    titleZh: g.titleZh,
+    titleEn: g.titleEn,
+    captionZh: g.captionZh,
+    captionEn: g.captionEn,
+    meta: g.date ? `CSHINE · ${g.date}` : 'CSHINE',
+  }));
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-14">
@@ -143,34 +156,51 @@ export const CshinePage: React.FC = () => {
         </LazyMount>
       </section>
 
-      {/* 4. CSHINE FIELD & SUBSYSTEM GALLERY */}
+      {/* 4. CSHINE FIELD & SUBSYSTEM GALLERY (Zoomable) */}
       <section className="space-y-4">
-        <div className="flex items-center gap-2">
-          <Camera className="h-5 w-5 text-slate-500 dark:text-slate-400" />
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-            {t('CSHINE 实验现场与升级子系统图集', 'CSHINE Experimental & Subsystem Gallery')}
-          </h2>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Camera className="h-5 w-5 text-slate-500 dark:text-slate-400" />
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+              {t('CSHINE 实验现场与升级子系统图集', 'CSHINE Experimental & Subsystem Gallery')}
+            </h2>
+          </div>
+          <span className="text-xs font-mono text-slate-500 dark:text-slate-400 hidden sm:inline">
+            {t('点击图片可滚轮缩放与拖拽查看细节', 'Click any image to zoom & pan')}
+          </span>
         </div>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {galleryData
-            .filter((g) => g.category === 'CSHINE')
-            .map((g) => (
-              <figure key={g.id} className="rounded-2xl glass-panel overflow-hidden flex flex-col">
-                <div className="aspect-[16/10] bg-slate-100 dark:bg-slate-900 overflow-hidden">
-                  <img src={g.src} alt={g.titleEn} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+          {cshineGallery.map((g, idx) => (
+            <figure
+              key={g.id}
+              onClick={() => setZoomIdx(idx)}
+              className="group cursor-pointer rounded-2xl glass-panel overflow-hidden hover:border-slate-400 dark:hover:border-slate-600 transition-colors flex flex-col"
+            >
+              <div className="relative aspect-[16/10] bg-slate-100 dark:bg-slate-900 overflow-hidden">
+                <img src={g.src} alt={g.titleEn} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                <div className="absolute right-2.5 bottom-2.5 p-1.5 rounded-md bg-slate-950/75 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                  <ZoomIn className="h-4 w-4" />
                 </div>
-                <figcaption className="p-4 space-y-1">
-                  <div className="font-bold text-sm text-slate-900 dark:text-white">
-                    {lang === 'zh' ? g.titleZh : g.titleEn}
-                  </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    {lang === 'zh' ? g.captionZh : g.captionEn}
-                  </p>
-                </figcaption>
-              </figure>
-            ))}
+              </div>
+              <figcaption className="p-4 space-y-1">
+                <div className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-[#660874] dark:group-hover:text-purple-300 transition-colors">
+                  {lang === 'zh' ? g.titleZh : g.titleEn}
+                </div>
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  {lang === 'zh' ? g.captionZh : g.captionEn}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
+
+      <ImageZoomModal
+        items={zoomItems}
+        index={zoomIdx}
+        onClose={() => setZoomIdx(null)}
+        onChangeIndex={setZoomIdx}
+      />
     </div>
   );
 };

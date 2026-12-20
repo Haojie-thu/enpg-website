@@ -2,6 +2,7 @@ import React from 'react';
 import { FileText, ExternalLink } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { publicationsData } from '../data/publications';
+import { GlobalCollaborationMap } from '../components/GlobalCollaborationMap';
 
 export const CollaborationsPage: React.FC = () => {
   const { t } = useApp();
@@ -22,14 +23,8 @@ export const CollaborationsPage: React.FC = () => {
         </p>
       </div>
 
-      {/* Overview Schematic */}
-      <div className="rounded-2xl glass-panel overflow-hidden">
-        <img
-          src="./gallery/gallery-collab.svg"
-          alt="RIKEN SAMURAI & RHIC-STAR Collaborations Schematic"
-          className="w-full h-auto object-cover"
-        />
-      </div>
+      {/* Interactive Global Collaboration Network Map */}
+      <GlobalCollaborationMap />
 
       {/* SAMURAI SECTION */}
       <section id="samurai" className="rounded-2xl glass-panel p-6 sm:p-8 space-y-6">
