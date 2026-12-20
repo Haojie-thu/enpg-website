@@ -1,3 +1,5 @@
+import { createReader } from './reader.js';
+import { createViewer } from './viewer.js';
 import layout from './shell.html?raw';
 import styles from './atlas.css?raw';
 import adaptive from './embed.css?raw';
@@ -602,7 +604,7 @@ export function startAtlas(layer, bitmap, lang) {
  #nu-sheet .principles .nu-note b{font-weight:550;color:var(--ink)}
  #nu-sheet .principles table{margin:0;width:100%;table-layout:fixed;overflow-wrap:anywhere}
  </style><h2>探测阵列</h2>${lead(0)}${table(['组成', '布设', '主要用途'], parts)}
- <h2>反应通道</h2>${lead(1)}${table(['通道', '反应', '典型信号'], reactions)}${detail ? `<p class="nu-note">${detail}</p>` : ''}
+ <h2 class="rx-head">反应通道</h2><p class="nu-lead rx-summary">${safe(intro[1])}</p>${table(['通道', '反应', '典型信号'], reactions)}${detail ? `<p class="nu-note">${detail}</p>` : ''}
  <h2>探测器构造</h2>${lead(2)}${table(['器件', '构型', '读出'], readout)}</div>`;
   }
   const deepPrinciples = Object.fromEntries(
@@ -701,6 +703,7 @@ export function startAtlas(layer, bitmap, lang) {
             : index === 2
               ? deepPrinciples[a.id]()
               : '';
+      if (index === 2 && hasDeep) reader.bind(sheet, a);
       if (!hasTabs && !index) sheet.prepend(...meta);
 
       if (index === 3 && hasDeep) {
@@ -2121,6 +2124,8 @@ export function startAtlas(layer, bitmap, lang) {
   const fold = $('#fold');
   const events = new AbortController(),
     signal = events.signal;
+  const reader = createReader({ shell, layer, card, root, signal, t });
+  const viewer = createViewer({ root, card, signal, t });
   function palette() {
     mode = 0;
     shell.classList.add('night');
@@ -2138,7 +2143,10 @@ export function startAtlas(layer, bitmap, lang) {
       folded ? t('展开资料栏', 'Show details') : t('收起资料栏', 'Hide details'),
     );
     card.hidden = folded;
-    if (folded) demo?.pause();
+    if (folded) {
+      reader.close();
+      demo?.pause();
+    }
     scheduleNews();
     resize();
   }
@@ -2172,6 +2180,8 @@ export function startAtlas(layer, bitmap, lang) {
 
   const cleanup = () => {
     closed = true;
+    reader.dispose();
+    viewer.dispose();
     visibility.disconnect();
     railObserver.disconnect();
     stopDemo();

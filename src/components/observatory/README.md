@@ -1,6 +1,6 @@
 # 中微子观测站 / Neutrino Observatory
 
-`#/neutrino` mounts this atlas above the ENPG research introduction. Run `npm run dev` at the repository root and visit `/#/neutrino`. Start at TRIDENT; drag the globe or search for an experiment. Each colored dot at the top of the detail pane is a tab (arrow keys switch tabs). The fourth tab, where available, shows an illustrative event and an instrument drawing, not measured data.
+`#/neutrino` mounts this atlas above the ENPG research introduction. Run `npm run dev` at the repository root and visit `/#/neutrino`. Start at TRIDENT; drag the globe or search for an experiment. Each colored dot at the top of the detail pane is a tab (arrow keys switch tabs). On the third tab, expand 反应通道 to read the full text alongside the tables. It stays open when switching tabs until you close it. On the fourth tab, events and instrument drawings are illustrative, not measured data. Select a drawing and click it or press Enter to enlarge it; zoom with the wheel or pinch, then drag to pan. Click or press Escape to close.
 
 ## Data and maintenance
 

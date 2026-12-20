@@ -1,3 +1,6 @@
+#shell.b {
+  position: relative;
+}
 #shell.offscreen *,
 #shell.offscreen *::before,
 #shell.offscreen *::after {
