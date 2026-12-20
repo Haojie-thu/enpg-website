@@ -11,7 +11,7 @@ export const NeutrinoPage: React.FC = () => {
   const neutrinoPubs = publicationsData.filter((p) => p.category === 'Neutrino');
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
       <div className="space-y-3">
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           {t('大气与海洋中微子探测研究', 'Atmospheric & Deep-Sea Neutrino Detection')}
