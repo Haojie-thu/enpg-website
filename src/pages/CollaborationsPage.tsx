@@ -37,8 +37,8 @@ export const CollaborationsPage: React.FC = () => {
           </p>
           <p className="pt-1 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
             {t(
-              '依托日本理化学研究所放射性同位素束流工厂（RIBF）的 SAMURAI 大接收度超导二极磁铁与 SπRIT 时间投影室，开展丰中子放射性束流重离子碰撞（如 132Sn+124Sn）实验与理论合作：包括利用 π 谱比约束核物质对称能（PRL 2021）、核子有效质量约束（PLB 2024）、双 π HBT 关联提取中子皮分布（PLB 2025）及氘核重取向效应模拟（RDTM 2026）。',
-              'Collaborating at RIKEN RIBF with the SAMURAI large-acceptance superconducting dipole and SπRIT TPC on neutron-rich radioactive-beam collisions, probing symmetry energy via spectral pion ratios (PRL 2021), nucleon effective masses (PLB 2024), neutron skin via two-pion HBT (PLB 2025), and deuteron isovector reorientation (RDTM 2026).'
+              '依托日本理化学研究所放射性同位素束流工厂（RIBF）的 SAMURAI 大接收度超导二极磁铁，课题组围绕放射性束与极化氘核重靶散射实验开展探测器与模拟合作研究，发表氘核散射同位旋重取向效应模拟工作（RDTM 2026）。',
+              'Collaborating at RIKEN RIBF with the SAMURAI large-acceptance superconducting dipole spectrometer on detector and simulation studies for radioactive-beam and deuteron scattering experiments, including simulation studies of the isovector reorientation effect (RDTM 2026).'
             )}
           </p>
         </div>
