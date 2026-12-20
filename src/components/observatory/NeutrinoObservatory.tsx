@@ -4,7 +4,6 @@ import { FullscreenButton } from '../FullscreenButton';
 
 export function NeutrinoObservatory() {
   const { lang, t } = useApp();
-  const section = useRef<HTMLElement>(null);
   const layer = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [attempt, setAttempt] = useState(0);
@@ -35,18 +34,23 @@ export function NeutrinoObservatory() {
 
   return (
     <section
-      ref={section}
       aria-labelledby="observatory-title"
-      className="glass-panel flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-slate-950 fullscreen:rounded-none fullscreen:overflow-y-auto"
+      className="glass-panel flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-slate-950"
     >
       <div className="flex items-center justify-between gap-2 px-4 py-3 sm:px-5">
         <h2 id="observatory-title" className="font-bold text-slate-900 dark:text-white sm:text-lg">
           {t('中微子观测站', 'Neutrino Observatory')}
         </h2>
-        <FullscreenButton targetRef={section} />
+        {state === 'ready' && <FullscreenButton targetRef={layer} />}
       </div>
       <div className="relative h-[clamp(1000px,calc(800px+55vw),1120px)] min-h-0 flex-auto bg-[#050b16] min-[600px]:h-[900px] min-[852px]:h-[clamp(880px,82svh,920px)]">
-        <div data-observatory="" ref={layer} className="absolute inset-0" />
+        <div
+          data-observatory=""
+          aria-labelledby="observatory-title"
+          role="region"
+          ref={layer}
+          className="absolute inset-0"
+        />
         {state !== 'ready' && (
           <div
             role="status"

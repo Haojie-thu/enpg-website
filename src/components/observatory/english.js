@@ -47,6 +47,7 @@ export function english(root, fields) {
     find: 'Search experiments and places',
     about: 'Sources and scope',
     fold: 'Hide details',
+    'exit-fullscreen': 'Exit fullscreen',
     points: 'Drag or use arrow keys to rotate. Press Enter to search.',
     card: 'Experiment details',
     query: 'Search catalogue',

@@ -1,3 +1,6 @@
+:host(:not(:fullscreen)) #bar #exit-fullscreen {
+  display: none;
+}
 #shell.b {
   position: relative;
 }

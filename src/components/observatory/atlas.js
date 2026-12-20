@@ -2154,6 +2154,11 @@ export function startAtlas(layer, bitmap, lang) {
     mini = $('#mini');
   let closed = false;
   const fold = $('#fold');
+  const exitFullscreen = $('#exit-fullscreen');
+  exitFullscreen.title = exitFullscreen.getAttribute('aria-label');
+  exitFullscreen.onclick = () => {
+    if (document.fullscreenElement === layer) document.exitFullscreen().catch(() => {});
+  };
   const events = new AbortController(),
     signal = events.signal;
   const reader = createReader({ shell, layer, card, root, signal, t });
