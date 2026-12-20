@@ -1,6 +1,72 @@
 #shell.b {
   position: relative;
 }
+#card .info .ref-link {
+  float: right;
+  font-size: 12px;
+  font-weight: 400;
+  margin-inline-start: 6px;
+}
+#nu-sheet .principles .ic-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 9px;
+  margin: 13px 0;
+}
+#nu-sheet .principles .ic-pair figure {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  margin: 0;
+  align-items: end;
+}
+#nu-sheet .principles .ic-pair img {
+  object-fit: contain;
+  object-position: center bottom;
+  margin: 0;
+}
+#nu-sheet .principles .ic-pair figcaption {
+  margin: 0;
+  align-self: start;
+  overflow-wrap: anywhere;
+}
+#nu-sheet .principles figcaption small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+}
+#shell #card .info .nu-goals {
+  margin-bottom: 0;
+}
+#shell #card .info .nu-caption {
+  margin-top: 9px;
+}
+#shell #card .info .hero-photo {
+  margin-top: 8px;
+}
+#card .nu-scroll:has(.hero-photo) {
+  padding-block: 8px;
+}
+@container (max-width: 550px) {
+  #shell.immersive:not(.folded) .mapcol:has(+ #card .hero-photo) {
+    flex-basis: 33%;
+  }
+}
+@container (550px < width <= 800px) {
+  #nu-sheet .info:has(.hero-photo) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 16px;
+    align-content: start;
+  }
+  #shell #card .info .hero-photo {
+    grid-area: 1 / 1 / 6 / 2;
+    margin: 0;
+  }
+  #nu-sheet .info:has(.hero-photo) > :not(.hero-photo) {
+    grid-column: 2;
+  }
+}
 #shell.offscreen *,
 #shell.offscreen *::before,
 #shell.offscreen *::after {

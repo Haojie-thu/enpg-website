@@ -45,7 +45,7 @@ export function NeutrinoObservatory() {
         </h2>
         <FullscreenButton targetRef={section} />
       </div>
-      <div className="relative h-[880px] min-h-0 flex-auto bg-[#050b16] min-[852px]:h-[clamp(760px,82svh,890px)]">
+      <div className="relative h-[clamp(1000px,calc(800px+55vw),1120px)] min-h-0 flex-auto bg-[#050b16] min-[600px]:h-[900px] min-[852px]:h-[clamp(880px,82svh,920px)]">
         <div data-observatory="" ref={layer} className="absolute inset-0" />
         {state !== 'ready' && (
           <div

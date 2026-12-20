@@ -10,6 +10,10 @@ import catalog from './sources.json';
 import homes from './profiles.json';
 import initialNews from './news.json';
 import nuDossiers from './dossiers.json';
+import images from './images.json';
+
+// Use the deployment base, not the domain root (GitHub Pages runs under /enpg-website/).
+const imageURL = (image) => `${import.meta.env.BASE_URL}observatory/${image.file}`;
 import { nuGlyph } from './icons.js';
 import { english } from './english.js';
 
@@ -297,9 +301,27 @@ export function startAtlas(layer, bitmap, lang) {
     const src = m.url ? link(m.url, '依据') : '';
     return `<div class="audit" style="margin-top:10px;color:var(--muted);font-size:12px;line-height:1.7">${m.note ? `<div>${safe(m.note)}</div>` : ''}${src}  <time>核对 ${safe(m.date)}</time></div>`;
   }
+  function cover(id) {
+    const photo = images.covers[id];
+    if (!photo) return '';
+    return `<figure class="hero-photo"><img src="${imageURL(photo)}" width="${photo.w}" height="${photo.h}" decoding="async" alt="${safe(photo.alt)}"><small>${safe(photo.credit)}</small></figure>`;
+  }
+  function studyFigure(key, cls = 'ic-photo') {
+    const image = images.figures[key];
+    return `<figure class="${cls}"><img src="${imageURL(image)}" width="${image.w}" height="${image.h}" decoding="async" alt="${safe(image.alt)}"><figcaption>${safe(image.alt)}<small>${safe(image.credit)}</small></figcaption></figure>`;
+  }
+  function studyPhotos(keys) {
+    return keys.length === 2
+      ? `<div class="ic-pair">${keys.map((key) => studyFigure(key, '')).join('')}</div>`
+      : keys.map((key) => studyFigure(key)).join('');
+  }
   function detail(r) {
     const who = catalog[r.id];
-    return `<div class="identity"><svg class="badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${symbol(r)}"/></svg><div><div class="stamp">${stDot(r.state)}${safe(states[r.state])}</div><h3 class="name">${safe(r.name)}</h3></div></div>${who?.name ? `<div class="credit">${link(who.person, safe(who.name))} <span>${safe(who.role)}</span></div>` : ''}<div class="place">${safe(r.place)}</div><p class="position">${coords(r)}</p>`;
+    const badge = images.badges[r.id];
+    const icon = badge
+      ? `<img class="badge portrait" alt="${safe(r.name)}" src="${imageURL(badge)}" decoding="async">`
+      : `<svg class="badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${symbol(r)}"/></svg>`;
+    return `<div class="identity">${icon}<div><div class="stamp">${stDot(r.state)}${safe(states[r.state])}</div><h3 class="name">${safe(r.name)}</h3></div></div>${who?.name ? `<div class="credit">${link(who.person, safe(who.name))} <span>${safe(who.role)}</span></div>` : ''}<div class="place">${safe(r.place)}</div><p class="position">${coords(r)}</p>`;
   }
 
   // Keep this group stable until a new map target or filter is selected.
@@ -542,7 +564,7 @@ export function startAtlas(layer, bitmap, lang) {
   }
   function overview(a) {
     if (en)
-      return `<section class="info"><div class="tech">${safe(a.tech)}</div><p class="text">${safe(a.note)}</p><p>${link(catalog[a.id]?.url || homes[a.id]?.source || a.url, 'Source')}</p></section>`;
+      return `<section class="info"><div class="tech">${safe(a.tech)}</div><p class="text">${safe(a.note)}</p>${cover(a.id)}<p>${link(catalog[a.id]?.url || homes[a.id]?.source || a.url, 'Source')}</p></section>`;
     const ice = a.id === 'icecube',
       juno = a.id === 'juno';
     const goal = ice
@@ -564,7 +586,7 @@ export function startAtlas(layer, bitmap, lang) {
         ? `<h2 class="nu-caption">物理目标</h2><p>${safe(goal)}</p>`
         : '';
 
-    return `<section class="info"><div class="tech">${safe(a.tech)}</div><p class="text">${safe(note)}</p>${goals}<p>${link(catalog[a.id]?.url || info?.source || a.url, t('资料来源', 'Source'))}</p></section>`;
+    return `<section class="info"><div class="tech">${safe(a.tech)}<span class="ref-link">${link(catalog[a.id]?.url || info?.source || a.url, t('资料来源', 'Source'))}</span></div><p class="text">${safe(note)}</p>${cover(a.id)}${goals}</section>`;
   }
   function projectNews(a) {
     const info = homes[a.id];
@@ -589,6 +611,7 @@ export function startAtlas(layer, bitmap, lang) {
 
   function nuReadDossier(id) {
     const { parts, reactions, readout, intro, detail } = nuDossiers[id];
+    const { arr, events, devices } = images.studies[id];
 
     const table = (titles, rows) =>
       `<table class="ic-components" aria-label="${titles.join('、')}"><thead><tr>${titles.map((t) => `<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${rows.map(([a, b, d]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${d}</td></tr>`).join('')}</tbody></table>`;
@@ -603,9 +626,9 @@ export function startAtlas(layer, bitmap, lang) {
  #nu-sheet .principles .nu-note{margin:12px 0;line-height:1.65;text-wrap:pretty}
  #nu-sheet .principles .nu-note b{font-weight:550;color:var(--ink)}
  #nu-sheet .principles table{margin:0;width:100%;table-layout:fixed;overflow-wrap:anywhere}
- </style><h2>探测阵列</h2>${lead(0)}${table(['组成', '布设', '主要用途'], parts)}
- <h2 class="rx-head">反应通道</h2><p class="nu-lead rx-summary">${safe(intro[1])}</p>${table(['通道', '反应', '典型信号'], reactions)}${detail ? `<p class="nu-note">${detail}</p>` : ''}
- <h2>探测器构造</h2>${lead(2)}${table(['器件', '构型', '读出'], readout)}</div>`;
+ </style><h2>探测阵列</h2>${studyFigure(arr, 'ic-section')}${lead(0)}${table(['组成', '布设', '主要用途'], parts)}
+ <h2 class="rx-head">反应通道</h2><p class="nu-lead rx-summary">${safe(intro[1])}</p>${table(['通道', '反应', '典型信号'], reactions)}${detail ? `<p class="nu-note">${detail}</p>` : ''}${studyPhotos(events)}
+ <h2>探测器构造</h2>${lead(2)}${table(['器件', '构型', '读出'], readout)}${studyPhotos(devices)}</div>`;
   }
   const deepPrinciples = Object.fromEntries(
     Object.keys(nuDossiers).map((id) => [id, () => nuReadDossier(id)]),
@@ -1674,7 +1697,16 @@ export function startAtlas(layer, bitmap, lang) {
     el.innerHTML = '<span class="face"><span></span></span><small></small>';
     const face = el.firstChild;
     face.firstChild.textContent = r.name;
-    {
+    const badge = images.badges[r.id];
+    if (badge) {
+      const image = new Image();
+      image.alt = '';
+      image.draggable = false;
+      image.decoding = 'async';
+      image.loading = 'lazy';
+      image.src = imageURL(badge);
+      face.prepend(image);
+    } else {
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'),
         path = document.createElementNS(svg.namespaceURI, 'path');
       svg.setAttribute('viewBox', '0 0 24 24');
