@@ -2,7 +2,7 @@
   "amore": {
     "goals": [
       "用毫开尔文温区的钼酸盐闪烁晶体寻找钼-100无中微子双β衰变",
-      "将有效马约拉纳质量灵敏度推进到覆盖倒质量排序区间"
+      "把有效马约拉纳质量灵敏度提高到覆盖倒质量排序区间"
     ],
     "source": "https://amore.ibs.re.kr/",
     "web": "https://amore.ibs.re.kr/",
@@ -585,7 +585,7 @@
   "nexo": {
     "goals": [
       "用富集氙-136 寻找无中微子双贝塔衰变",
-      "将半衰期探测灵敏度推进至 10²⁸ 年量级"
+      "把半衰期探测灵敏度提高到 10²⁸ 年量级"
     ],
     "source": "https://nexo.llnl.gov/nexo-overview",
     "web": "https://nexo.llnl.gov/",
@@ -782,7 +782,7 @@
   "snolab": {
     "goals": [
       "提供深地下洁净空间和工程运行支持，减小宇宙线干扰",
-      "承载天体粒子物理实验，并支持生命科学和量子技术研究"
+      "用于天体粒子物理实验，并支持生命科学和量子技术研究"
     ],
     "source": "https://www.snolab.ca/about/about-snolab/",
     "web": "https://www.snolab.ca/",
@@ -828,7 +828,7 @@
   "supl": {
     "goals": [
       "提供深地下低本底环境，支持高精度测量和材料筛查",
-      "承载 SABRE South，搜寻暗物质候选粒子 WIMP"
+      "安置 SABRE South，搜寻暗物质候选粒子 WIMP"
     ],
     "source": "https://supl.org.au/research-at-supl",
     "web": "https://supl.org.au/",
@@ -843,7 +843,7 @@
   "surf": {
     "goals": [
       "提供深地下低宇宙线环境，支持暗物质搜寻和中微子性质研究",
-      "承载微生物、地热与工程等跨学科实验"
+      "用于微生物、地热与工程等跨学科实验"
     ],
     "source": "https://sanfordlab.org/about-the-facility",
     "web": "https://www.sanfordlab.org/",
@@ -906,7 +906,7 @@
   "yemilab": {
     "goals": [
       "提供深地下实验空间，支持 COSINE 暗物质搜寻",
-      "承载 AMoRE，搜寻钼-100 无中微子双 β 衰变",
+      "安置 AMoRE，搜寻钼-100 无中微子双 β 衰变",
       "支持低本底技术及跨学科研究"
     ],
     "source": "https://indico.ibs.re.kr/event/701/contributions/7234/",

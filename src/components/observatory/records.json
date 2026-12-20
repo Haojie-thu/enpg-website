@@ -1047,7 +1047,7 @@
       "accelerator"
     ],
     "tech": "强流中微子束方案",
-    "note": "瞄准第二振荡极大附近的轻子 CP 破坏测量。",
+    "note": "在第二振荡极大附近测量轻子 CP 破坏。",
     "url": "https://neutrino-atlas.com/terms/essnusb/",
     "web": "https://essnusb.eu/",
     "en": {
@@ -1312,7 +1312,7 @@
       "astrophysical"
     ],
     "tech": "水切伦科夫方案",
-    "note": "瞄准银河系高能中微子源，候选区域不作确定站址。",
+    "note": "寻找银河系高能中微子源，候选区域不作确定站址。",
     "url": "https://neutrino-atlas.com/terms/hunt/",
     "web": "",
     "en": {

@@ -1182,7 +1182,7 @@ function nuDeviceArt(key, desc) {
       circle(142, 163, 6, amber);
     tag(-1, 21, 127, 61, 'SiPM');
     tag(1, 278, 260, 224, '波移光纤', mint);
-    tag(-1, 271, 142, 163, '氩闪烁光', gold);
+    tag(-1, 278, 142, 163, '氩闪烁光', gold);
   } else if (key === 'cocsi' || key === 'coar') {
     const ar = key === 'coar';
     art =
@@ -2081,8 +2081,8 @@ function mountIce(sheet) {
   sheet.append(box);
   // Markup uses only fixed local labels and scheme-checked, escaped reference links.
   box.innerHTML = `<div class="ice-line"><div class="filters"><label class="select"><select aria-label="演示通道"></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 6 5 5 5-5"/></svg></label><button data-play></button><button data-reset aria-label="从头播放">${nuGlyph('reset')}</button></div>
- <div class="ic-dots"><button data-ic-view="event" aria-label="事例演示" aria-pressed="true"></button><button data-ic-view="dom" aria-label="光学模块" aria-pressed="false"></button></div></div>
- <div class="ice-stage"><canvas role="img"></canvas><div class="ice-key"><span>相对到光时间</span>早<i></i>晚<span class="charge"><b></b><b></b><b></b>相对积分电荷</span></div></div><div class="ic-caption" aria-live="polite"></div> `;
+ <div class="ic-dots"><button data-ic-view="event" aria-label="事例演示" aria-pressed="true"></button><button data-ic-view="dom" aria-label="探测器构造" aria-pressed="false"></button></div></div>
+ <div class="ice-stage"><canvas role="img"></canvas><div class="ice-key"><span>到光时间</span>早<i></i>晚<span class="charge"><b></b><b></b><b></b>相对积分电荷</span></div></div><div class="ic-caption" aria-live="polite"></div> `;
   const el = (s) => box.querySelector(s),
     canvas = el('canvas'),
     c = canvas.getContext('2d'),
@@ -2347,7 +2347,7 @@ function mountJuno(sheet) {
   sheet.append(box);
   box.innerHTML = `<div class="ice-line"><div class="filters"><label class="select"><select aria-label="演示通道"></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 6 5 5 5-5"/></svg></label><button data-play></button><button data-reset aria-label="从头播放">${nuGlyph('reset')}</button></div>
  <div class="ic-dots"><button data-ic-view="event" aria-label="事例演示" aria-pressed="true"></button><button data-ic-view="dom" aria-label="探测器构造" aria-pressed="false"></button></div></div>
- <div class="ice-stage"><canvas role="img"></canvas><canvas class="jn-trace" aria-hidden="true"></canvas><div class="ice-key"><span>相对到光时间</span>早<i></i>晚<span class="charge"><b></b><b></b><b></b>相对光子数</span></div></div><div class="ic-caption" aria-live="polite"></div>`;
+ <div class="ice-stage"><canvas role="img"></canvas><canvas class="jn-trace" aria-hidden="true"></canvas><div class="ice-key"><span>到光时间</span>早<i></i>晚<span class="charge"><b></b><b></b><b></b>相对光子数</span></div></div><div class="ic-caption" aria-live="polite"></div>`;
   const el = (s) => box.querySelector(s),
     canvas = el('canvas'),
     c = canvas.getContext('2d'),
@@ -3199,7 +3199,7 @@ function mountKm3(sheet, mode) {
   }
   const eventNames = isOrca
     ? ['上行 μ 子', '电子簇射', 'ντ 出现', '海水光学本底']
-    : ['高能 μ 子', '高能簇射', 'ντ 双簇射', '近水平径迹'];
+    : ['高能 μ 子', '高能簇射', 'ντ 双级联', '近水平径迹'];
   const eventDesc = isOrca
     ? ['上行 μ 子短径迹', '电子与强子级联', 'ντ 出现 · 单级联事例', '海水中的零散光学噪声']
     : ['高能 μ 子穿行径迹', '高能级联', 'τ 产生与衰变 · 双级联', '近水平 μ 子与局部能损'];
@@ -4076,7 +4076,7 @@ function seaScenes(A, site) {
             [0.26, 0.28],
             [-0.32, 0.4],
           ])[k];
-  const legend = () => ['相对到光时间', '相对电荷'];
+  const legend = () => ['到光时间', '相对电荷'];
   const circle = (n, r, x = 0, y = 0, a = 0) =>
     Array.from({ length: n }, (_, i) => [
       x + r * cos(a + (2 * PI * i) / n),
@@ -4198,7 +4198,7 @@ function mountLightStudy(sheet, id) {
   sheet.append(box);
   box.innerHTML = `<div class="ice-line"><div class="filters"><label class="select"><select aria-label="演示通道"></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 6 5 5 5-5"/></svg></label><button data-play></button><button data-reset aria-label="从头播放">${nuGlyph('reset')}</button></div>
  <div class="ic-dots"><button data-ic-view="event" aria-label="事例演示" aria-pressed="true"></button><button data-ic-view="dom" aria-label="探测器构造" aria-pressed="false"></button></div></div>
- <div class="ice-stage"><canvas role="img"></canvas><div class="ice-key"><span>相对到光时间</span>早<i></i>晚<span class="charge"><b></b><b></b><b></b>相对电荷</span></div></div><div class="ic-caption" aria-live="polite"></div>`;
+ <div class="ice-stage"><canvas role="img"></canvas><div class="ice-key"><span>到光时间</span>早<i></i>晚<span class="charge"><b></b><b></b><b></b>相对电荷</span></div></div><div class="ic-caption" aria-live="polite"></div>`;
   const canvas = box.querySelector('canvas'),
     c = canvas.getContext('2d');
   const cyan = '#83e2ff',
@@ -4858,7 +4858,7 @@ function mountAstroStudy(sheet, id) {
   sheet.append(box);
   box.innerHTML = `<div class="ice-line"><div class="filters"><label class="select"><select aria-label="演示通道"></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 6 5 5 5-5"/></svg></label><button data-play></button><button data-reset aria-label="从头播放">${nuGlyph('reset')}</button></div>
  <div class="ic-dots"><button data-ic-view="event" aria-label="事例演示" aria-pressed="true"></button><button data-ic-view="dom" aria-label="探测器构造" aria-pressed="false"></button></div></div>
- <div class="ice-stage"><canvas role="img"></canvas><div class="ice-key"><span>相对到光时间</span>早<i></i>晚<span class="charge"><b></b><b></b><b></b>相对电荷</span></div></div><div class="ic-caption" aria-live="polite"></div>`;
+ <div class="ice-stage"><canvas role="img"></canvas><div class="ice-key"><span>到光时间</span>早<i></i>晚<span class="charge"><b></b><b></b><b></b>相对电荷</span></div></div><div class="ic-caption" aria-live="polite"></div>`;
   const canvas = box.querySelector('canvas'),
     c = canvas.getContext('2d');
   const cyan = '#83e2ff',
@@ -5426,7 +5426,7 @@ function mountNewStudy(sheet, id) {
   sheet.append(box);
   box.innerHTML = `<div class="ice-line"><div class="filters"><label class="select"><select aria-label="演示通道"></select><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 6 5 5 5-5"/></svg></label><button data-play></button><button data-reset aria-label="从头播放">${nuGlyph('reset')}</button></div>
  <div class="ic-dots"><button data-ic-view="event" aria-label="事例演示" aria-pressed="true"></button><button data-ic-view="dom" aria-label="探测器构造" aria-pressed="false"></button></div></div>
- <div class="ice-stage"><canvas role="img"></canvas><div class="ice-key"><span>相对到光时间</span>早<i></i>晚<span class="charge"><b></b><b></b><b></b>相对电荷</span></div></div><div class="ic-caption" aria-live="polite"></div>`;
+ <div class="ice-stage"><canvas role="img"></canvas><div class="ice-key"><span>到光时间</span>早<i></i>晚<span class="charge"><b></b><b></b><b></b>相对电荷</span></div></div><div class="ic-caption" aria-live="polite"></div>`;
   const canvas = box.querySelector('canvas'),
     c = canvas.getContext('2d');
   const cyan = '#83e2ff',
@@ -5530,10 +5530,10 @@ function mountNewStudy(sheet, id) {
       ],
     ],
     co27: [
-      ['瞬发 νμ', '延迟 νₑ', '延迟反 νμ', '电子反冲'],
+      ['瞬发 νμ', '延迟 νe', '延迟 ν̄μ', '电子反冲'],
       [
         'π⁺ 静止衰变产生 νμ，核反冲激发晶体闪烁。',
-        'μ⁺ 衰变产生 νₑ，锗核反冲形成电离信号。',
+        'μ⁺ 衰变产生 νe，锗核反冲形成电离信号。',
         'μ⁺ 衰变产生反 μ 中微子，氩核反冲激发闪烁。',
         '电子反冲是低能闪烁测量的一类本底。',
       ],
@@ -5723,7 +5723,7 @@ function mountNewStudy(sheet, id) {
     label(44, H * 0.55, late ? 'μ⁺ 衰变' : 'π⁺ 衰变', amber, 'center', 11);
     if (late && t < 0.38) pulse(...src, 17, t / 0.38, mint);
     if (t > at - 0.21) arrow(src, mix(src, target, appear(t, at - 0.21, at)), cyan);
-    label(105, H * 0.29, ['νμ', 'νₑ', 'ν̄μ', 'νμ'][k], cyan);
+    label(105, H * 0.29, ['νμ', 'νe', 'ν̄μ', 'νμ'][k], cyan);
     for (let i = 0; i < (k === 3 ? 1 : 19); i++) {
       const r = 2.3 * sqrt(i);
       circle([target[0] + r * cos(i * 2.4), target[1] + r * sin(i * 2.4)], 2.3, i % 2 ? amber : soft);
@@ -5793,7 +5793,8 @@ function mountNewStudy(sheet, id) {
       track(q, [305, H * 0.75], 0.36, 0.86, cyan);
       if (t > 0.36) {
         flare(q, t - 0.36, mint);
-        label(156, H * 0.29, '衰变顶点', mint);
+        line([172, H * 0.225], q, mint + '88', 0.85, [2, 2]);
+        label(178, H * 0.195, '衰变顶点', mint);
       }
     }
     label(170, H * 0.066, '钨板与乳胶膜 · 逐层重建', soft);
@@ -5969,7 +5970,7 @@ function mountNewStudy(sheet, id) {
       label(121, H * 0.49, '空气中衰变', mint, 'center', 11);
       label(247, H * 0.215, '簇射横向展开', soft, 'center', 11);
       line([245, H * 0.25], [231, H * 0.4], lineCol);
-      label(275, H * 0.804, '地面取样', amber, 'center', 10.5);
+      label(280, H * 0.845, '地面取样', amber, 'center', 10.5);
       if (t > 0.26) flare(p, t - 0.26, white);
       line(start, mix(start, [63, y], sat(t / 0.12)), amber, 1.5, [3, 2]);
       if (t > 0.12) arrow([63, y], mix([63, y], p, appear(t, 0.12, 0.26)), mint);
