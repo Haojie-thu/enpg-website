@@ -1,0 +1,1836 @@
+{
+  "covers": {
+    "amore": {
+      "file": "covers/amore-35859453c6.webp",
+      "w": 540,
+      "h": 338,
+      "alt": "AMoRE-II 所在的韩国旌善 Yemilab 地下实验室上方山区",
+      "credit": "IBS Yemilab"
+    },
+    "annie": {
+      "file": "covers/annie-f8d8c787e5.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "ANNIE 水箱吊入费米实验室 SciBooNE 实验楼",
+      "credit": "Reidar Hahn / Fermilab"
+    },
+    "ara": {
+      "file": "covers/ara-48742674ed.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "南极点冰原上的 ARA 探测阵列施工现场",
+      "credit": "Justin Gilbert／NSF／ARA"
+    },
+    "arca": {
+      "file": "covers/arca-1f2fd009d0.webp",
+      "w": 656,
+      "h": 410,
+      "alt": "意大利西西里波尔托帕洛的 KM3NeT／ARCA 岸站",
+      "credit": "KM3NeT 合作组"
+    },
+    "baikal-gvd": {
+      "file": "covers/baikal-gvd-eeca92a33f.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "2026 年贝加尔湖冰面上的 Baikal-GVD 布放作业区",
+      "credit": "Bair Shaibonov／联合核研究所（JINR）"
+    },
+    "baksan-observatory": {
+      "file": "covers/baksan-observatory-2bf409d44f.webp",
+      "w": 900,
+      "h": 676,
+      "alt": "巴克桑峡谷中的巴克桑中微子天文台",
+      "credit": "俄罗斯科学院核研究所（INR RAS）"
+    },
+    "baksan-scintillation-telescope": {
+      "file": "covers/baksan-scintillation-telescope-a3214d755a.webp",
+      "w": 900,
+      "h": 605,
+      "alt": "巴克桑地下闪烁体望远镜的探测器阵列",
+      "credit": "俄罗斯科学院核研究所（INR RAS）"
+    },
+    "bnb": {
+      "file": "covers/bnb-aecdce24a6.webp",
+      "w": 900,
+      "h": 701,
+      "alt": "费米实验室 Booster 中微子束线的磁聚焦喇叭",
+      "credit": "Fermilab"
+    },
+    "boulby": {
+      "file": "covers/boulby-8fc62ba91e.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "英国布尔比矿区航拍，布尔比地下实验室位于矿区下方",
+      "credit": "ICL Boulby"
+    },
+    "candles": {
+      "file": "covers/candles-12b37c37a9.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "CANDLES 地下实验室内的探测器水箱与检修平台",
+      "credit": "大阪大学核物理研究中心（RCNP）"
+    },
+    "canfranc": {
+      "file": "covers/canfranc-56ddefc3f3.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "坎弗兰克地下实验室设施相册中的铁路隧道入口",
+      "credit": "坎弗兰克地下实验室（LSC）"
+    },
+    "cjpl": {
+      "file": "covers/cjpl-ce28a0601e.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "中国锦屏地下实验室所在的锦屏山隧道入口",
+      "credit": "中国锦屏地下实验室"
+    },
+    "coherent": {
+      "file": "covers/coherent-a61897b822.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "橡树岭国家实验室中微子走廊内的 COHERENT NEPton 探测器",
+      "credit": "COHERENT 合作组"
+    },
+    "connie": {
+      "file": "covers/connie-b6734e5ad4.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "CONNIE 实验所在的巴西安格拉 2 号核电站航拍",
+      "credit": "Eletronuclear"
+    },
+    "cupid": {
+      "file": "covers/cupid-85eea7a7b2.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "远眺 CUPID 所在的格兰萨索国家实验室地面园区",
+      "credit": "INFN 格兰萨索国家实验室（LNGS）"
+    },
+    "danss": {
+      "file": "covers/danss-184cbc2c72.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "DANSS 所在的俄罗斯卡利宁核电站航拍；探测器在 4 号机组反应堆下方",
+      "credit": "Е. Фадин／卡利宁核电站·Rosenergoatom"
+    },
+    "dune": {
+      "file": "covers/dune-664fd696fc.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "DUNE 远端洞室开挖时，将岩石运入露天矿坑的地面输送带",
+      "credit": "Stephen Kenny / Sanford Underground Research Facility"
+    },
+    "essnusb": {
+      "file": "covers/essnusb-790177403b.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "瑞典隆德欧洲散裂中子源（ESS）航拍，ESSnuSB 拟依托该设施",
+      "credit": "Michael Gartner／Gartner Film（ESS 媒体库）"
+    },
+    "faser": {
+      "file": "covers/faser-050ff06758.webp",
+      "w": 819,
+      "h": 512,
+      "alt": "FASER 安装前的 CERN TI12 地下隧道入口",
+      "credit": "FASER 合作组／CERN"
+    },
+    "grand": {
+      "file": "covers/grand-143b65e7dc.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "甘肃小独山附近戈壁上的 GRANDProto300 无线电探测天线",
+      "credit": "GRAND 合作组"
+    },
+    "halo": {
+      "file": "covers/halo-8198d30c86.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "SNOLAB 地下的 HALO 探测器（右）与读出电子设备（左）",
+      "credit": "SNOLAB"
+    },
+    "hunt": {
+      "file": "covers/hunt-aed7f081f9.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "HUNT 预研“海星计划”在海南岛东南海域进行甲板作业",
+      "credit": "中国海洋大学"
+    },
+    "hyper-kamiokande": {
+      "file": "covers/hyper-kamiokande-c7edc28e75.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "建设中的 Hyper-Kamiokande 通行隧道入口",
+      "credit": "东京大学宇宙线研究所神冈观测所"
+    },
+    "icarus": {
+      "file": "covers/icarus-9714a02622.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "费米实验室 ICARUS 实验楼与饰有中微子事件图案的铝立面",
+      "credit": "James Steinkamp"
+    },
+    "icecube": {
+      "file": "covers/icecube-3f6908da32.webp",
+      "w": 1110,
+      "h": 621,
+      "alt": "南极雪原上的 IceCube 实验室",
+      "credit": "IceCube Lab · 南极点"
+    },
+    "icecube-gen2": {
+      "file": "covers/icecube-gen2-e0a65ff972.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "极光下的南极点 IceCube 实验室，未来亦将作为 IceCube-Gen2 的控制中心",
+      "credit": "Ilya Bodo／IceCube／NSF"
+    },
+    "ino-ical": {
+      "file": "covers/ino-ical-00d5680ccb.webp",
+      "w": 1143,
+      "h": 714,
+      "alt": "安装在马杜赖的 INO Mini-ICAL 原型探测器磁体",
+      "credit": "Bhabha Atomic Research Centre（BARC）"
+    },
+    "j-parc-beam": {
+      "file": "covers/j-parc-beam-bb2e2f825a.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "J-PARC 中微子束线靶站建筑航拍",
+      "credit": "J-PARC"
+    },
+    "jinping-neutrino-experiment": {
+      "file": "covers/jinping-neutrino-experiment-b83ee6cab3.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "锦屏中微子百吨级实验的地下 D2 大厅",
+      "credit": "锦屏中微子实验合作组"
+    },
+    "jsns2": {
+      "file": "covers/jsns2-052b679e36.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "JSNS² 所在的 J-PARC 物质与生命科学实验设施（MLF）西侧航拍",
+      "credit": "J-PARC"
+    },
+    "juno": {
+      "file": "covers/juno-d063d5d605.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "江门中微子实验（JUNO）斜井园区航拍",
+      "credit": "中国科学院高能物理研究所"
+    },
+    "kamioka": {
+      "file": "covers/kamioka-eb667c6519.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "从神冈一侧拍摄的神冈观测所地面研究楼",
+      "credit": "东京大学宇宙线研究所神冈观测所"
+    },
+    "lbnf": {
+      "file": "covers/lbnf-1531e28001.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "费米实验室 LBNF 近端场址的土方施工航拍",
+      "credit": "Ryan Postel / Fermilab"
+    },
+    "legend": {
+      "file": "covers/legend-a900a7d7ab.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "LEGEND-200 所在的意大利格兰萨索山区",
+      "credit": "LEGEND 合作组"
+    },
+    "lngs": {
+      "file": "covers/lngs-9d9f186001.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "格兰萨索国家实验室地面设施与背后的山脉",
+      "credit": "INFN 格兰萨索国家实验室（LNGS）"
+    },
+    "lvd": {
+      "file": "covers/lvd-11b2fa1b4c.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "格兰萨索地下实验室内的 LVD 探测器及检修平台",
+      "credit": "Yury Suvorov／INFN 格兰萨索国家实验室（LNGS）"
+    },
+    "modane": {
+      "file": "covers/modane-729a01379d.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "法国莫达讷地下实验室的 Carré Sciences 地面楼",
+      "credit": "莫达讷地下实验室（LSM）／CNRS·IN2P3 图库"
+    },
+    "na61-shine": {
+      "file": "covers/na61-shine-7e6d5d056d.webp",
+      "w": 1080,
+      "h": 675,
+      "alt": "CERN 北区 EHN1 实验大厅，NA61/SHINE 装置位于右侧",
+      "credit": "CERN（CERN-PHOTO-202001-006-9）"
+    },
+    "nexo": {
+      "file": "covers/nexo-45d1c1c926.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "nEXO 曾拟使用的 SNOLAB 地下 Cryopit 洞室",
+      "credit": "John Dow / SNOLAB"
+    },
+    "next": {
+      "file": "covers/next-f8d89dbe09.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "坎弗兰克地下实验室内的 NEXT-100 探测器舱体",
+      "credit": "NEXT 合作组"
+    },
+    "nova": {
+      "file": "covers/nova-b9ecec3f3d.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "明尼苏达州阿什河 NOvA 远端探测器场址的施工航拍",
+      "credit": "Dan Traska / Einarson Flying Service"
+    },
+    "nucleus": {
+      "file": "covers/nucleus-e9c0a95931.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "法国绍兹（Chooz B）核电站航拍，NUCLEUS 实验设于该站",
+      "credit": "Jean-Louis Burnod／法国电力集团（EDF）"
+    },
+    "nugen": {
+      "file": "covers/nugen-2a49b59d97.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "湖对岸的卡利宁核电站；νGeN 设在 3 号机组反应堆下方",
+      "credit": "卡利宁核电站通讯部门／Rosenergoatom"
+    },
+    "numi": {
+      "file": "covers/numi-1ca87ce853.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "费米实验室 NuMI／MINOS 近端设施地面建筑的施工航拍",
+      "credit": "Fermilab"
+    },
+    "orca": {
+      "file": "covers/orca-317d884813.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "Castor 作业船甲板上等待布放的四套 KM3NeT／ORCA 探测单元",
+      "credit": "KM3NeT 合作组"
+    },
+    "p-one": {
+      "file": "covers/p-one-bb92320b3a.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "在加拿大温哥华格兰维尔岛进行浅水测试的 P-ONE-1 首根探测串列",
+      "credit": "Christian Spannfellner／P-ONE"
+    },
+    "pierre-auger": {
+      "file": "covers/pierre-auger-f869bc2869.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "阿根廷皮埃尔·奥热天文台地面阵列的水切伦科夫探测站",
+      "credit": "皮埃尔·奥热合作组"
+    },
+    "project-8": {
+      "file": "covers/project-8-11160b165e.webp",
+      "w": 1000,
+      "h": 625,
+      "alt": "Project 8 二期实验区与回旋辐射发射谱装置",
+      "credit": "Project 8 合作组"
+    },
+    "ptolemy": {
+      "file": "covers/ptolemy-1d41549e59.webp",
+      "w": 900,
+      "h": 604,
+      "alt": "Chris Tully 在普林斯顿等离子体物理实验室调试 PTOLEMY 原型装置",
+      "credit": "Elle Starkman / Princeton Plasma Physics Laboratory"
+    },
+    "ricochet": {
+      "file": "covers/ricochet-72b5eb6579.webp",
+      "w": 720,
+      "h": 450,
+      "alt": "法国格勒诺布尔 ILL 高通量反应堆厂房夜景，Ricochet 设于该反应堆设施内",
+      "credit": "劳厄–朗之万研究所（ILL）"
+    },
+    "rno-g": {
+      "file": "covers/rno-g-2f491acde4.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "格陵兰冰盖萨米特站的 RNO-G 无线电中微子探测阵列布放现场",
+      "credit": "威斯康星冰立方粒子天体物理中心（WIPAC）"
+    },
+    "sage": {
+      "file": "covers/sage-2135a18c92.webp",
+      "w": 900,
+      "h": 638,
+      "alt": "巴克桑地下实验大厅中的 SAGE 镓锗中微子实验装置",
+      "credit": "俄罗斯科学院核研究所（INR RAS）"
+    },
+    "sbnd": {
+      "file": "covers/sbnd-417da33d7b.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "费米实验室 SBND 近端探测器实验楼与折叠式吊装入口",
+      "credit": "James Steinkamp"
+    },
+    "snews": {
+      "file": "covers/snews-47d74aa739.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "SNEWS 成员探测器超级神冈的水箱内景，摄于 2006 年启动注水时",
+      "credit": "超级神冈／东京大学宇宙线研究所神冈观测所"
+    },
+    "sno-plus": {
+      "file": "covers/sno-plus-e63711fb91.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "升级施工期间的 SNO+ 地下探测器洞室",
+      "credit": "SNOLAB"
+    },
+    "snolab": {
+      "file": "covers/snolab-1b67ef3e45.webp",
+      "w": 1080,
+      "h": 675,
+      "alt": "加拿大萨德伯里附近的 SNOLAB 地面实验设施",
+      "credit": "Matheson Constructors"
+    },
+    "sns": {
+      "file": "covers/sns-c32b7429ca.webp",
+      "w": 960,
+      "h": 600,
+      "alt": "美国橡树岭国家实验室散裂中子源 SNS 设施航拍",
+      "credit": "Oak Ridge National Laboratory"
+    },
+    "super-kamiokande": {
+      "file": "covers/super-kamiokande-ceef2b2289.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "通往 Super-Kamiokande 地下实验区的跡津矿坑入口雪景",
+      "credit": "东京大学宇宙线研究所神冈观测所"
+    },
+    "supl": {
+      "file": "covers/supl-463d5ad98b.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "澳大利亚斯托尔金矿航拍，SUPL 地下物理实验室位于该矿内",
+      "credit": "Stawell Gold Mines"
+    },
+    "surf": {
+      "file": "covers/surf-c4ff5f9cbf.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "桑福德地下研究设施的耶茨行政楼与后方耶茨竖井井架",
+      "credit": "LZ 合作组 / Berkeley Lab"
+    },
+    "t2k": {
+      "file": "covers/t2k-646c00a077.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "设有 T2K 近端探测器的 J-PARC 中微子监测楼",
+      "credit": "J-PARC"
+    },
+    "tao": {
+      "file": "covers/tao-b9d5c941c0.webp",
+      "w": 1080,
+      "h": 675,
+      "alt": "台山反中微子实验（TAO）所在的台山核电站航拍",
+      "credit": "中国广核集团（中广核）"
+    },
+    "texono": {
+      "file": "covers/texono-8ca204da4e.webp",
+      "w": 1160,
+      "h": 725,
+      "alt": "TEXONO 实验所在的国圣核电厂外景",
+      "credit": "TEXONO 合作组／中央研究院物理研究所"
+    },
+    "theia": {
+      "file": "covers/theia-5bb6649707.webp",
+      "w": 1160,
+      "h": 742,
+      "alt": "为 Theia 验证技术的 Eos 原型装置",
+      "credit": "Eos 原型 · NINO / Berkeley"
+    },
+    "trident": {
+      "file": "covers/trident-74f57e2604.webp",
+      "w": 1016,
+      "h": 635,
+      "alt": "海铃计划的“蜘蛛系统”在海试时由作业船吊至海面上方",
+      "credit": "上海交通大学李政道研究所／海铃计划"
+    },
+    "yemilab": {
+      "file": "covers/yemilab-15e42d7b62.webp",
+      "w": 920,
+      "h": 575,
+      "alt": "韩国旌善 Yemilab 建设期间的地下通行隧道",
+      "credit": "韩国基础科学研究院（IBS）"
+    }
+  },
+  "figures": {
+    "al_3": {
+      "file": "figures/al_3-11d01ee2ac.webp",
+      "w": 1080,
+      "h": 810,
+      "alt": "LAPPD 测试平台",
+      "credit": "Fermilab"
+    },
+    "anF_2": {
+      "file": "figures/anf_2-3eb8f3cadb.webp",
+      "w": 640,
+      "h": 960,
+      "alt": "水罐光电管支架",
+      "credit": "Reidar Hahn / Fermilab"
+    },
+    "anF_3": {
+      "file": "figures/anf_3-15c6cf510e.webp",
+      "w": 972,
+      "h": 797,
+      "alt": "ANNIE 二期布局 · 束流从左侧入射",
+      "credit": "ANNIE / Fermilab"
+    },
+    "anF_4": {
+      "file": "figures/anf_4-e40b8c1cf0.webp",
+      "w": 968,
+      "h": 941,
+      "alt": "水罐光电管展开图与下游 μ 子径迹",
+      "credit": "ANNIE / Fermilab"
+    },
+    "au_4": {
+      "file": "figures/au_4-bc817f1a26.webp",
+      "w": 551,
+      "h": 367,
+      "alt": "水切伦科夫站剖面",
+      "credit": "Pierre Auger Collaboration"
+    },
+    "au_7": {
+      "file": "figures/au_7-22db1f606a.webp",
+      "w": 300,
+      "h": 279,
+      "alt": "地表阵列与荧光望远镜联合观测",
+      "credit": "Pierre Auger Collaboration"
+    },
+    "augg_2": {
+      "file": "figures/augg_2-8cadf9e64e.webp",
+      "w": 1080,
+      "h": 725,
+      "alt": "地表探测站",
+      "credit": "Pierre Auger Collaboration"
+    },
+    "augg_3": {
+      "file": "figures/augg_3-83e296f114.webp",
+      "w": 800,
+      "h": 600,
+      "alt": "荧光望远镜相机",
+      "credit": "Pierre Auger Collaboration"
+    },
+    "d2_2": {
+      "file": "figures/d2_2-0e09de9d13.webp",
+      "w": 555,
+      "h": 414,
+      "alt": "水平漂移模块的阳极与阴极平面",
+      "credit": "DUNE / Fermilab"
+    },
+    "d2_4": {
+      "file": "figures/d2_4-c8594412fc.webp",
+      "w": 1024,
+      "h": 453,
+      "alt": "阳极平面组件的丝层排布",
+      "credit": "DUNE / Fermilab"
+    },
+    "du_1": {
+      "file": "figures/du_1-b65b9d00bf.webp",
+      "w": 936,
+      "h": 596,
+      "alt": "散裂中子源与中微子走廊",
+      "credit": "COHERENT Collaboration / Duke"
+    },
+    "du_12": {
+      "file": "figures/du_12-034a4f2c86.webp",
+      "w": 720,
+      "h": 960,
+      "alt": "早期 CsI[Na] 装配",
+      "credit": "COHERENT Collaboration / Duke"
+    },
+    "du_4": {
+      "file": "figures/du_4-4856d0aba0.webp",
+      "w": 512,
+      "h": 384,
+      "alt": "点接触锗探测器",
+      "credit": "COHERENT Collaboration / Duke"
+    },
+    "dut_2": {
+      "file": "figures/dut_2-4e84f72056.webp",
+      "w": 1080,
+      "h": 507,
+      "alt": "ProtoDUNE 宇宙线 μ 子径迹的三幅丝面投影",
+      "credit": "DUNE / CERN"
+    },
+    "dux_4": {
+      "file": "figures/dux_4-86329cf72e.webp",
+      "w": 1024,
+      "h": 576,
+      "alt": "DUNE 远端液氩探测模块",
+      "credit": "Fermilab"
+    },
+    "fa_8": {
+      "file": "figures/fa_8-369e3711aa.webp",
+      "w": 1080,
+      "h": 385,
+      "alt": "电子味带电流候选",
+      "credit": "FASER Collaboration"
+    },
+    "fa_9": {
+      "file": "figures/fa_9-d635f3c28f.webp",
+      "w": 1080,
+      "h": 385,
+      "alt": "μ 味带电流候选",
+      "credit": "FASER Collaboration"
+    },
+    "fdes_1": {
+      "file": "figures/fdes_1-8f3fc4e768.webp",
+      "w": 1080,
+      "h": 631,
+      "alt": "FASERν 位于下游谱仪前方",
+      "credit": "FASER Collaboration"
+    },
+    "fdes_2": {
+      "file": "figures/fdes_2-0836e54b14.webp",
+      "w": 1034,
+      "h": 786,
+      "alt": "钨与乳胶靶堆在整机中的位置",
+      "credit": "FASER Collaboration"
+    },
+    "gen_6": {
+      "file": "figures/gen_6-ce65c313b7.webp",
+      "w": 768,
+      "h": 480,
+      "alt": "射电站与光学串的布设尺度",
+      "credit": "IceCube-Gen2 Collaboration"
+    },
+    "gen_7": {
+      "file": "figures/gen_7-e22672e619.webp",
+      "w": 1080,
+      "h": 840,
+      "alt": "射电站设计",
+      "credit": "IceCube-Gen2 Collaboration"
+    },
+    "gena_2": {
+      "file": "figures/gena_2-1d5d268d1d.webp",
+      "w": 1080,
+      "h": 810,
+      "alt": "IceCube-Gen2 · 光学、地表与射电阵列方案",
+      "credit": "WIPAC / ICEHAP"
+    },
+    "gena_3": {
+      "file": "figures/gena_3-6044edf456.webp",
+      "w": 1080,
+      "h": 720,
+      "alt": "LOM-18 光学模块原型",
+      "credit": "Yuya Makino / IceCube / NSF"
+    },
+    "gpa_2": {
+      "file": "figures/gpa_2-70de9bdab5.webp",
+      "w": 522,
+      "h": 356,
+      "alt": "GRANDProto300 早期布局方案 · 中心加密",
+      "credit": "GRAND Collaboration"
+    },
+    "gpr_1": {
+      "file": "figures/gpr_1-c92181dd03.webp",
+      "w": 720,
+      "h": 960,
+      "alt": "敦煌原型站正面",
+      "credit": "GRAND Collaboration"
+    },
+    "gpr_2": {
+      "file": "figures/gpr_2-d2b1cc9f65.webp",
+      "w": 720,
+      "h": 960,
+      "alt": "天线与背部电子学",
+      "credit": "GRAND Collaboration"
+    },
+    "grd_2": {
+      "file": "figures/grd_2-85fc813503.webp",
+      "w": 637,
+      "h": 451,
+      "alt": "掠地 ντ 诱发空气簇射与射电足迹",
+      "credit": "GRAND Collaboration"
+    },
+    "h1_1": {
+      "file": "figures/h1_1-0def6ab33f.webp",
+      "w": 1058,
+      "h": 368,
+      "alt": "HUNT 早期水下阵列方案 · 2023 年",
+      "credit": "中国科学报 / 高能所受访团队"
+    },
+    "hk_5": {
+      "file": "figures/hk_5-d3667a96a4.webp",
+      "w": 1080,
+      "h": 608,
+      "alt": "Hyper-K 地下水罐设计",
+      "credit": "Hyper-Kamiokande"
+    },
+    "hk_7": {
+      "file": "figures/hk_7-61234cf5a5.webp",
+      "w": 800,
+      "h": 721,
+      "alt": "Hyper-K 大口径光电倍增管",
+      "credit": "Hyper-Kamiokande"
+    },
+    "hk_8": {
+      "file": "figures/hk_8-83eb8103b0.webp",
+      "w": 1000,
+      "h": 725,
+      "alt": "水中切伦科夫光锥",
+      "credit": "Hyper-Kamiokande"
+    },
+    "ht_1": {
+      "file": "figures/ht_1-2e709632c7.webp",
+      "w": 689,
+      "h": 691,
+      "alt": "南海全尺寸样机海试 · 2025 年 1 月",
+      "credit": "中国科学院高能物理研究所"
+    },
+    "hup_1": {
+      "file": "figures/hup_1-ed66faeaed.webp",
+      "w": 498,
+      "h": 462,
+      "alt": "20 英寸短轴管",
+      "credit": "Y. Peng 等"
+    },
+    "hup_2": {
+      "file": "figures/hup_2-dac10704a0.webp",
+      "w": 379,
+      "h": 357,
+      "alt": "管体尺寸与电极结构",
+      "credit": "Y. Peng 等"
+    },
+    "ic_1": {
+      "file": "figures/ic_1-db7f01140a.webp",
+      "w": 1080,
+      "h": 442,
+      "alt": "T600 双低温罐与外部宇宙线标记系统",
+      "credit": "ICARUS Collaboration"
+    },
+    "ic_3": {
+      "file": "figures/ic_3-05383b5577.webp",
+      "w": 1016,
+      "h": 940,
+      "alt": "顶部标记模块剖面",
+      "credit": "ICARUS Collaboration"
+    },
+    "ic_4": {
+      "file": "figures/ic_4-b83cd49d58.webp",
+      "w": 780,
+      "h": 655,
+      "alt": "闪烁条与波移光纤",
+      "credit": "ICARUS Collaboration"
+    },
+    "ihep_140": {
+      "file": "figures/ihep_140-811f4ac030.webp",
+      "w": 687,
+      "h": 412,
+      "alt": "铜壳内壁的 SiPM 阵列",
+      "credit": "JUNO / IHEP"
+    },
+    "ihep_41": {
+      "file": "figures/ihep_41-4953261002.webp",
+      "w": 736,
+      "h": 613,
+      "alt": "SiPM 探测单元",
+      "credit": "JUNO / IHEP"
+    },
+    "ihep_83": {
+      "file": "figures/ihep_83-9b873d52f0.webp",
+      "w": 844,
+      "h": 594,
+      "alt": "TAO 中央探测器与外部反符合系统",
+      "credit": "JUNO / IHEP"
+    },
+    "jnews_1": {
+      "file": "figures/jnews_1-917100b58e.webp",
+      "w": 1080,
+      "h": 720,
+      "alt": "有机玻璃球与光电倍增管阵列",
+      "credit": "JUNO"
+    },
+    "jnews_3": {
+      "file": "figures/jnews_3-b06e260483.webp",
+      "w": 1074,
+      "h": 960,
+      "alt": "瞬发信号 · 5.7 MeV",
+      "credit": "JUNO"
+    },
+    "jnews_4": {
+      "file": "figures/jnews_4-76314afb6e.webp",
+      "w": 1062,
+      "h": 960,
+      "alt": "延迟信号 · 2.2 MeV",
+      "credit": "JUNO"
+    },
+    "jp2_4": {
+      "file": "figures/jp2_4-ed75f7ff7f.webp",
+      "w": 1080,
+      "h": 519,
+      "alt": "慢液闪阶段 · 事例显示",
+      "credit": "清华大学高能物理研究中心"
+    },
+    "jp3_2": {
+      "file": "figures/jp3_2-80951d0376.webp",
+      "w": 302,
+      "h": 227,
+      "alt": "球壁外侧的光电倍增管",
+      "credit": "清华大学高能物理研究中心"
+    },
+    "jp3_5": {
+      "file": "figures/jp3_5-1cd52b98bf.webp",
+      "w": 467,
+      "h": 519,
+      "alt": "锦屏一吨原型机 · 光电管与纯水靶配置",
+      "credit": "清华大学高能物理研究中心"
+    },
+    "jp3_6": {
+      "file": "figures/jp3_6-7ee0d88d33.webp",
+      "w": 766,
+      "h": 520,
+      "alt": "纯水阶段 · 切伦科夫环",
+      "credit": "清华大学高能物理研究中心"
+    },
+    "jp4_0": {
+      "file": "figures/jp4_0-392305401e.webp",
+      "w": 634,
+      "h": 606,
+      "alt": "升级前后两种光电管",
+      "credit": "清华大学高能物理研究中心"
+    },
+    "jscheme_0": {
+      "file": "figures/jscheme_0-605649c4e8.webp",
+      "w": 1080,
+      "h": 565,
+      "alt": "JUNO 中央探测器与水池剖面",
+      "credit": "JUNO / IHEP"
+    },
+    "kevt_1": {
+      "file": "figures/kevt_1-fb83c53d1e.webp",
+      "w": 720,
+      "h": 960,
+      "alt": "ORCA6 下行 μ 子事例",
+      "credit": "KM3NeT"
+    },
+    "km_1": {
+      "file": "figures/km_1-c14e0b6a1a.webp",
+      "w": 1080,
+      "h": 738,
+      "alt": "ARCA 与 ORCA 的设计布局",
+      "credit": "KM3NeT"
+    },
+    "kmod_1": {
+      "file": "figures/kmod_1-e1817ad29f.webp",
+      "w": 1080,
+      "h": 608,
+      "alt": "深海中的多管光学模块",
+      "credit": "KM3NeT"
+    },
+    "kmod_7": {
+      "file": "figures/kmod_7-dfc20cb862.webp",
+      "w": 300,
+      "h": 273,
+      "alt": "半球内的光电倍增管与读出电路",
+      "credit": "KM3NeT"
+    },
+    "le_2": {
+      "file": "figures/le_2-ebd48b781e.webp",
+      "w": 667,
+      "h": 600,
+      "alt": "LEGEND-200 · 水屏蔽与液氩低温罐",
+      "credit": "LEGEND Collaboration"
+    },
+    "led_3": {
+      "file": "figures/led_3-b08631dac0.webp",
+      "w": 780,
+      "h": 600,
+      "alt": "高纯锗晶体",
+      "credit": "LEGEND Collaboration"
+    },
+    "led_4": {
+      "file": "figures/led_4-1566a3808f.webp",
+      "w": 450,
+      "h": 600,
+      "alt": "锗探测器串",
+      "credit": "LEGEND Collaboration"
+    },
+    "led_7": {
+      "file": "figures/led_7-5b0fa9f2f1.webp",
+      "w": 800,
+      "h": 584,
+      "alt": "锗内单点沉积",
+      "credit": "LEGEND Collaboration"
+    },
+    "led_9": {
+      "file": "figures/led_9-364d95d906.webp",
+      "w": 703,
+      "h": 600,
+      "alt": "液氩伴随沉积",
+      "credit": "LEGEND Collaboration"
+    },
+    "noE_2": {
+      "file": "figures/noe_2-046b577bf3.webp",
+      "w": 1080,
+      "h": 674,
+      "alt": "远端电子中微子候选事例 · 双投影",
+      "credit": "NOvA / Fermilab"
+    },
+    "noF_3": {
+      "file": "figures/nof_3-f0d249d98f.webp",
+      "w": 1080,
+      "h": 720,
+      "alt": "远端顶部读出电子学",
+      "credit": "Fermilab"
+    },
+    "noF_7": {
+      "file": "figures/nof_7-b7a2dc9ec7.webp",
+      "w": 1080,
+      "h": 721,
+      "alt": "费米实验室近探测器",
+      "credit": "Fermilab"
+    },
+    "noF_8": {
+      "file": "figures/nof_8-6bb5c131a0.webp",
+      "w": 1080,
+      "h": 675,
+      "alt": "NOvA 分段结构与正交投影",
+      "credit": "NOvA / Fermilab"
+    },
+    "nxEv_1": {
+      "file": "figures/nxev_1-435fef55bf.webp",
+      "w": 1080,
+      "h": 775,
+      "alt": "²⁰⁸Tl 标定源产生的双电子型径迹",
+      "credit": "NEXT Collaboration"
+    },
+    "nxp_1": {
+      "file": "figures/nxp_1-4b3e3499a6.webp",
+      "w": 1080,
+      "h": 849,
+      "alt": "NEXT-100 高压氙气室剖面",
+      "credit": "NEXT Collaboration"
+    },
+    "nxp_17": {
+      "file": "figures/nxp_17-ac96bf55c4.webp",
+      "w": 728,
+      "h": 960,
+      "alt": "能量面 · 光电管窗",
+      "credit": "NEXT Collaboration"
+    },
+    "nxp_18": {
+      "file": "figures/nxp_18-c92bf6e079.webp",
+      "w": 720,
+      "h": 960,
+      "alt": "径迹面 · SiPM 阵列",
+      "credit": "NEXT Collaboration"
+    },
+    "po1_12": {
+      "file": "figures/po1_12-de858b948f.webp",
+      "w": 800,
+      "h": 600,
+      "alt": "P-OM 光学半球",
+      "credit": "P-ONE"
+    },
+    "po1_13": {
+      "file": "figures/po1_13-bc5b0b1eed.webp",
+      "w": 784,
+      "h": 600,
+      "alt": "P-CAL 标定半球",
+      "credit": "P-ONE"
+    },
+    "po_12": {
+      "file": "figures/po_12-2b81b6ec73.webp",
+      "w": 800,
+      "h": 472,
+      "alt": "P-ONE 阵列与单簇设计",
+      "credit": "P-ONE / K. Holzapfel"
+    },
+    "rnA_1": {
+      "file": "figures/rna_1-3c814753af.webp",
+      "w": 600,
+      "h": 960,
+      "alt": "RNO-G 首批台站 · 三孔与浅层天线",
+      "credit": "RNO-G Collaboration"
+    },
+    "rnA_10": {
+      "file": "figures/rna_10-54bdf37a88.webp",
+      "w": 1080,
+      "h": 574,
+      "alt": "主串天线装配与下孔",
+      "credit": "RNO-G Collaboration"
+    },
+    "rnb_1": {
+      "file": "figures/rnb_1-7a8fe8393e.webp",
+      "w": 946,
+      "h": 960,
+      "alt": "标定脉冲与不同方向的波束输出",
+      "credit": "RNO-G Collaboration"
+    },
+    "road_2": {
+      "file": "figures/road_2-97560c0e5c.webp",
+      "w": 1080,
+      "h": 733,
+      "alt": "海铃混合光学球舱 hDOM",
+      "credit": "TRIDENT / 上海交通大学"
+    },
+    "road_3": {
+      "file": "figures/road_3-30eb8704a7.webp",
+      "w": 607,
+      "h": 608,
+      "alt": "海铃 Penrose 阵列俯视图 · 橙点为探测串",
+      "credit": "TRIDENT / 上海交通大学"
+    },
+    "ruslarge_0": {
+      "file": "figures/ruslarge_0-958309d14f.webp",
+      "w": 1000,
+      "h": 792,
+      "alt": "光学模块分解图",
+      "credit": "Baikal-GVD / JINR"
+    },
+    "ruslarge_1": {
+      "file": "figures/ruslarge_1-e2b3c3cd8e.webp",
+      "w": 1000,
+      "h": 672,
+      "alt": "探测串上的光学模块",
+      "credit": "Baikal-GVD / JINR"
+    },
+    "ruslarge_4": {
+      "file": "figures/ruslarge_4-7cc58affcc.webp",
+      "w": 1000,
+      "h": 727,
+      "alt": "Baikal-GVD 阵列构型（2026）",
+      "credit": "Baikal-GVD / JINR"
+    },
+    "sb_1": {
+      "file": "figures/sb_1-725bd2aeb4.webp",
+      "w": 1080,
+      "h": 810,
+      "alt": "SBND · 中央阴极与两侧漂移区",
+      "credit": "SBND Collaboration"
+    },
+    "sb_2": {
+      "file": "figures/sb_2-003b76068a.webp",
+      "w": 1080,
+      "h": 568,
+      "alt": "光电管与 X-ARAPUCA 布局",
+      "credit": "SBND Collaboration"
+    },
+    "sb_3": {
+      "file": "figures/sb_3-92d199856e.webp",
+      "w": 1080,
+      "h": 442,
+      "alt": "模拟闪烁光信号与光闪重建",
+      "credit": "SBND Collaboration"
+    },
+    "sk_14": {
+      "file": "figures/sk_14-83c85db274.webp",
+      "w": 1080,
+      "h": 669,
+      "alt": "Super-K 地下水罐与辅助系统",
+      "credit": "Super-Kamiokande"
+    },
+    "sk_17": {
+      "file": "figures/sk_17-b543882c81.webp",
+      "w": 400,
+      "h": 266,
+      "alt": "内壁光电倍增管",
+      "credit": "Super-Kamiokande"
+    },
+    "sk_18": {
+      "file": "figures/sk_18-6219c6a6bc.webp",
+      "w": 400,
+      "h": 266,
+      "alt": "20 英寸光电倍增管",
+      "credit": "Super-Kamiokande"
+    },
+    "sk_38": {
+      "file": "figures/sk_38-cbf291dded.webp",
+      "w": 549,
+      "h": 421,
+      "alt": "μ 型环",
+      "credit": "Super-Kamiokande"
+    },
+    "sk_39": {
+      "file": "figures/sk_39-e4a08e5199.webp",
+      "w": 549,
+      "h": 421,
+      "alt": "e 型环",
+      "credit": "Super-Kamiokande"
+    },
+    "sn_0": {
+      "file": "figures/sn_0-94b1c4e0eb.webp",
+      "w": 514,
+      "h": 720,
+      "alt": "SNO+ · 中央球与地下水池",
+      "credit": "SNO+ Collaboration"
+    },
+    "sng_1": {
+      "file": "figures/sng_1-e60db56e1f.webp",
+      "w": 1080,
+      "h": 715,
+      "alt": "读出电子学",
+      "credit": "SNO+ Collaboration"
+    },
+    "sng_2": {
+      "file": "figures/sng_2-190057c00b.webp",
+      "w": 1080,
+      "h": 715,
+      "alt": "事例显示与通道波形",
+      "credit": "SNO+ Collaboration"
+    },
+    "sng_5": {
+      "file": "figures/sng_5-366198a895.webp",
+      "w": 1080,
+      "h": 715,
+      "alt": "液闪处理系统",
+      "credit": "SNO+ Collaboration"
+    },
+    "tk3_11": {
+      "file": "figures/tk3_11-90b549cf5a.webp",
+      "w": 640,
+      "h": 182,
+      "alt": "J-PARC 至 Super-K 的 295 km 基线",
+      "credit": "T2K"
+    },
+    "tk4_20": {
+      "file": "figures/tk4_20-0acff6b44f.webp",
+      "w": 640,
+      "h": 582,
+      "alt": "ND280 气体时间投影室",
+      "credit": "T2K"
+    },
+    "uniIce0": {
+      "file": "figures/uniice0-ba9aa296f9.webp",
+      "w": 1450,
+      "h": 1179,
+      "alt": "IceCube 阵列构型",
+      "credit": "IceCube Collaboration"
+    },
+    "uniIce1": {
+      "file": "figures/uniice1-8296d954a8.webp",
+      "w": 650,
+      "h": 597,
+      "alt": "径迹型",
+      "credit": "IceCube Collaboration"
+    },
+    "uniIce2": {
+      "file": "figures/uniice2-22f3e64d4e.webp",
+      "w": 650,
+      "h": 597,
+      "alt": "级联型",
+      "credit": "IceCube Collaboration"
+    },
+    "uniIce3": {
+      "file": "figures/uniice3-f7308875d6.webp",
+      "w": 1050,
+      "h": 943,
+      "alt": "标准 DOM 剖面",
+      "credit": "IceCube Collaboration"
+    }
+  },
+  "badges": {
+    "amore": {
+      "file": "badges/amore-80986df96a.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Yeongduk Kim"
+    },
+    "annie": {
+      "file": "badges/annie-824a8c5171.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Mayly C. Sanchez"
+    },
+    "ara": {
+      "file": "badges/ara-5e737dd03f.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Pisin Chen（陳丕燊）"
+    },
+    "arca": {
+      "file": "badges/arca-82c1284e3d.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Paul de Jong"
+    },
+    "baikal-gvd": {
+      "file": "badges/baikal-gvd-d2e04356e6.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Zhan-Arys Dzhilkibaev"
+    },
+    "baksan-observatory": {
+      "file": "badges/baksan-observatory-73c21dea97.webp",
+      "w": 160,
+      "h": 160,
+      "alt": "Valery B. Petkov"
+    },
+    "baksan-scintillation-telescope": {
+      "file": "badges/baksan-observatory-73c21dea97.webp",
+      "w": 160,
+      "h": 160,
+      "alt": "Valery B. Petkov"
+    },
+    "bnb": {
+      "file": "badges/bnb-3d4102d4de.webp",
+      "w": 200,
+      "h": 156,
+      "alt": "Fermilab BNB"
+    },
+    "boulby": {
+      "file": "badges/boulby-bc6c4fca31.webp",
+      "w": 160,
+      "h": 160,
+      "alt": "Sean Paling"
+    },
+    "candles": {
+      "file": "badges/candles-6be4cbaf7d.webp",
+      "w": 160,
+      "h": 160,
+      "alt": "CANDLES（大阪大学 RCNP）"
+    },
+    "canfranc": {
+      "file": "badges/canfranc-98225dcb27.webp",
+      "w": 200,
+      "h": 150,
+      "alt": "Carlos Peña Garay"
+    },
+    "ccm": {
+      "file": "badges/ccm-91f3c20a04.webp",
+      "w": 160,
+      "h": 160,
+      "alt": "Coherent CAPTAIN-Mills (LANL)"
+    },
+    "cjpl": {
+      "file": "badges/cjpl-d2c8b27144.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "程建平"
+    },
+    "coherent": {
+      "file": "badges/coherent-cb589b10fd.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Kate Scholberg"
+    },
+    "connie": {
+      "file": "badges/connie-16580cfb4b.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Carla Bonifazi"
+    },
+    "conus": {
+      "file": "badges/conus-c463c275da.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Christian Buck"
+    },
+    "cuore": {
+      "file": "badges/cuore-d0397222af.webp",
+      "w": 160,
+      "h": 160,
+      "alt": "Carlo Bucci"
+    },
+    "cupid": {
+      "file": "badges/cupid-b582543e6b.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Karsten Heeger"
+    },
+    "danss": {
+      "file": "badges/danss-6a6bc94958.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Igor Zhitnikov"
+    },
+    "daya-bay": {
+      "file": "badges/daya-bay-0295e4cb1e.webp",
+      "w": 128,
+      "h": 128,
+      "alt": "王贻芳"
+    },
+    "dune": {
+      "file": "badges/dune-5b2ba19a87.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Dave Newbold"
+    },
+    "essnusb": {
+      "file": "badges/essnusb-9660c478dc.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Marcos Dracos"
+    },
+    "faser": {
+      "file": "badges/faser-e9782c8eb3.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Jonathan Feng"
+    },
+    "grand": {
+      "file": "badges/grand-2fb4afe68c.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Mauricio Bustamante、张毅"
+    },
+    "halo": {
+      "file": "badges/halo-80891479a4.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Clarence Virtue"
+    },
+    "hunt": {
+      "file": "badges/hunt-b857c63d6a.webp",
+      "w": 160,
+      "h": 160,
+      "alt": "HUNT（中科院高能所）"
+    },
+    "hyper-kamiokande": {
+      "file": "badges/hyper-kamiokande-a040a8c3b3.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Francesca Di Lodovico"
+    },
+    "icarus": {
+      "file": "badges/icarus-13962f04f0.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Carlo Rubbia"
+    },
+    "icecube": {
+      "file": "badges/icecube-242670bc71.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Erin O’Sullivan"
+    },
+    "icecube-gen2": {
+      "file": "badges/icecube-gen2-4d5263b28d.webp",
+      "w": 160,
+      "h": 160,
+      "alt": "IceCube-Gen2"
+    },
+    "ino-ical": {
+      "file": "badges/ino-ical-c96e6774f3.webp",
+      "w": 200,
+      "h": 112,
+      "alt": "INO-ICAL（BARC / TIFR）"
+    },
+    "j-parc-beam": {
+      "file": "badges/j-parc-beam-134d9a2449.webp",
+      "w": 160,
+      "h": 160,
+      "alt": "Takashi Kobayashi"
+    },
+    "jinping-neutrino-experiment": {
+      "file": "badges/jinping-neutrino-experiment-031fd65826.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "陈少敏"
+    },
+    "jsns2": {
+      "file": "badges/jsns2-d564ffd279.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Takasumi Maruyama"
+    },
+    "juno": {
+      "file": "badges/juno-bec128c4e4.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "王贻芳"
+    },
+    "kamioka": {
+      "file": "badges/kamioka-13dfa02956.webp",
+      "w": 128,
+      "h": 128,
+      "alt": "Masato Shiozawa"
+    },
+    "kamland": {
+      "file": "badges/kamland-1a4dbdc8c7.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Kunio Inoue"
+    },
+    "kamland-zen": {
+      "file": "badges/kamland-1a4dbdc8c7.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Kunio Inoue"
+    },
+    "lbnf": {
+      "file": "badges/lbnf-42ef1a877a.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Jim Kerby"
+    },
+    "legend": {
+      "file": "badges/legend-9d8f4f408e.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Steve Elliott"
+    },
+    "lngs": {
+      "file": "badges/lngs-023f9addb1.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Ezio Previtali"
+    },
+    "lvd": {
+      "file": "badges/lvd-e4b0f3121c.webp",
+      "w": 160,
+      "h": 160,
+      "alt": "Walter Fulgione"
+    },
+    "microboone": {
+      "file": "badges/microboone-8c0efceeb8.webp",
+      "w": 128,
+      "h": 128,
+      "alt": "Bonnie Fleming"
+    },
+    "modane": {
+      "file": "badges/modane-5506f6640d.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Silvia Scorza"
+    },
+    "na61-shine": {
+      "file": "badges/na61-shine-ca6e841079.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Eric Daniel Zimmerman"
+    },
+    "nemo-3": {
+      "file": "badges/nemo-3-28481e901e.webp",
+      "w": 200,
+      "h": 200,
+      "alt": "Fabrice Piquemal"
+    },
+    "nexo": {
+      "file": "badges/nexo-f83be6b969.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Giorgio Gratta"
+    },
+    "next": {
+      "file": "badges/next-62ca90bd0a.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Juan José Gómez Cadenas"
+    },
+    "nova": {
+      "file": "badges/nova-0c316fb5c0.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Linda Cremonesi"
+    },
+    "nucleus": {
+      "file": "badges/nucleus-9195503318.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Raimund Strauss"
+    },
+    "nugen": {
+      "file": "badges/nugen-f41a4a31d4.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Alexey V. Lubashevskiy"
+    },
+    "numi": {
+      "file": "badges/numi-5e73858740.webp",
+      "w": 134,
+      "h": 200,
+      "alt": "Fermilab NuMI"
+    },
+    "orca": {
+      "file": "badges/orca-ae2939ac92.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Paul de Jong"
+    },
+    "p-one": {
+      "file": "badges/p-one-4603398b1f.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Matthias Danninger"
+    },
+    "pierre-auger": {
+      "file": "badges/pierre-auger-3fc773be4f.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Markus Roth"
+    },
+    "project-8": {
+      "file": "badges/project-8-7addeebf7b.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Joseph A. Formaggio"
+    },
+    "ptolemy": {
+      "file": "badges/ptolemy-43ed3dc73d.webp",
+      "w": 200,
+      "h": 134,
+      "alt": "Christopher Tully"
+    },
+    "ricochet": {
+      "file": "badges/ricochet-2cc71e548e.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Julien Billard"
+    },
+    "rno-g": {
+      "file": "badges/rno-g-1c3effcd5f.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Stephanie Wissel"
+    },
+    "sage": {
+      "file": "badges/sage-9198807d4c.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Vladimir N. Gavrin"
+    },
+    "sbnd": {
+      "file": "badges/sbnd-91c6074e3a.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Andrzej Szelc"
+    },
+    "snews": {
+      "file": "badges/snews-86cc563e7a.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Alec Habig"
+    },
+    "sno-plus": {
+      "file": "badges/sno-plus-5f75c8b1ee.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Mark Chen"
+    },
+    "snolab": {
+      "file": "badges/snolab-5f9b76991a.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Jodi Cooley"
+    },
+    "sns": {
+      "file": "badges/sns-e6ad134f20.webp",
+      "w": 160,
+      "h": 160,
+      "alt": "Fulvia C. Pilat"
+    },
+    "super-kamiokande": {
+      "file": "badges/super-kamiokande-b9d2c2fe75.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Hiroyuki Sekiya"
+    },
+    "supl": {
+      "file": "badges/supl-8f7a90b48f.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Richard Garrett"
+    },
+    "surf": {
+      "file": "badges/surf-512f4e4983.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Mike Headley"
+    },
+    "t2k": {
+      "file": "badges/t2k-bbef457834.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Ken Sakashita"
+    },
+    "tao": {
+      "file": "badges/tao-a5460cc59a.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "李依宸"
+    },
+    "texono": {
+      "file": "badges/texono-365a512949.webp",
+      "w": 144,
+      "h": 144,
+      "alt": "Henry Tsz-King Wong（王子敬）"
+    },
+    "theia": {
+      "file": "badges/theia-df18a04a9a.webp",
+      "w": 160,
+      "h": 160,
+      "alt": "Gabriel Orebi Gann"
+    },
+    "trident": {
+      "file": "badges/trident-4a8a0ef017.webp",
+      "w": 128,
+      "h": 128,
+      "alt": "徐东莲"
+    },
+    "yemilab": {
+      "file": "badges/yemilab-4e5f95f2c5.webp",
+      "w": 200,
+      "h": 125,
+      "alt": "Yemilab（IBS CUP）"
+    }
+  },
+  "studies": {
+    "annie": {
+      "arr": "anF_3",
+      "events": [
+        "anF_4"
+      ],
+      "devices": [
+        "anF_2",
+        "al_3"
+      ]
+    },
+    "arca": {
+      "arr": "km_1",
+      "events": [],
+      "devices": [
+        "kmod_1",
+        "kmod_7"
+      ]
+    },
+    "baikal-gvd": {
+      "arr": "ruslarge_4",
+      "events": [],
+      "devices": [
+        "ruslarge_0",
+        "ruslarge_1"
+      ]
+    },
+    "coherent": {
+      "arr": "du_1",
+      "events": [],
+      "devices": [
+        "du_4",
+        "du_12"
+      ]
+    },
+    "dune": {
+      "arr": "dux_4",
+      "events": [
+        "dut_2"
+      ],
+      "devices": [
+        "d2_2",
+        "d2_4"
+      ]
+    },
+    "faser": {
+      "arr": "fdes_1",
+      "events": [
+        "fa_8",
+        "fa_9"
+      ],
+      "devices": [
+        "fdes_2"
+      ]
+    },
+    "grand": {
+      "arr": "gpa_2",
+      "events": [
+        "grd_2"
+      ],
+      "devices": [
+        "gpr_1",
+        "gpr_2"
+      ]
+    },
+    "hunt": {
+      "arr": "h1_1",
+      "events": [
+        "ht_1"
+      ],
+      "devices": [
+        "hup_1",
+        "hup_2"
+      ]
+    },
+    "hyper-kamiokande": {
+      "arr": "hk_5",
+      "events": [
+        "hk_8"
+      ],
+      "devices": [
+        "hk_7"
+      ]
+    },
+    "icarus": {
+      "arr": "ic_1",
+      "events": [],
+      "devices": [
+        "ic_3",
+        "ic_4"
+      ]
+    },
+    "icecube": {
+      "arr": "uniIce0",
+      "events": [
+        "uniIce1",
+        "uniIce2"
+      ],
+      "devices": [
+        "uniIce3"
+      ]
+    },
+    "icecube-gen2": {
+      "arr": "gena_2",
+      "events": [
+        "gen_6"
+      ],
+      "devices": [
+        "gena_3",
+        "gen_7"
+      ]
+    },
+    "jinping-neutrino-experiment": {
+      "arr": "jp3_5",
+      "events": [
+        "jp3_6",
+        "jp2_4"
+      ],
+      "devices": [
+        "jp3_2",
+        "jp4_0"
+      ]
+    },
+    "juno": {
+      "arr": "jscheme_0",
+      "events": [
+        "jnews_3",
+        "jnews_4"
+      ],
+      "devices": [
+        "jnews_1"
+      ]
+    },
+    "legend": {
+      "arr": "le_2",
+      "events": [
+        "led_7",
+        "led_9"
+      ],
+      "devices": [
+        "led_3",
+        "led_4"
+      ]
+    },
+    "next": {
+      "arr": "nxp_1",
+      "events": [
+        "nxEv_1"
+      ],
+      "devices": [
+        "nxp_17",
+        "nxp_18"
+      ]
+    },
+    "nova": {
+      "arr": "noF_8",
+      "events": [
+        "noE_2"
+      ],
+      "devices": [
+        "noF_3",
+        "noF_7"
+      ]
+    },
+    "orca": {
+      "arr": "km_1",
+      "events": [
+        "kevt_1"
+      ],
+      "devices": [
+        "kmod_1",
+        "kmod_7"
+      ]
+    },
+    "p-one": {
+      "arr": "po_12",
+      "events": [],
+      "devices": [
+        "po1_12",
+        "po1_13"
+      ]
+    },
+    "pierre-auger": {
+      "arr": "au_7",
+      "events": [
+        "au_4"
+      ],
+      "devices": [
+        "augg_2",
+        "augg_3"
+      ]
+    },
+    "rno-g": {
+      "arr": "rnA_1",
+      "events": [
+        "rnb_1"
+      ],
+      "devices": [
+        "rnA_10"
+      ]
+    },
+    "sbnd": {
+      "arr": "sb_1",
+      "events": [
+        "sb_3"
+      ],
+      "devices": [
+        "sb_2"
+      ]
+    },
+    "sno-plus": {
+      "arr": "sn_0",
+      "events": [
+        "sng_2"
+      ],
+      "devices": [
+        "sng_1",
+        "sng_5"
+      ]
+    },
+    "super-kamiokande": {
+      "arr": "sk_14",
+      "events": [
+        "sk_38",
+        "sk_39"
+      ],
+      "devices": [
+        "sk_17",
+        "sk_18"
+      ]
+    },
+    "t2k": {
+      "arr": "tk3_11",
+      "events": [
+        "sk_38",
+        "sk_39"
+      ],
+      "devices": [
+        "tk4_20"
+      ]
+    },
+    "tao": {
+      "arr": "ihep_83",
+      "events": [],
+      "devices": [
+        "ihep_140",
+        "ihep_41"
+      ]
+    },
+    "trident": {
+      "arr": "road_3",
+      "events": [],
+      "devices": [
+        "road_2"
+      ]
+    }
+  }
+}

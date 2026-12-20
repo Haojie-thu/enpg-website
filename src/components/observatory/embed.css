@@ -1,0 +1,162 @@
+:host(:not(:fullscreen)) #bar #exit-fullscreen {
+  display: none;
+}
+#shell.b {
+  position: relative;
+}
+#card .info .ref-link {
+  float: right;
+  font-size: 12px;
+  font-weight: 400;
+  margin-inline-start: 6px;
+}
+#nu-sheet .principles .ic-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 9px;
+  margin: 13px 0;
+}
+#nu-sheet .principles .ic-pair figure {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  margin: 0;
+  align-items: end;
+}
+#nu-sheet .principles .ic-pair img {
+  object-fit: contain;
+  object-position: center bottom;
+  margin: 0;
+}
+#nu-sheet .principles .ic-pair figcaption {
+  margin: 0;
+  align-self: start;
+  overflow-wrap: anywhere;
+}
+#nu-sheet .principles figcaption small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+}
+#shell #card .info .nu-goals {
+  margin-bottom: 0;
+}
+#shell #card .info .nu-caption {
+  margin-top: 9px;
+}
+#shell #card .info .hero-photo {
+  margin-top: 8px;
+}
+#card .nu-scroll:has(.hero-photo) {
+  padding-block: 8px;
+}
+@container (max-width: 550px) {
+  #shell.immersive:not(.folded) .mapcol:has(+ #card .hero-photo) {
+    flex-basis: 33%;
+  }
+}
+@container (550px < width <= 800px) {
+  #nu-sheet .info:has(.hero-photo) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 16px;
+    align-content: start;
+  }
+  #shell #card .info .hero-photo {
+    grid-area: 1 / 1 / 6 / 2;
+    margin: 0;
+  }
+  #nu-sheet .info:has(.hero-photo) > :not(.hero-photo) {
+    grid-column: 2;
+  }
+}
+#shell.offscreen *,
+#shell.offscreen *::before,
+#shell.offscreen *::after {
+  animation-play-state: paused !important;
+}
+#shell .info a {
+  color: var(--water);
+}
+#shell .info a:hover {
+  text-decoration: underline;
+}
+#shell #bar button:focus-visible,
+#shell button:focus-visible {
+  outline: 2px solid var(--water);
+  outline-offset: 1px;
+}
+#shell.immersive #card.readout {
+  max-height: 100%;
+}
+#shell #card .geo-stack {
+  flex: 1 1 42%;
+}
+#shell #card .geo-name {
+  flex: 0 1 auto;
+  max-width: 62%;
+}
+#shell #card .geo-name .name {
+  font-size: 18px;
+  line-height: 1.25;
+}
+#shell #card .geo-name .name.long-id {
+  font-size: 15px;
+}
+#shell #card .geo-name .name:not(.long-id) {
+  white-space: nowrap;
+}
+#shell #card .geo-name .site-globe {
+  width: 20px;
+}
+#shell.immersive #card .geo-site {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@container (max-width: 800px) {
+  #shell.b.immersive {
+    padding: 0 8px 6px;
+  }
+  #shell.immersive main {
+    flex-direction: column;
+    gap: 0;
+  }
+  #shell.immersive:not(.folded) .mapcol {
+    flex: 0 0 39%;
+    min-height: 0;
+    width: 100%;
+  }
+  #shell.immersive:not(.folded) #card.readout:not([hidden]) {
+    width: 100%;
+    min-height: 0;
+    flex: 1;
+    max-height: none;
+    height: auto;
+  }
+  #shell.immersive #card .bulletin {
+    display: none;
+  }
+  #shell.immersive #bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 0;
+  }
+  #bar .actions,
+  #bar .filters {
+    justify-content: center;
+    max-width: 100%;
+  }
+  #bar .filters select {
+    font-size: 12px;
+    max-width: 24cqw;
+  }
+  #shell.immersive #bar .actions {
+    gap: 2px;
+  }
+  #shell.immersive #bar .group button {
+    width: 8cqw;
+    max-width: 34px;
+    padding: 2px;
+  }
+}

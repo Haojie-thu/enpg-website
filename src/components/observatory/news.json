@@ -1,0 +1,121 @@
+[
+  {
+    "event": "icecube-gen2-midscale-ri1",
+    "ids": [
+      "icecube-gen2",
+      "icecube"
+    ],
+    "title": "IceCube-Gen2 获 1,750 万美元研发资助",
+    "summary": "美国 NSF 将支持新型光学传感器和热水钻机的设计，扩建方案仍在筹备中。",
+    "published": "2026-12-15",
+    "publisher": "IceCube",
+    "official": true,
+    "url": "https://icecube.wisc.edu/news/awards/2026/12/the-u-s-national-science-foundation-award-propels-the-next-generation-of-icecube/"
+  },
+  {
+    "event": "week-49-at-the-pole-7",
+    "ids": [
+      "icecube"
+    ],
+    "published": "2026-12-15",
+    "publisher": "IceCube",
+    "title": "南极站迎来本季首支陆路补给队",
+    "summary": "SPOT1 抵达后，暴风雪一度迫使站外活动暂停。",
+    "url": "https://icecube.wisc.edu/news/life-at-the-pole/2026/12/week-49-at-the-pole-7/",
+    "official": true
+  },
+  {
+    "event": "fermilabs-2026-building-toward-big-discoveries-and-leading-innova",
+    "ids": [
+      "lbnf"
+    ],
+    "published": "2026-12-13",
+    "publisher": "Fermilab",
+    "title": "LBNF 首台聚焦喇叭完成测试",
+    "summary": "费米实验室在年度回顾中确认，DUNE 束线的 HA-01 已制成并完成测试。",
+    "url": "https://news.fnal.gov/2026/12/fermilabs-2026-building-toward-big-discoveries-and-leading-innovation/",
+    "official": true
+  },
+  {
+    "event": "francis-halzen-honored-during-nobel-week-2026",
+    "ids": [
+      "icecube"
+    ],
+    "published": "2026-12-11",
+    "publisher": "IceCube",
+    "title": "IceCube 首席科学家在诺贝尔周获表彰",
+    "summary": "Francis Halzen 在斯德哥尔摩出席颁奖周活动。",
+    "url": "https://icecube.wisc.edu/news/awards/2026/12/francis-halzen-honored-during-nobel-week-2026/",
+    "official": true
+  },
+  {
+    "event": "seven-neutrino-detectors-deployed",
+    "ids": [],
+    "published": "2026-12-10",
+    "publisher": "Fermilab",
+    "title": "费米实验室在湖中部署 7 台探测器",
+    "summary": "Vermilion 湖的探测器已开始采集加速器中微子数据。",
+    "url": "https://news.fnal.gov/2026/12/seven-neutrino-detectors-deployed/",
+    "official": true
+  },
+  {
+    "event": "icecube-lvk-o3-subthreshold",
+    "ids": [
+      "icecube"
+    ],
+    "title": "IceCube 追踪 103 个引力波候选事件",
+    "summary": "合作组在 10–100 GeV 中微子数据中寻找关联，并给出中微子通量上限。",
+    "published": "2026-12-09",
+    "publisher": "IceCube",
+    "official": true,
+    "url": "https://icecube.wisc.edu/news/research/2026/12/search-for-sources-of-gravitational-waves-and-lower-energy-neutrinos/"
+  },
+  {
+    "event": "stacking-search-for-extreme-objects-in-the-universe",
+    "ids": [
+      "arca"
+    ],
+    "published": "2026-11-23",
+    "publisher": "KM3NeT",
+    "title": "ARCA 叠加搜索两类极端天体",
+    "summary": "超亮红外星系和耀变体方向均未发现显著高于大气本底的中微子信号。",
+    "url": "https://www.km3net.org/stacking-search-for-extreme-objects-in-the-universe/",
+    "official": true
+  },
+  {
+    "event": "t20261123_8312963",
+    "ids": [
+      "juno"
+    ],
+    "published": "2026-11-23",
+    "publisher": "中科院高能所",
+    "title": "JUNO 中心探测器获世界结构大奖",
+    "summary": "中心探测器结构获得英国皇家结构工程师协会颁发的卓越最高奖。",
+    "url": "https://ihep.cas.cn/xwdt2022/rd/202611/t20261123_8312963.html",
+    "official": true
+  },
+  {
+    "event": "all-sky-and-galactic-ridge-neutrino-emission",
+    "ids": [
+      "arca"
+    ],
+    "published": "2026-11-20",
+    "publisher": "KM3NeT",
+    "title": "ARCA 公布全天与银脊弥散中微子分析",
+    "summary": "研究采用 640 天有效数据，尚未能约束银脊中微子通量参数。",
+    "url": "https://www.km3net.org/all-sky-and-galactic-ridge-neutrino-emission/",
+    "official": true
+  },
+  {
+    "event": "construction-begins-on-massive-underground-neutrino-experiment-de",
+    "ids": [
+      "dune"
+    ],
+    "published": "2026-11-10",
+    "publisher": "Fermilab",
+    "title": "DUNE 地下探测器开始组装钢结构",
+    "summary": "施工团队在南达科他州地下实验大厅拼装探测器模块的外部钢梁。",
+    "url": "https://news.fnal.gov/2026/11/construction-begins-on-massive-underground-neutrino-experiment-designed-to-unlock-the-secrets-of-the-universe/",
+    "official": true
+  }
+]

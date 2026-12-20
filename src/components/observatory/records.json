@@ -1,0 +1,3171 @@
+[
+  {
+    "id": "amanda",
+    "name": "AMANDA",
+    "full": "AMANDA",
+    "place": "南极点·阿蒙森–斯科特站",
+    "lat": -90.0,
+    "lon": 0.0,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "atmospheric",
+      "astrophysical"
+    ],
+    "tech": "南极冰切伦科夫",
+    "note": "用冰中的光学阵列测量大气中微子，寻找高能宇宙源。",
+    "url": "https://neutrino-atlas.com/terms/amanda/",
+    "web": "",
+    "en": {
+      "place": "Amundsen–Scott South Pole Station, Antarctica",
+      "tech": "Ice Cherenkov, ~677 optical modules on 19 strings",
+      "note": "Pioneered neutrino detection in Antarctic ice, measuring atmospheric neutrinos and searching for cosmic sources."
+    }
+  },
+  {
+    "id": "amore",
+    "name": "AMoRE",
+    "full": "AMoRE",
+    "place": "韩国·江原特别自治道旌善郡 Yemilab",
+    "lat": 37.18,
+    "lon": 128.66,
+    "kind": "detector",
+    "state": "construction",
+    "src": [
+      "decay"
+    ],
+    "tech": "富集钼晶体",
+    "note": "在低温下同时读取热和光，寻找钼-100 的无中微子双贝塔衰变。",
+    "url": "https://neutrino-atlas.com/terms/amore/",
+    "web": "",
+    "en": {
+      "place": "Yangyang Underground Laboratory (Y2L), then Yemilab, South Korea",
+      "tech": "Scintillating ¹⁰⁰Mo-enriched crystals (⁴⁸ᵈᵉᵖˡCa¹⁰⁰MoO₄, Li₂¹⁰⁰MoO₄) as cryogenic calorimeters with metallic magnetic calorimeter readout",
+      "note": "Searches for neutrinoless double-beta decay of ¹⁰⁰Mo with scintillating cryogenic calorimeters that reject alpha background."
+    }
+  },
+  {
+    "id": "anita",
+    "name": "ANITA",
+    "full": "ANITA",
+    "place": "南极洲·气球发放区示意",
+    "lat": -77.85,
+    "lon": 166.67,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "astrophysical"
+    ],
+    "tech": "高空气球射电",
+    "note": "从南极上空监听冰中超高能粒子簇射的射电脉冲。",
+    "url": "https://neutrino-atlas.com/terms/anita/",
+    "web": "",
+    "en": {
+      "place": "Stratospheric balloon over Antarctica",
+      "tech": "Radio antennas detecting Askaryan pulses from the ice",
+      "note": "Searched for radio pulses from ultra-high-energy neutrino showers in the Antarctic ice from a high-altitude balloon."
+    }
+  },
+  {
+    "id": "annie",
+    "name": "ANNIE",
+    "full": "ANNIE",
+    "place": "美国·伊利诺伊州费米实验室",
+    "lat": 41.84,
+    "lon": -88.26,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "掺钆水切伦科夫",
+    "note": "测量中微子与原子核作用后产生的中子数。",
+    "url": "https://neutrino-atlas.com/terms/annie/",
+    "web": "",
+    "en": {
+      "place": "Fermilab Booster Neutrino Beam, Illinois, USA",
+      "tech": "26 t Gd-loaded water Cherenkov detector with PMTs and LAPPDs, plus muon range detector",
+      "note": "Measures how many neutrons neutrino–nucleus interactions in water produce, and tests new fast photodetectors."
+    }
+  },
+  {
+    "id": "antares",
+    "name": "ANTARES",
+    "full": "ANTARES",
+    "place": "法国·土伦外海",
+    "lat": 42.8,
+    "lon": 6.17,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "astrophysical",
+      "atmospheric"
+    ],
+    "tech": "深海切伦科夫",
+    "note": "从地中海底重建高能中微子的入射方向。",
+    "url": "https://neutrino-atlas.com/terms/antares/",
+    "web": "",
+    "en": {
+      "place": "Mediterranean Sea, ~40 km off Toulon, France (2475 m)",
+      "tech": "Sea-water Cherenkov, 12 lines, ~885 PMTs",
+      "note": "Searched for high-energy cosmic neutrino sources in the Southern sky and proved the deep-sea telescope technique."
+    }
+  },
+  {
+    "id": "ara",
+    "name": "ARA",
+    "full": "ARA (Askaryan Radio Array)",
+    "place": "南极洲·阿蒙森–斯科特南极站附近",
+    "lat": -90.0,
+    "lon": 0.0,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "astrophysical"
+    ],
+    "tech": "极地射电阵列",
+    "note": "寻找超高能中微子在冰中引发的阿斯卡里安射电信号。",
+    "url": "https://neutrino-atlas.com/terms/ara/",
+    "web": "",
+    "en": {
+      "place": "South Pole, Antarctica (~2 km from IceCube)",
+      "tech": "Autonomous in-ice radio antenna stations at 100–200 m depth; central phased-array trigger in station A5",
+      "note": "Listens for Askaryan radio pulses from ultra-high-energy neutrino showers in the South Pole ice."
+    }
+  },
+  {
+    "id": "argoneut",
+    "name": "ArgoNeuT",
+    "full": "ArgoNeuT",
+    "place": "美国·费米实验室",
+    "lat": 41.84,
+    "lon": -88.26,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "液氩时间投影室",
+    "note": "在加速器束流中研究中微子与氩核的相互作用。",
+    "url": "https://neutrino-atlas.com/terms/argoneut/",
+    "web": "",
+    "en": {
+      "place": "Fermilab NuMI beam, MINOS near-detector hall, Illinois, USA",
+      "tech": "Liquid-argon TPC, ~170 L active volume, two wire readout planes",
+      "note": "Tested a liquid-argon TPC in a US neutrino beam and measured neutrino–argon interactions."
+    }
+  },
+  {
+    "id": "arianna",
+    "name": "ARIANNA",
+    "full": "ARIANNA",
+    "place": "南极洲·摩尔湾",
+    "lat": -78.7,
+    "lon": 165.0,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "astrophysical"
+    ],
+    "tech": "极地射电阵列",
+    "note": "寻找超高能中微子在冰中引发的阿斯卡里安射电信号。",
+    "url": "https://neutrino-atlas.com/terms/arianna/",
+    "web": "",
+    "en": {
+      "place": "Moore's Bay, Ross Ice Shelf, and South Pole, Antarctica",
+      "tech": "Autonomous solar- and wind-powered surface stations with log-periodic dipole antennas, radio band about 100 MHz–1 GHz",
+      "note": "Searched for radio pulses from ultra-high-energy neutrino showers in ice with autonomous surface stations."
+    }
+  },
+  {
+    "id": "baikal-gvd",
+    "name": "Baikal-GVD",
+    "full": "Baikal-GVD",
+    "place": "俄罗斯·贝加尔湖",
+    "lat": 51.77,
+    "lon": 104.4,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "astrophysical",
+      "atmospheric"
+    ],
+    "tech": "湖水切伦科夫",
+    "note": "把光学模块沉入贝加尔湖，用到光时间重建高能中微子方向。",
+    "url": "https://neutrino-atlas.com/terms/baikal-gvd/",
+    "web": "https://baikal-gvd.jinr.ru/en/",
+    "en": {
+      "place": "Lake Baikal, Siberia, Russia (~1.3 km depth)",
+      "tech": "Freshwater Cherenkov telescope, optical module clusters",
+      "note": "Detects high-energy astrophysical neutrinos in deep lake water, watching the southern sky through the Earth."
+    }
+  },
+  {
+    "id": "baksan-observatory",
+    "name": "Baksan",
+    "full": "Baksan Neutrino Observatory",
+    "place": "俄罗斯·巴克桑",
+    "lat": 43.27,
+    "lon": 42.69,
+    "kind": "lab",
+    "state": "running",
+    "src": [],
+    "tech": "地下实验室",
+    "note": "为太阳中微子等低本底实验提供岩层屏蔽。",
+    "url": "https://neutrino-atlas.com/terms/baksan-observatory/",
+    "web": "https://www.inr.ru/",
+    "en": {
+      "place": "Baksan Valley, Kabardino-Balkaria, Russia",
+      "tech": "Horizontal-tunnel laboratory, up to ~4700 m.w.e.",
+      "note": "Hosts Russia's underground neutrino experiments, including the Baksan scintillation telescope and the SAGE and BEST gallium experiments."
+    }
+  },
+  {
+    "id": "baksan-scintillation-telescope",
+    "name": "BUST",
+    "full": "Baksan Underground Scintillation Telescope",
+    "place": "俄罗斯·卡巴尔达-巴尔卡尔共和国巴克桑中微子天文台",
+    "lat": 43.27,
+    "lon": 42.69,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "atmospheric",
+      "supernova"
+    ],
+    "tech": "分段液体闪烁体",
+    "note": "研究宇宙线缪子、大气中微子和超新星爆发信号。",
+    "url": "https://neutrino-atlas.com/terms/baksan-scintillation-telescope/",
+    "web": "",
+    "en": {
+      "place": "Baksan Neutrino Observatory, Russia",
+      "tech": "Segmented liquid scintillator (~330 t)",
+      "note": "Studies cosmic-ray muons and atmospheric neutrinos and keeps a continuous watch for a galactic supernova."
+    }
+  },
+  {
+    "id": "bebc",
+    "name": "BEBC",
+    "full": "BEBC (Big European Bubble Chamber)",
+    "place": "瑞法边境·CERN",
+    "lat": 46.23,
+    "lon": 6.05,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "气泡室",
+    "note": "通过带电粒子径迹研究中微子与不同靶核的作用。",
+    "url": "https://neutrino-atlas.com/terms/bebc/",
+    "web": "",
+    "en": {
+      "place": "CERN, PS (1973) and SPS West Area (1977–1984), Geneva",
+      "tech": "3.7 m bubble chamber with 35 m³ of H₂, D₂ or Ne–H₂ in a 3.5 T superconducting magnet; external muon identifier",
+      "note": "Photographed neutrino and antineutrino interactions on free protons, deuterons and neon in SPS beams."
+    }
+  },
+  {
+    "id": "best",
+    "name": "BEST",
+    "full": "BEST (Baksan Experiment on Sterile Transitions)",
+    "place": "俄罗斯·巴克桑",
+    "lat": 43.27,
+    "lon": 42.69,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "radioactive-source"
+    ],
+    "tech": "铬源与双区金属镓",
+    "note": "比较两个区域的俘获率，检验镓异常。",
+    "url": "https://neutrino-atlas.com/terms/best/",
+    "web": "",
+    "en": {
+      "place": "Baksan Neutrino Observatory, Russia",
+      "tech": "⁵¹Cr source inside two-zone metallic gallium target",
+      "note": "Tested the gallium anomaly with an intense ⁵¹Cr source and two gallium zones sensitive to short-distance oscillations."
+    }
+  },
+  {
+    "id": "bnb",
+    "name": "BNB",
+    "full": "Booster Neutrino Beam (BNB)",
+    "place": "美国·费米实验室",
+    "lat": 41.84,
+    "lon": -88.26,
+    "kind": "beam",
+    "state": "running",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "加速器束流",
+    "note": "为费米实验室短基线实验提供缪中微子束流。",
+    "url": "https://neutrino-atlas.com/terms/bnb/",
+    "web": "",
+    "en": {
+      "place": "Fermilab, Batavia, Illinois, USA",
+      "tech": "8 GeV protons on beryllium target, single horn",
+      "note": "Supplies a low-energy muon-neutrino beam to short-baseline detectors that test for fast, anomalous flavour change."
+    }
+  },
+  {
+    "id": "bnl-e734",
+    "name": "BNL E734",
+    "full": "BNL E734",
+    "place": "美国·布鲁克黑文",
+    "lat": 40.87,
+    "lon": -72.87,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "液体闪烁体",
+    "note": "研究中微子与质子的中性流弹性散射。",
+    "url": "https://neutrino-atlas.com/terms/bnl-e734/",
+    "web": "",
+    "en": {
+      "place": "Alternating Gradient Synchrotron (AGS) wide-band beam, Brookhaven National Laboratory, New York, USA",
+      "tech": "About 170 t fine-grained liquid-scintillator target–detector with proportional drift tubes",
+      "note": "Measured neutral-current elastic neutrino scattering on protons and electrons to test electroweak theory and proton structure."
+    }
+  },
+  {
+    "id": "bnl-e776",
+    "name": "BNL E776",
+    "full": "BNL E776",
+    "place": "美国·布鲁克黑文",
+    "lat": 40.87,
+    "lon": -72.87,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "量能器与磁谱仪",
+    "note": "在加速器束流中寻找电子中微子出现信号。",
+    "url": "https://neutrino-atlas.com/terms/bnl-e776/",
+    "web": "",
+    "en": {
+      "place": "Brookhaven National Laboratory AGS, New York, USA",
+      "tech": "~230 t fine-grained calorimeter and toroidal muon spectrometer ~1 km from the source",
+      "note": "Searched for electron neutrinos appearing in an accelerator muon-neutrino beam over about 1 km."
+    }
+  },
+  {
+    "id": "bnl-two-neutrino",
+    "name": "BNL 双中微子实验",
+    "full": "Brookhaven Two-Neutrino Experiment",
+    "place": "美国·布鲁克黑文",
+    "lat": 40.87,
+    "lon": -72.87,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "火花室",
+    "note": "研究来自 π 介子衰变的中微子会产生哪一类带电轻子。",
+    "url": "https://neutrino-atlas.com/terms/bnl-two-neutrino/",
+    "web": "",
+    "en": {
+      "place": "Brookhaven National Laboratory (AGS), New York, USA",
+      "tech": "Accelerator pion-decay beam; aluminium spark chambers",
+      "note": "Tested whether neutrinos from pion decay produce muons or electrons, revealing that the muon neutrino is a separate particle."
+    }
+  },
+  {
+    "id": "borexino",
+    "name": "Borexino",
+    "full": "Borexino",
+    "place": "意大利·格兰萨索",
+    "lat": 42.45,
+    "lon": 13.57,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "solar",
+      "geo",
+      "supernova"
+    ],
+    "tech": "超纯液体闪烁体",
+    "note": "分辨太阳不同聚变反应的中微子，并测量地球反中微子。",
+    "url": "https://neutrino-atlas.com/terms/borexino/",
+    "web": "https://borex.lngs.infn.it/",
+    "en": {
+      "place": "LNGS, Italy",
+      "tech": "Ultra-pure liquid scintillator, ~278 t",
+      "note": "Measured low-energy solar neutrinos in real time, branch by branch, across the pp chain and CNO cycle."
+    }
+  },
+  {
+    "id": "boulby",
+    "name": "Boulby",
+    "full": "Boulby Underground Laboratory",
+    "place": "英国·布尔比矿井",
+    "lat": 54.56,
+    "lon": -0.82,
+    "kind": "lab",
+    "state": "running",
+    "src": [],
+    "tech": "地下实验室",
+    "note": "利用岩层削弱宇宙线本底，为稀有过程测量提供实验空间。",
+    "url": "https://neutrino-atlas.com/terms/boulby/",
+    "web": "https://www.boulby.stfc.ac.uk/",
+    "en": {
+      "place": "Boulby Mine, North Yorkshire, UK",
+      "tech": "Mine laboratory in salt, ~1100 m (~2800 m.w.e.)",
+      "note": "Offers the UK a deep, low-radioactivity site for dark matter searches, material screening and possible reactor-monitoring neutrino detectors."
+    }
+  },
+  {
+    "id": "bugey",
+    "name": "Bugey",
+    "full": "Bugey reactor experiments",
+    "place": "法国·比热",
+    "lat": 45.8,
+    "lon": 5.27,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "reactor"
+    ],
+    "tech": "液体闪烁体",
+    "note": "通过反应堆电子反中微子计数或能谱检验振荡。",
+    "url": "https://neutrino-atlas.com/terms/bugey/",
+    "web": "",
+    "en": {
+      "place": "Bugey nuclear power plant, Saint-Vulbas (Ain), France",
+      "tech": "⁶Li-loaded segmented liquid scintillator (Bugey-3); integral ³He-counter detector in water (Bugey-4)",
+      "note": "Searched for short-baseline reactor antineutrino oscillations and measured the absolute antineutrino flux per fission."
+    }
+  },
+  {
+    "id": "candles",
+    "name": "CANDLES",
+    "full": "CANDLES",
+    "place": "日本·岐阜县飞驒市神冈地下实验室",
+    "lat": 36.43,
+    "lon": 137.31,
+    "kind": "detector",
+    "state": "unknown",
+    "src": [
+      "decay"
+    ],
+    "tech": "氟化钙晶体",
+    "note": "寻找钙-48 的无中微子双贝塔衰变。",
+    "url": "https://neutrino-atlas.com/terms/candles/",
+    "web": "",
+    "en": {
+      "place": "Kamioka Observatory, Gifu, Japan (2,700 m w.e.)",
+      "tech": "96 CaF₂ scintillator crystals (305 kg) in liquid scintillator, PMT readout",
+      "note": "Searches for neutrinoless double-beta decay of ⁴⁸Ca, the isotope with the highest decay energy."
+    }
+  },
+  {
+    "id": "canfranc",
+    "name": "LSC",
+    "full": "Laboratorio Subterráneo de Canfranc (LSC)",
+    "place": "西班牙·坎弗兰克",
+    "lat": 42.76,
+    "lon": -0.52,
+    "kind": "lab",
+    "state": "running",
+    "src": [],
+    "tech": "地下实验室",
+    "note": "利用岩层削弱宇宙线本底，为稀有过程测量提供实验空间。",
+    "url": "https://neutrino-atlas.com/terms/canfranc/",
+    "web": "https://lsc-canfranc.es/",
+    "en": {
+      "place": "Canfranc-Estación, Aragon, Spain",
+      "tech": "Tunnel laboratory, ~2450 m.w.e.",
+      "note": "Hosts low-background experiments in the Pyrenees, above all the NEXT search for neutrinoless double beta decay."
+    }
+  },
+  {
+    "id": "ccfr",
+    "name": "CCFR",
+    "full": "CCFR (E744/E770)",
+    "place": "美国·费米实验室",
+    "lat": 41.84,
+    "lon": -88.26,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "铁靶量能器",
+    "note": "用中微子深度非弹性散射研究核子结构。",
+    "url": "https://neutrino-atlas.com/terms/ccfr/",
+    "web": "",
+    "en": {
+      "place": "Lab E, Fermilab, Batavia, Illinois, USA",
+      "tech": "690 t steel–scintillator calorimeter with drift chambers and solid-iron toroidal muon spectrometer",
+      "note": "Measured deep-inelastic neutrino scattering on iron to determine nucleon structure functions and the strong coupling."
+    }
+  },
+  {
+    "id": "ccm",
+    "name": "Coherent CAPTAIN-Mills",
+    "full": "Coherent CAPTAIN-Mills (CCM)",
+    "place": "美国·新墨西哥州洛斯阿拉莫斯国家实验室 LANSCE 鲁汉中心",
+    "lat": 35.9,
+    "lon": -106.3,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "液氩闪烁体",
+    "note": "在脉冲源附近寻找相干散射及新物理信号。",
+    "url": "https://neutrino-atlas.com/terms/ccm/",
+    "web": "",
+    "en": {
+      "place": "Lujan Center, Los Alamos Neutron Science Center (LANSCE), New Mexico, USA (20 m)",
+      "tech": "10 t liquid-argon scintillation detector with 120–200 PMTs at a pulsed stopped-pion source",
+      "note": "Searches for sterile neutrinos, light dark matter and coherent scattering at the LANSCE stopped-pion source."
+    }
+  },
+  {
+    "id": "cdhs",
+    "name": "CDHS",
+    "full": "CDHS (WA1)",
+    "place": "瑞法边境·CERN",
+    "lat": 46.23,
+    "lon": 6.05,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "铁靶量能器",
+    "note": "用中微子深度非弹性散射研究核子结构。",
+    "url": "https://neutrino-atlas.com/terms/cdhs/",
+    "web": "",
+    "en": {
+      "place": "CERN SPS West Area (WA1), Geneva, Switzerland",
+      "tech": "~1,250 t magnetised iron–scintillator calorimeter with drift chambers (19–20 modules)",
+      "note": "Recorded high-energy neutrino deep-inelastic scattering to map nucleon structure and measure the weak mixing angle."
+    }
+  },
+  {
+    "id": "cern-wanf",
+    "name": "WANF",
+    "full": "CERN West Area Neutrino Facility (WANF)",
+    "place": "瑞法边境·CERN",
+    "lat": 46.23,
+    "lon": 6.05,
+    "kind": "beam",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "加速器束流",
+    "note": "为 CERN 西区多个实验提供中微子束流。",
+    "url": "https://neutrino-atlas.com/terms/cern-wanf/",
+    "web": "",
+    "en": {
+      "place": "CERN SPS West Area, Geneva",
+      "tech": "SPS proton beam on beryllium target; horn-focused wide-band, narrow-band and beam-dump beams",
+      "note": "Supplied wide-band, narrow-band and beam-dump neutrino beams to CERN's bubble-chamber and electronic neutrino experiments."
+    }
+  },
+  {
+    "id": "charm-charm-ii",
+    "name": "CHARM / CHARM-II",
+    "full": "CHARM / CHARM-II",
+    "place": "瑞法边境·CERN",
+    "lat": 46.23,
+    "lon": 6.05,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "精细分段量能器",
+    "note": "测量中性流过程与中微子–电子散射。",
+    "url": "https://neutrino-atlas.com/terms/charm-charm-ii/",
+    "web": "",
+    "en": {
+      "place": "CERN SPS West Area, Geneva, Switzerland",
+      "tech": "Fine-grained low-Z calorimeters: marble plates (CHARM), 692 t glass with streamer tubes (CHARM-II)",
+      "note": "Measured neutral currents and neutrino–electron scattering to determine the weak mixing angle."
+    }
+  },
+  {
+    "id": "chooz",
+    "name": "CHOOZ",
+    "full": "CHOOZ",
+    "place": "法国·舒兹",
+    "lat": 50.09,
+    "lon": 4.79,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "reactor"
+    ],
+    "tech": "液体闪烁体",
+    "note": "通过反应堆电子反中微子计数或能谱检验振荡。",
+    "url": "https://neutrino-atlas.com/terms/chooz/",
+    "web": "",
+    "en": {
+      "place": "Chooz nuclear power plant, Ardennes, France",
+      "tech": "Gd-loaded liquid scintillator, single detector at ~1 km",
+      "note": "Searched for disappearance of reactor electron antineutrinos at about 1 km to measure or limit θ₁₃."
+    }
+  },
+  {
+    "id": "chorus",
+    "name": "CHORUS",
+    "full": "CHORUS (WA95)",
+    "place": "瑞法边境·CERN",
+    "lat": 46.23,
+    "lon": 6.05,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "核乳胶",
+    "note": "通过 τ 轻子的短径迹寻找味转化。",
+    "url": "https://neutrino-atlas.com/terms/chorus/",
+    "web": "",
+    "en": {
+      "place": "CERN SPS West Area Neutrino Facility (WANF), Geneva, Switzerland",
+      "tech": "770 kg nuclear-emulsion target with scintillating-fibre trackers, spectrometers, calorimeter and automatic emulsion scanning",
+      "note": "Searched for ν_µ → ν_τ oscillation by looking for tau decay kinks in nuclear emulsion."
+    }
+  },
+  {
+    "id": "cjpl",
+    "name": "CJPL",
+    "full": "China Jinping Underground Laboratory (CJPL)",
+    "place": "中国·四川锦屏山",
+    "lat": 28.15,
+    "lon": 101.71,
+    "kind": "lab",
+    "state": "running",
+    "src": [],
+    "tech": "地下实验室",
+    "note": "利用岩层削弱宇宙线本底，为稀有过程测量提供实验空间。",
+    "url": "https://neutrino-atlas.com/terms/cjpl/",
+    "web": "",
+    "en": {
+      "place": "Jinping Mountain, Liangshan, Sichuan, China",
+      "tech": "Tunnel laboratory, ~2400 m rock (~6700 m.w.e.)",
+      "note": "Provides the deepest rock shielding of any laboratory for dark-matter, double-beta and proposed neutrino experiments."
+    }
+  },
+  {
+    "id": "cngs",
+    "name": "CNGS",
+    "full": "CNGS (CERN Neutrinos to Gran Sasso)",
+    "place": "瑞法边境·CERN",
+    "lat": 46.23,
+    "lon": 6.05,
+    "kind": "beam",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "加速器束流",
+    "note": "从 CERN 向格兰萨索发送缪中微子束流，研究 τ 中微子出现。",
+    "url": "https://neutrino-atlas.com/terms/cngs/",
+    "web": "",
+    "en": {
+      "place": "CERN, Geneva → LNGS, Italy (730 km)",
+      "tech": "400 GeV SPS protons, wide-band beam",
+      "note": "Sent a high-energy muon-neutrino beam to Gran Sasso to observe ν_µ → ν_τ appearance directly."
+    }
+  },
+  {
+    "id": "coherent",
+    "name": "COHERENT",
+    "full": "COHERENT",
+    "place": "美国·田纳西州橡树岭国家实验室散裂中子源",
+    "lat": 35.93,
+    "lon": -84.31,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "碘化铯、液氩等",
+    "note": "在散裂中子源旁测量中微子与原子核的相干弹性散射。",
+    "url": "https://neutrino-atlas.com/terms/coherent/",
+    "web": "https://sites.duke.edu/coherent/",
+    "en": {
+      "place": "Spallation Neutron Source, Oak Ridge, Tennessee, USA",
+      "tech": "Low-threshold CsI[Na], liquid argon, Ge and NaI detectors",
+      "note": "Measures coherent elastic neutrino–nucleus scattering on several nuclei using stopped-pion neutrinos from a spallation source."
+    }
+  },
+  {
+    "id": "connie",
+    "name": "CONNIE",
+    "full": "CONNIE",
+    "place": "巴西·里约热内卢州安格拉杜斯雷斯 Angra-2 核电站",
+    "lat": -23.0,
+    "lon": -44.46,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "reactor"
+    ],
+    "tech": "硅 CCD",
+    "note": "以低阈值硅探测器寻找反应堆中微子引起的核反冲。",
+    "url": "https://neutrino-atlas.com/terms/connie/",
+    "web": "",
+    "en": {
+      "place": "Angra 2 nuclear power plant, Angra dos Reis, Brazil (30 m)",
+      "tech": "Fully depleted silicon CCDs, later Skipper-CCDs with single-electron counting",
+      "note": "Searches for coherent neutrino–nucleus scattering of reactor antineutrinos on silicon at very low recoil thresholds."
+    }
+  },
+  {
+    "id": "conus",
+    "name": "CONUS",
+    "full": "CONUS / CONUS+",
+    "place": "德国·石勒苏益格-荷尔斯泰因州布罗克多夫核电站",
+    "lat": 53.85,
+    "lon": 9.35,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "reactor"
+    ],
+    "tech": "高纯锗",
+    "note": "在反应堆附近寻找中微子相干弹性散射产生的核反冲。",
+    "url": "https://neutrino-atlas.com/terms/conus/",
+    "web": "",
+    "en": {
+      "place": "Brokdorf NPP, Germany (CONUS); Leibstadt NPP, Switzerland (CONUS+)",
+      "tech": "Ultra-low-threshold point-contact HPGe detectors",
+      "note": "Detects coherent elastic neutrino–nucleus scattering of reactor antineutrinos with ultra-low-threshold germanium detectors."
+    }
+  },
+  {
+    "id": "cowan-reines",
+    "name": "Cowan–Reines",
+    "full": "Cowan–Reines Neutrino Experiment",
+    "place": "美国·萨凡纳河",
+    "lat": 33.25,
+    "lon": -81.6,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "reactor"
+    ],
+    "tech": "含镉水靶与液闪",
+    "note": "通过正电子与中子产生的延迟符合识别反应堆反中微子。",
+    "url": "https://neutrino-atlas.com/terms/cowan-reines/",
+    "web": "",
+    "en": {
+      "place": "Savannah River Plant, South Carolina, USA (earlier test at Hanford)",
+      "tech": "Water + CdCl₂ target with liquid-scintillator detectors; delayed coincidence",
+      "note": "Detected reactor antineutrinos through inverse beta decay with a delayed coincidence, proving that neutrinos exist."
+    }
+  },
+  {
+    "id": "cuore",
+    "name": "CUORE",
+    "full": "CUORE",
+    "place": "意大利·阿布鲁佐大区格兰萨索国家实验室",
+    "lat": 42.45,
+    "lon": 13.57,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "decay"
+    ],
+    "tech": "二氧化碲低温量热器",
+    "note": "寻找碲-130 的无中微子双贝塔衰变。",
+    "url": "https://neutrino-atlas.com/terms/cuore/",
+    "web": "https://cuore.lngs.infn.it/",
+    "en": {
+      "place": "LNGS, Italy",
+      "tech": "988 TeO₂ cryogenic bolometers at ~10 mK",
+      "note": "Searches for neutrinoless double-beta decay of ¹³⁰Te with a tonne-scale array of cryogenic bolometers."
+    }
+  },
+  {
+    "id": "cuoricino",
+    "name": "Cuoricino",
+    "full": "Cuoricino",
+    "place": "意大利·格兰萨索",
+    "lat": 42.45,
+    "lon": 13.57,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "decay"
+    ],
+    "tech": "二氧化碲低温量热器",
+    "note": "寻找碲-130 的无中微子双贝塔衰变。",
+    "url": "https://neutrino-atlas.com/terms/cuoricino/",
+    "web": "",
+    "en": {
+      "place": "Laboratori Nazionali del Gran Sasso (LNGS), Italy",
+      "tech": "Tower of 62 TeO₂ bolometers (40.7 kg) with NTD germanium thermistors",
+      "note": "Searched for neutrinoless double beta decay of ¹³⁰Te and tested the bolometer technique for CUORE."
+    }
+  },
+  {
+    "id": "cupid",
+    "name": "CUPID",
+    "full": "CUPID",
+    "place": "意大利·阿布鲁佐大区格兰萨索国家实验室",
+    "lat": 42.45,
+    "lon": 13.57,
+    "kind": "detector",
+    "state": "construction",
+    "src": [
+      "decay"
+    ],
+    "tech": "低温钼酸锂晶体",
+    "note": "用热光双读出区分本底，研究钼-100 双贝塔衰变。",
+    "url": "https://neutrino-atlas.com/terms/cupid/",
+    "web": "",
+    "en": {
+      "place": "LNGS, Italy",
+      "tech": "Scintillating Li₂MoO₄ bolometers with light detectors",
+      "note": "Will search for neutrinoless double beta decay of ¹⁰⁰Mo, using light and heat to reject alpha background."
+    }
+  },
+  {
+    "id": "cupid-mo",
+    "name": "CUPID-Mo",
+    "full": "CUPID-Mo",
+    "place": "法国·莫达讷",
+    "lat": 45.18,
+    "lon": 6.68,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "decay"
+    ],
+    "tech": "低温钼酸锂晶体",
+    "note": "用热光双读出区分本底，研究钼-100 双贝塔衰变。",
+    "url": "https://neutrino-atlas.com/terms/cupid-mo/",
+    "web": "",
+    "en": {
+      "place": "Laboratoire Souterrain de Modane (LSM), France, in the EDELWEISS cryostat",
+      "tech": "20 enriched Li₂¹⁰⁰MoO₄ scintillating bolometers (~0.2 kg each) with germanium light detectors at ~20 mK",
+      "note": "Demonstrated Li₂¹⁰⁰MoO₄ scintillating bolometers with alpha rejection for CUPID while searching for ¹⁰⁰Mo neutrinoless double-beta decay."
+    }
+  },
+  {
+    "id": "danss",
+    "name": "DANSS",
+    "full": "DANSS",
+    "place": "俄罗斯·特维尔州乌多姆利亚加里宁核电站 4 号机组",
+    "lat": 57.91,
+    "lon": 35.06,
+    "kind": "detector",
+    "state": "paused",
+    "src": [
+      "reactor"
+    ],
+    "tech": "塑料闪烁体",
+    "note": "在不同距离比较同一反应堆的反中微子能谱。",
+    "url": "https://neutrino-atlas.com/terms/danss/",
+    "web": "",
+    "en": {
+      "place": "Kalinin Nuclear Power Plant, Udomlya, Russia (10.9–12.9 m, movable)",
+      "tech": "~1 m³ segmented plastic scintillator (≈2,500 Gd-coated strips) with SiPM and PMT readout on a lifting platform",
+      "note": "Compares reactor antineutrino spectra at different distances to search for eV-scale sterile neutrinos."
+    }
+  },
+  {
+    "id": "daya-bay",
+    "name": "Daya Bay",
+    "full": "Daya Bay",
+    "place": "中国·深圳大亚湾",
+    "lat": 22.6,
+    "lon": 114.55,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "reactor"
+    ],
+    "tech": "掺钆液体闪烁体",
+    "note": "比较远近探测器中的反应堆反中微子信号，测量混合角 θ₁₃。",
+    "url": "https://neutrino-atlas.com/terms/daya-bay/",
+    "web": "",
+    "en": {
+      "place": "Daya Bay & Ling Ao nuclear plants, Guangdong, China",
+      "tech": "8 Gd-LS detectors (20 t each), near/far halls",
+      "note": "Measured the mixing angle θ₁₃ precisely by comparing reactor antineutrino rates in identical near and far detectors."
+    }
+  },
+  {
+    "id": "donut",
+    "name": "DONUT",
+    "full": "DONUT",
+    "place": "美国·费米实验室",
+    "lat": 41.84,
+    "lon": -88.26,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "核乳胶与铁靶",
+    "note": "重建 τ 轻子衰变，直接识别 τ 中微子相互作用。",
+    "url": "https://neutrino-atlas.com/terms/donut/",
+    "web": "",
+    "en": {
+      "place": "Fermilab, Illinois, USA",
+      "tech": "Beam dump + emulsion/steel target with spectrometer",
+      "note": "Observed tau-neutrino interactions directly by finding the kink of short tau tracks in emulsion."
+    }
+  },
+  {
+    "id": "double-chooz",
+    "name": "Double Chooz",
+    "full": "Double Chooz",
+    "place": "法国·舒兹",
+    "lat": 50.09,
+    "lon": 4.79,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "reactor"
+    ],
+    "tech": "掺钆液体闪烁体",
+    "note": "比较远近探测器中的反应堆反中微子信号，测量混合角 θ₁₃。",
+    "url": "https://neutrino-atlas.com/terms/double-chooz/",
+    "web": "",
+    "en": {
+      "place": "Chooz nuclear power plant, France",
+      "tech": "Gd-LS, far (1050 m) and near (~400 m) detectors",
+      "note": "Compared reactor antineutrino rates at two distances to measure the mixing angle θ₁₃."
+    }
+  },
+  {
+    "id": "dresden-ii",
+    "name": "Dresden-II",
+    "full": "Dresden-II CEvNS search",
+    "place": "美国·德累斯顿核电站",
+    "lat": 41.39,
+    "lon": -88.27,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "reactor"
+    ],
+    "tech": "高纯锗",
+    "note": "在反应堆附近寻找中微子相干弹性散射产生的核反冲。",
+    "url": "https://neutrino-atlas.com/terms/dresden-ii/",
+    "web": "",
+    "en": {
+      "place": "Dresden Generating Station unit 2, Illinois, USA (~10 m from core)",
+      "tech": "3 kg ultra-low-threshold p-type point-contact Ge detector (0.2 keVee)",
+      "note": "Searched for coherent elastic neutrino–nucleus scattering of reactor antineutrinos in germanium."
+    }
+  },
+  {
+    "id": "dumand",
+    "name": "DUMAND",
+    "full": "DUMAND",
+    "place": "夏威夷近海",
+    "lat": 19.7,
+    "lon": -156.4,
+    "kind": "concept",
+    "state": "completed",
+    "src": [
+      "astrophysical",
+      "atmospheric"
+    ],
+    "tech": "深海光学阵列",
+    "note": "在夏威夷外海探索以海水为探测介质的高能中微子望远镜。",
+    "url": "https://neutrino-atlas.com/terms/dumand/",
+    "web": "",
+    "en": {
+      "place": "Pacific Ocean off Keahole Point, Hawaii, USA (~4.8 km depth)",
+      "tech": "Deep-ocean optical module strings",
+      "note": "Aimed to build the first deep-ocean telescope to find cosmic-ray sources with high-energy neutrinos."
+    }
+  },
+  {
+    "id": "dune",
+    "name": "DUNE",
+    "full": "DUNE",
+    "place": "美国·南达科他州利德 SURF（远端）；伊利诺伊州费米实验室（近端）",
+    "lat": 44.35,
+    "lon": -103.75,
+    "kind": "detector",
+    "state": "construction",
+    "src": [
+      "accelerator",
+      "supernova",
+      "atmospheric"
+    ],
+    "tech": "液氩时间投影室",
+    "note": "从费米实验室到南达科他州，比较中微子与反中微子振荡，研究轻子 CP 破坏和质量顺序。图示远端。",
+    "url": "https://neutrino-atlas.com/terms/dune/",
+    "web": "https://www.dunescience.org/",
+    "en": {
+      "place": "Fermilab, Illinois → SURF, Lead, South Dakota, USA (1300 km)",
+      "tech": "Liquid-argon TPCs (~17 kt per module), wide-band beam",
+      "note": "Determines the neutrino mass ordering and searches for leptonic CP violation, plus supernova neutrinos and proton decay."
+    }
+  },
+  {
+    "id": "east-rand-cwi",
+    "name": "CWI",
+    "full": "Case–Witwatersrand–Irvine (East Rand) experiment",
+    "place": "南非·东兰德矿区",
+    "lat": -26.2,
+    "lon": 28.3,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "atmospheric"
+    ],
+    "tech": "分段液体闪烁体",
+    "note": "在矿井中寻找大气中微子产生的近水平缪子。",
+    "url": "https://neutrino-atlas.com/terms/east-rand-cwi/",
+    "web": "",
+    "en": {
+      "place": "East Rand Proprietary Mine near Johannesburg, South Africa (about 3.2 km deep)",
+      "tech": "Walls of segmented liquid scintillator (about 110 m² in 1965) for horizontal muon tracks",
+      "note": "Detected horizontal muons produced by atmospheric neutrinos, which cosmic-ray muons cannot reach at that depth."
+    }
+  },
+  {
+    "id": "essnusb",
+    "name": "ESSnuSB",
+    "full": "ESSnuSB",
+    "place": "瑞典·隆德",
+    "lat": 55.74,
+    "lon": 13.25,
+    "kind": "concept",
+    "state": "planned",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "强流中微子束方案",
+    "note": "在第二振荡极大附近测量轻子 CP 破坏。",
+    "url": "https://neutrino-atlas.com/terms/essnusb/",
+    "web": "https://essnusb.eu/",
+    "en": {
+      "place": "European Spallation Source, Lund → Zinkgruvan mine (about 1 km deep), Sweden; baseline 360 km",
+      "tech": "5 MW, 2.5 GeV proton superbeam with four target–horn systems; near detectors and two ~270 kt water Cherenkov far detectors",
+      "note": "Would measure leptonic CP violation near the second oscillation maximum with a superbeam from the European Spallation Source."
+    }
+  },
+  {
+    "id": "exo-200",
+    "name": "EXO-200",
+    "full": "EXO-200",
+    "place": "美国·新墨西哥州",
+    "lat": 32.4,
+    "lon": -103.8,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "decay"
+    ],
+    "tech": "液氙时间投影室",
+    "note": "通过电离与闪烁信号寻找氙-136 的无中微子双贝塔衰变。",
+    "url": "https://neutrino-atlas.com/terms/exo-200/",
+    "web": "",
+    "en": {
+      "place": "Waste Isolation Pilot Plant (WIPP), Carlsbad, New Mexico, USA",
+      "tech": "Enriched liquid-xenon TPC (~200 kg)",
+      "note": "Searched for neutrinoless double beta decay of ¹³⁶Xe and measured its two-neutrino mode."
+    }
+  },
+  {
+    "id": "faser",
+    "name": "FASERν",
+    "full": "FASER / FASERν",
+    "place": "瑞法边境·CERN，ATLAS 相互作用点下游 480 米",
+    "lat": 46.23,
+    "lon": 6.05,
+    "kind": "detector",
+    "state": "paused",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "核乳胶与钨靶",
+    "note": "在对撞机前向探测高能中微子相互作用。",
+    "url": "https://neutrino-atlas.com/terms/faser/",
+    "web": "https://faser.web.cern.ch/",
+    "en": {
+      "place": "CERN LHC (TI12 tunnel, 480 m from ATLAS), Switzerland/France",
+      "tech": "Emulsion/tungsten target + magnetic spectrometer",
+      "note": "Detects and measures TeV-energy neutrinos of all three flavours produced in LHC collisions, and searches for light new particles."
+    }
+  },
+  {
+    "id": "frejus-detector",
+    "name": "Fréjus detector",
+    "full": "Fréjus detector",
+    "place": "法国·莫达讷",
+    "lat": 45.18,
+    "lon": 6.68,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "atmospheric"
+    ],
+    "tech": "铁跟踪量能器",
+    "note": "研究大气中微子并寻找核子衰变。",
+    "url": "https://neutrino-atlas.com/terms/frejus-detector/",
+    "web": "",
+    "en": {
+      "place": "Laboratoire Souterrain de Modane (LSM), Fréjus road tunnel, France",
+      "tech": "912 t fine-grained iron tracking calorimeter with flash tubes and Geiger-tube trigger",
+      "note": "Searched for proton decay and measured atmospheric neutrinos with an iron tracking calorimeter."
+    }
+  },
+  {
+    "id": "gallex-gno",
+    "name": "GALLEX / GNO",
+    "full": "GALLEX / GNO",
+    "place": "意大利·格兰萨索",
+    "lat": 42.45,
+    "lon": 13.57,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "solar",
+      "radioactive-source"
+    ],
+    "tech": "镓放射化学法",
+    "note": "提取太阳电子中微子在镓靶中产生的锗原子。",
+    "url": "https://neutrino-atlas.com/terms/gallex-gno/",
+    "web": "",
+    "en": {
+      "place": "LNGS, Italy",
+      "tech": "Radiochemical, 30 t Ga in GaCl₃ solution",
+      "note": "Counted solar neutrinos, especially pp neutrinos, by radiochemical capture on gallium-71."
+    }
+  },
+  {
+    "id": "gargamelle",
+    "name": "Gargamelle",
+    "full": "Gargamelle",
+    "place": "瑞法边境·CERN",
+    "lat": 46.23,
+    "lon": 6.05,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "重液气泡室",
+    "note": "通过末态径迹辨认中微子的弱中性流相互作用。",
+    "url": "https://neutrino-atlas.com/terms/gargamelle/",
+    "web": "",
+    "en": {
+      "place": "CERN (PS, later SPS beam), Geneva, Switzerland",
+      "tech": "Heavy-liquid (freon) bubble chamber",
+      "note": "Photographed neutrino and antineutrino interactions in a dense heavy liquid, leading to the discovery of weak neutral currents."
+    }
+  },
+  {
+    "id": "gerda",
+    "name": "GERDA",
+    "full": "GERDA",
+    "place": "意大利·格兰萨索",
+    "lat": 42.45,
+    "lon": 13.57,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "decay"
+    ],
+    "tech": "富集高纯锗",
+    "note": "在锗-76 双贝塔衰变的能谱端点附近寻找无中微子信号。",
+    "url": "https://neutrino-atlas.com/terms/gerda/",
+    "web": "",
+    "en": {
+      "place": "LNGS, Italy",
+      "tech": "Bare enriched HPGe detectors in liquid argon",
+      "note": "Searched for neutrinoless double beta decay of ⁷⁶Ge with record-low background."
+    }
+  },
+  {
+    "id": "gosgen",
+    "name": "Gösgen",
+    "full": "Gösgen reactor experiment",
+    "place": "瑞士·格斯根",
+    "lat": 47.36,
+    "lon": 7.97,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "reactor"
+    ],
+    "tech": "液体闪烁体",
+    "note": "通过反应堆电子反中微子计数或能谱检验振荡。",
+    "url": "https://neutrino-atlas.com/terms/gosgen/",
+    "web": "",
+    "en": {
+      "place": "Gösgen nuclear power plant, Däniken, Switzerland (37.9, 45.9 and 64.7 m)",
+      "tech": "Liquid-scintillator cells interleaved with ³He multiwire proportional chambers, inverse beta decay",
+      "note": "Searched for reactor antineutrino oscillations by comparing energy spectra at three distances from one reactor."
+    }
+  },
+  {
+    "id": "grand",
+    "name": "GRAND",
+    "full": "GRAND (Giant Radio Array for Neutrino Detection)",
+    "place": "多地阵列·含敦煌原型站",
+    "lat": null,
+    "lon": null,
+    "kind": "concept",
+    "state": "planned",
+    "src": [
+      "astrophysical"
+    ],
+    "tech": "大尺度射电阵列",
+    "note": "寻找掠地 τ 中微子引发的空气簇射。多地部署，不以单点代表。",
+    "url": "https://neutrino-atlas.com/terms/grand/",
+    "web": "",
+    "en": {
+      "place": "Prototypes in China (GRANDProto300), Argentina (GRAND@Auger) and France (GRAND@Nançay); full array at several sites",
+      "tech": "Radio antennas (50–200 MHz) detecting air showers from Earth-skimming τ decays, cosmic rays and gamma rays",
+      "note": "Would detect radio emission from air showers of Earth-skimming tau neutrinos above 10¹⁷ eV, targeting cosmogenic neutrinos."
+    }
+  },
+  {
+    "id": "halo",
+    "name": "HALO",
+    "full": "HALO",
+    "place": "加拿大·安大略省萨德伯里 SNOLAB",
+    "lat": 46.47,
+    "lon": -81.19,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "supernova"
+    ],
+    "tech": "铅靶与氦-3 计数器",
+    "note": "记录超新星中微子与铅核作用释放的中子。",
+    "url": "https://neutrino-atlas.com/terms/halo/",
+    "web": "",
+    "en": {
+      "place": "SNOLAB, Sudbury, Ontario, Canada",
+      "tech": "About 79 t of lead with 128 ³He neutron counters (former SNO NCDs) and water reflector",
+      "note": "Counts neutrons knocked out of lead by supernova electron neutrinos to provide a long-term galactic supernova watch."
+    }
+  },
+  {
+    "id": "heidelberg-moscow",
+    "name": "Heidelberg–Moscow",
+    "full": "Heidelberg–Moscow Experiment",
+    "place": "意大利·格兰萨索",
+    "lat": 42.45,
+    "lon": 13.57,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "decay"
+    ],
+    "tech": "富集高纯锗",
+    "note": "在锗-76 双贝塔衰变的能谱端点附近寻找无中微子信号。",
+    "url": "https://neutrino-atlas.com/terms/heidelberg-moscow/",
+    "web": "",
+    "en": {
+      "place": "LNGS, Italy",
+      "tech": "Enriched ⁷⁶Ge HPGe detectors (~11 kg)",
+      "note": "Searched for neutrinoless double beta decay of ⁷⁶Ge as a peak at 2,039 keV."
+    }
+  },
+  {
+    "id": "homestake",
+    "name": "Homestake",
+    "full": "Homestake Chlorine Experiment",
+    "place": "美国·南达科他州利德",
+    "lat": 44.35,
+    "lon": -103.75,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "solar"
+    ],
+    "tech": "氯放射化学法",
+    "note": "提取太阳中微子在氯靶中产生的氩原子。",
+    "url": "https://neutrino-atlas.com/terms/homestake/",
+    "web": "",
+    "en": {
+      "place": "Homestake Gold Mine, Lead, South Dakota, USA (1478 m)",
+      "tech": "Radiochemical, 615 t C₂Cl₄, ³⁷Cl→³⁷Ar",
+      "note": "Counted argon atoms produced by solar electron neutrinos on chlorine to measure the Sun's neutrino flux."
+    }
+  },
+  {
+    "id": "hunt",
+    "name": "HUNT",
+    "full": "HUNT (High-energy Underwater Neutrino Telescope)",
+    "place": "贝加尔湖及南海·多处候选点",
+    "lat": null,
+    "lon": null,
+    "kind": "concept",
+    "state": "planned",
+    "src": [
+      "astrophysical"
+    ],
+    "tech": "水切伦科夫方案",
+    "note": "寻找银河系高能中微子源，候选区域不作确定站址。",
+    "url": "https://neutrino-atlas.com/terms/hunt/",
+    "web": "",
+    "en": {
+      "place": "Candidate sites Lake Baikal (Russia) and South China Sea; prototype strings in Baikal-GVD",
+      "tech": "About 30 km³ water Cherenkov array of large-PMT optical modules on vertical strings",
+      "note": "Would identify Galactic PeVatron neutrino sources with a water Cherenkov telescope about thirty times larger than IceCube."
+    }
+  },
+  {
+    "id": "hyper-kamiokande",
+    "name": "Hyper-K",
+    "full": "Hyper-Kamiokande",
+    "place": "日本·岐阜县飞驒市神冈町",
+    "lat": 36.36,
+    "lon": 137.31,
+    "kind": "detector",
+    "state": "construction",
+    "src": [
+      "solar",
+      "atmospheric",
+      "accelerator",
+      "supernova"
+    ],
+    "tech": "大型水切伦科夫",
+    "note": "研究长基线味转化、轻子 CP 破坏和核子衰变。",
+    "url": "https://neutrino-atlas.com/terms/hyper-kamiokande/",
+    "web": "https://www.hyperk.org/",
+    "en": {
+      "place": "Tochibora mine, Hida, Gifu, Japan (~600 m)",
+      "tech": "Water Cherenkov, ~260 kt water (~190 kt fiducial)",
+      "note": "Will compare neutrino and antineutrino oscillations from J-PARC to search for CP violation, and look for proton decay."
+    }
+  },
+  {
+    "id": "icarus",
+    "name": "ICARUS",
+    "full": "ICARUS",
+    "place": "美国·伊利诺伊州巴达维亚费米实验室",
+    "lat": 41.84,
+    "lon": -88.26,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "液氩时间投影室",
+    "note": "用三维电离径迹辨认束流中微子反应，参与短基线振荡研究。",
+    "url": "https://neutrino-atlas.com/terms/icarus/",
+    "web": "https://icarus.fnal.gov/",
+    "en": {
+      "place": "LNGS, Italy (2010–2012); Fermilab, USA (2021–present)",
+      "tech": "Liquid-argon TPC, ~476 t active",
+      "note": "Proved large liquid-argon TPCs and now serves as far detector of Fermilab's short-baseline sterile-neutrino search."
+    }
+  },
+  {
+    "id": "icecube",
+    "name": "IceCube",
+    "full": "IceCube Neutrino Observatory",
+    "place": "南极点·阿蒙森–斯科特站",
+    "lat": -90.0,
+    "lon": 0.0,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "astrophysical",
+      "atmospheric",
+      "supernova"
+    ],
+    "tech": "冰切伦科夫 · 1 km³",
+    "note": "南极冰层中，5,160 个光学模块记录次级粒子的切伦科夫光，用来追踪高能宇宙源。",
+    "url": "https://neutrino-atlas.com/terms/icecube/",
+    "web": "https://icecube.wisc.edu/",
+    "en": {
+      "place": "Amundsen–Scott South Pole Station, Antarctica",
+      "tech": "Ice Cherenkov, 5160 DOMs on 86 strings, 1 km³",
+      "note": "Detects high-energy neutrinos from cosmic sources and measures atmospheric neutrino oscillations in a cubic kilometre of ice."
+    }
+  },
+  {
+    "id": "icecube-gen2",
+    "name": "IceCube-Gen2",
+    "full": "IceCube-Gen2",
+    "place": "南极点·阿蒙森–斯科特站",
+    "lat": -90.0,
+    "lon": 0.0,
+    "kind": "concept",
+    "state": "planned",
+    "src": [
+      "astrophysical",
+      "atmospheric"
+    ],
+    "tech": "光学与射电阵列方案",
+    "note": "扩大南极阵列的探测体积，并向更高能段延伸。",
+    "url": "https://neutrino-atlas.com/terms/icecube-gen2/",
+    "web": "https://www.icecube-gen2.de/",
+    "en": {
+      "place": "South Pole, Antarctica",
+      "tech": "Optical ice-Cherenkov array (~8 km³) + radio (Askaryan) array",
+      "note": "Would enlarge IceCube to detect far more cosmic neutrinos, identify their sources and reach EeV energies by radio."
+    }
+  },
+  {
+    "id": "ill-reactor-experiment",
+    "name": "ILL",
+    "full": "ILL Grenoble reactor experiment",
+    "place": "法国·格勒诺布尔",
+    "lat": 45.21,
+    "lon": 5.69,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "reactor"
+    ],
+    "tech": "液体闪烁体",
+    "note": "通过反应堆电子反中微子计数或能谱检验振荡。",
+    "url": "https://neutrino-atlas.com/terms/ill-reactor-experiment/",
+    "web": "",
+    "en": {
+      "place": "High-flux reactor of the Institut Laue–Langevin, Grenoble, France (8.76 m)",
+      "tech": "30 liquid-scintillator cells sandwiched between ³He multiwire proportional chambers",
+      "note": "Searched for oscillation of reactor electron antineutrinos at short distance by comparing the measured and predicted spectrum."
+    }
+  },
+  {
+    "id": "imb",
+    "name": "IMB",
+    "full": "IMB (Irvine–Michigan–Brookhaven)",
+    "place": "美国·俄亥俄州",
+    "lat": 41.75,
+    "lon": -81.2,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "atmospheric",
+      "supernova"
+    ],
+    "tech": "水切伦科夫",
+    "note": "寻找核子衰变，同时记录大气和超新星中微子。",
+    "url": "https://neutrino-atlas.com/terms/imb/",
+    "web": "",
+    "en": {
+      "place": "Fairport Harbor salt mine, Ohio, USA (~600 m)",
+      "tech": "Water Cherenkov, ~8 kt",
+      "note": "Built to search for proton decay; also recorded atmospheric neutrinos and eight neutrinos from SN1987A."
+    }
+  },
+  {
+    "id": "ino-ical",
+    "name": "INO-ICAL",
+    "full": "INO-ICAL",
+    "place": "印度·泰米尔纳德邦 Theni（拟议）",
+    "lat": 10.0,
+    "lon": 77.3,
+    "kind": "concept",
+    "state": "planned",
+    "src": [
+      "atmospheric"
+    ],
+    "tech": "磁化铁量能器",
+    "note": "通过缪子电荷区分大气中微子与反中微子事件。",
+    "url": "https://neutrino-atlas.com/terms/ino-ical/",
+    "web": "",
+    "en": {
+      "place": "Bodi West Hills, Theni district, Tamil Nadu, India (planned)",
+      "tech": "50 kt magnetised iron calorimeter with glass RPCs",
+      "note": "Would separate atmospheric muon neutrinos from antineutrinos to determine the neutrino mass ordering."
+    }
+  },
+  {
+    "id": "j-parc-beam",
+    "name": "J-PARC",
+    "full": "J-PARC Neutrino Beam",
+    "place": "日本·东海村",
+    "lat": 36.46,
+    "lon": 140.6,
+    "kind": "beam",
+    "state": "running",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "离轴加速器束流",
+    "note": "从东海村向神冈方向提供长基线中微子束流。",
+    "url": "https://neutrino-atlas.com/terms/j-parc-beam/",
+    "web": "https://j-parc.jp/",
+    "en": {
+      "place": "J-PARC, Tokai, Ibaraki, Japan",
+      "tech": "30 GeV protons, three horns, 2.5° off-axis to Super-K",
+      "note": "Produces an off-axis muon-neutrino beam aimed 295 km at Super-Kamiokande for T2K and later Hyper-Kamiokande."
+    }
+  },
+  {
+    "id": "jinping-neutrino-experiment",
+    "name": "锦屏中微子实验",
+    "full": "Jinping Neutrino Experiment (JNE)",
+    "place": "中国·四川锦屏山",
+    "lat": 28.15,
+    "lon": 101.71,
+    "kind": "concept",
+    "state": "planned",
+    "src": [
+      "solar",
+      "geo",
+      "supernova"
+    ],
+    "tech": "慢液体闪烁体方案",
+    "note": "利用锦屏山的岩层屏蔽，研究太阳和地球内部的中微子信号。",
+    "url": "https://neutrino-atlas.com/terms/jinping-neutrino-experiment/",
+    "web": "",
+    "en": {
+      "place": "China Jinping Underground Laboratory (CJPL), Sichuan, China (about 2,400 m rock)",
+      "tech": "Slow liquid scintillator separating Cherenkov and scintillation light; 8-inch PMTs and MCP-PMTs",
+      "note": "Would measure solar CNO and ⁸B neutrinos and geoneutrinos with directional slow-scintillator detection at a very deep site."
+    }
+  },
+  {
+    "id": "jsns2",
+    "name": "JSNS²",
+    "full": "JSNS² / JSNS²-II",
+    "place": "日本·茨城县东海村 J-PARC MLF",
+    "lat": 36.46,
+    "lon": 140.6,
+    "kind": "detector",
+    "state": "unknown",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "掺钆液体闪烁体",
+    "note": "用静止介子衰变源检验 LSND 的短基线异常。",
+    "url": "https://neutrino-atlas.com/terms/jsns2/",
+    "web": "",
+    "en": {
+      "place": "J-PARC Materials and Life Science Facility, Tokai, Japan (24 m; far detector 48 m)",
+      "tech": "17 t Gd-loaded liquid scintillator with 120 10-inch PMTs at a pulsed muon-decay-at-rest source; 32 t second detector",
+      "note": "Repeats the LSND search for muon-to-electron antineutrino appearance with a pulsed decay-at-rest source and gadolinium tagging."
+    }
+  },
+  {
+    "id": "juno",
+    "name": "JUNO",
+    "full": "JUNO",
+    "place": "中国·广东省江门市开平",
+    "lat": 22.12,
+    "lon": 112.52,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "reactor",
+      "solar",
+      "atmospheric",
+      "geo",
+      "supernova"
+    ],
+    "tech": "液体闪烁体 · 20 kt",
+    "note": "在开平地下约 700 米，精细测量反应堆反中微子能谱，研究中微子质量顺序。",
+    "url": "https://neutrino-atlas.com/terms/juno/",
+    "web": "http://juno.ihep.cas.cn/",
+    "en": {
+      "place": "Kaiping, Jiangmen, Guangdong, China (~700 m overburden)",
+      "tech": "20 kt LAB liquid scintillator, IBD, ~78% PMT coverage",
+      "note": "Measures reactor antineutrino oscillations 52.5 km from two power plants to determine the neutrino mass ordering."
+    }
+  },
+  {
+    "id": "k2k",
+    "name": "K2K",
+    "full": "K2K",
+    "place": "日本·岐阜神冈",
+    "lat": 36.43,
+    "lon": 137.31,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "长基线水切伦科夫",
+    "note": "以神冈为远端，检验加速器缪中微子的消失。",
+    "url": "https://neutrino-atlas.com/terms/k2k/",
+    "web": "",
+    "en": {
+      "place": "KEK (Tsukuba) → Super-Kamiokande, Japan (250 km)",
+      "tech": "Accelerator ν_µ beam; near detectors + Super-K",
+      "note": "Tested atmospheric-scale muon-neutrino disappearance with a controlled accelerator beam sent 250 km to Super-Kamiokande."
+    }
+  },
+  {
+    "id": "kamioka",
+    "name": "神冈观测所",
+    "full": "Kamioka Observatory",
+    "place": "日本·岐阜神冈",
+    "lat": 36.43,
+    "lon": 137.31,
+    "kind": "lab",
+    "state": "running",
+    "src": [],
+    "tech": "地下实验室",
+    "note": "利用岩层削弱宇宙线本底，为稀有过程测量提供实验空间。",
+    "url": "https://neutrino-atlas.com/terms/kamioka/",
+    "web": "https://www-sk.icrr.u-tokyo.ac.jp/en/",
+    "en": {
+      "place": "Hida, Gifu Prefecture, Japan",
+      "tech": "Mine laboratory, ~1000 m rock (~2700 m.w.e.)",
+      "note": "Provides deep, shielded halls for large neutrino, proton-decay and dark-matter detectors such as Super-Kamiokande and KamLAND."
+    }
+  },
+  {
+    "id": "kamiokande",
+    "name": "Kamiokande",
+    "full": "Kamiokande",
+    "place": "日本·岐阜神冈",
+    "lat": 36.43,
+    "lon": 137.31,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "solar",
+      "atmospheric",
+      "supernova"
+    ],
+    "tech": "水切伦科夫",
+    "note": "在神冈矿井中研究核子衰变、太阳和超新星中微子。",
+    "url": "https://neutrino-atlas.com/terms/kamiokande/",
+    "web": "",
+    "en": {
+      "place": "Kamioka mine, Gifu, Japan",
+      "tech": "Water Cherenkov, ~3000 t, ~1000 20-inch PMTs",
+      "note": "Built to search for proton decay, it was upgraded to detect solar, atmospheric and supernova neutrinos in real time."
+    }
+  },
+  {
+    "id": "kamland",
+    "name": "KamLAND",
+    "full": "KamLAND",
+    "place": "日本·岐阜县飞驒市神冈町",
+    "lat": 36.43,
+    "lon": 137.31,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "reactor",
+      "geo",
+      "solar",
+      "supernova"
+    ],
+    "tech": "液体闪烁体",
+    "note": "测量远距离反应堆反中微子振荡及地球内部的放射性热源。",
+    "url": "https://neutrino-atlas.com/terms/kamland/",
+    "web": "https://www.awa.tohoku.ac.jp/kamland/",
+    "en": {
+      "place": "Kamioka Observatory, Gifu, Japan",
+      "tech": "1 kt liquid scintillator, IBD",
+      "note": "Measures reactor antineutrino disappearance over about 180 km, Δm²₂₁, and geoneutrinos from the Earth's interior."
+    }
+  },
+  {
+    "id": "kamland-zen",
+    "name": "KamLAND-Zen",
+    "full": "KamLAND-Zen",
+    "place": "日本·岐阜县飞驒市神冈町",
+    "lat": 36.43,
+    "lon": 137.31,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "decay"
+    ],
+    "tech": "载氙液体闪烁体",
+    "note": "在 KamLAND 内部寻找氙-136 的无中微子双贝塔衰变。",
+    "url": "https://neutrino-atlas.com/terms/kamland-zen/",
+    "web": "https://www.awa.tohoku.ac.jp/kamland/",
+    "en": {
+      "place": "Kamioka Observatory, Japan",
+      "tech": "¹³⁶Xe-loaded liquid scintillator in inner balloon",
+      "note": "Searches for neutrinoless double beta decay of ¹³⁶Xe to test whether neutrinos are Majorana particles."
+    }
+  },
+  {
+    "id": "karmen",
+    "name": "KARMEN",
+    "full": "KARMEN",
+    "place": "英国·卢瑟福实验室",
+    "lat": 51.57,
+    "lon": -1.32,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "闪烁探测器",
+    "note": "用短基线实验寻找电子反中微子出现信号。",
+    "url": "https://neutrino-atlas.com/terms/karmen/",
+    "web": "",
+    "en": {
+      "place": "ISIS, Rutherford Appleton Laboratory, UK",
+      "tech": "56 t segmented liquid scintillator, 17.7 m baseline",
+      "note": "Searched for muon-antineutrino to electron-antineutrino oscillations at a pulsed stopped-pion source to test the LSND signal."
+    }
+  },
+  {
+    "id": "katrin",
+    "name": "KATRIN",
+    "full": "KATRIN",
+    "place": "德国·卡尔斯鲁厄",
+    "lat": 49.09,
+    "lon": 8.44,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "decay"
+    ],
+    "tech": "氚 β 谱仪",
+    "note": "测量 β 能谱端点形状，直接约束电子中微子有效质量。",
+    "url": "https://neutrino-atlas.com/terms/katrin/",
+    "web": "https://www.katrin.kit.edu/",
+    "en": {
+      "place": "Karlsruhe Institute of Technology (KIT), Germany",
+      "tech": "Windowless gaseous tritium source + MAC-E filter spectrometer",
+      "note": "Measures the endpoint of the tritium beta spectrum to determine the neutrino mass directly."
+    }
+  },
+  {
+    "id": "orca",
+    "name": "KM3NeT · ORCA",
+    "full": "KM3NeT",
+    "place": "法国·土伦外海",
+    "lat": 42.8,
+    "lon": 6.03,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "astrophysical",
+      "atmospheric",
+      "supernova"
+    ],
+    "tech": "海水切伦科夫",
+    "note": "布设在约 2,500 米深的海水中。较密的光学阵列适合研究大气中微子振荡与质量顺序。",
+    "url": "https://neutrino-atlas.com/terms/km3net/",
+    "web": "https://www.km3net.org/research/detector/arca-and-orca-detector/",
+    "en": {
+      "place": "Off Toulon, France",
+      "tech": "Deep-sea Cherenkov array",
+      "note": "Study oscillations of atmospheric neutrinos."
+    }
+  },
+  {
+    "id": "arca",
+    "name": "KM3NeT · ARCA",
+    "full": "KM3NeT",
+    "place": "意大利·西西里岛卡波帕塞罗外海",
+    "lat": 36.27,
+    "lon": 16.1,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "astrophysical",
+      "atmospheric",
+      "supernova"
+    ],
+    "tech": "海水切伦科夫",
+    "note": "布设在约 3,500 米深的海水中。用较大间距覆盖更大体积，追踪高能天体中微子源。",
+    "url": "https://neutrino-atlas.com/terms/km3net/",
+    "web": "https://www.km3net.org/research/detector/arca-and-orca-detector/",
+    "en": {
+      "place": "Off Sicily, Italy",
+      "tech": "Deep-sea Cherenkov array",
+      "note": "Search for high-energy cosmic neutrinos."
+    }
+  },
+  {
+    "id": "kolar-gold-fields",
+    "name": "KGF",
+    "full": "Kolar Gold Fields neutrino experiments",
+    "place": "印度·科拉尔金矿",
+    "lat": 12.96,
+    "lon": 78.27,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "atmospheric"
+    ],
+    "tech": "闪烁体与闪光管",
+    "note": "在深矿井中寻找大气中微子产生的缪子。",
+    "url": "https://neutrino-atlas.com/terms/kolar-gold-fields/",
+    "web": "",
+    "en": {
+      "place": "Kolar Gold Fields, Karnataka, India (~2.3 km depth, ~7,500 m w.e.)",
+      "tech": "Plastic scintillators and neon flash-tube arrays; later iron calorimeters for proton-decay searches",
+      "note": "Detected horizontal muons produced by atmospheric neutrinos deep underground, later also searching for proton decay."
+    }
+  },
+  {
+    "id": "lbnf",
+    "name": "LBNF",
+    "full": "LBNF (Long-Baseline Neutrino Facility)",
+    "place": "美国·费米实验室",
+    "lat": 41.84,
+    "lon": -88.26,
+    "kind": "beam",
+    "state": "construction",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "长基线束流设施",
+    "note": "为 DUNE 提供从费米实验室指向南达科他州的中微子束流。",
+    "url": "https://neutrino-atlas.com/terms/lbnf/",
+    "web": "https://lbnf-dune.fnal.gov/",
+    "en": {
+      "place": "Fermilab, Illinois → SURF, South Dakota, USA",
+      "tech": "Wide-band on-axis beam, ~1.2 MW initial",
+      "note": "Will send a megawatt wide-band neutrino beam 1,300 km to DUNE to study mass ordering and CP violation."
+    }
+  },
+  {
+    "id": "legend",
+    "name": "LEGEND",
+    "full": "LEGEND",
+    "place": "意大利·格兰萨索国家实验室",
+    "lat": 42.45,
+    "lon": 13.57,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "decay"
+    ],
+    "tech": "富集高纯锗",
+    "note": "在锗-76 双贝塔衰变的能谱端点附近寻找无中微子信号。",
+    "url": "https://neutrino-atlas.com/terms/legend/",
+    "web": "https://legend-exp.org/",
+    "en": {
+      "place": "LNGS, Italy",
+      "tech": "Enriched ⁷⁶Ge ICPC detectors in instrumented liquid argon",
+      "note": "Searches for neutrinoless double beta decay of ⁷⁶Ge with ultra-low background, scaling towards a half-life sensitivity beyond 10²⁸ years."
+    }
+  },
+  {
+    "id": "lngs",
+    "name": "LNGS",
+    "full": "Laboratori Nazionali del Gran Sasso (LNGS)",
+    "place": "意大利·格兰萨索",
+    "lat": 42.45,
+    "lon": 13.57,
+    "kind": "lab",
+    "state": "running",
+    "src": [],
+    "tech": "地下实验室",
+    "note": "利用岩层削弱宇宙线本底，为稀有过程测量提供实验空间。",
+    "url": "https://neutrino-atlas.com/terms/lngs/",
+    "web": "https://www.lngs.infn.it/",
+    "en": {
+      "place": "Assergi (L'Aquila), Abruzzo, Italy",
+      "tech": "Tunnel laboratory, ~1400 m rock (~3800 m.w.e.)",
+      "note": "Provides a large, road-accessible low-background site for neutrino, double-beta-decay, dark matter and nuclear astrophysics experiments."
+    }
+  },
+  {
+    "id": "lsnd",
+    "name": "LSND",
+    "full": "LSND",
+    "place": "美国·洛斯阿拉莫斯",
+    "lat": 35.9,
+    "lon": -106.3,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "闪烁探测器",
+    "note": "用短基线实验寻找电子反中微子出现信号。",
+    "url": "https://neutrino-atlas.com/terms/lsnd/",
+    "web": "",
+    "en": {
+      "place": "LAMPF/LANSCE, Los Alamos, New Mexico, USA",
+      "tech": "Mineral-oil Cherenkov/scintillation detector, 30 m from beam stop",
+      "note": "Searched for muon antineutrinos turning into electron antineutrinos over 30 m, using decay-at-rest neutrinos."
+    }
+  },
+  {
+    "id": "lvd",
+    "name": "LVD",
+    "full": "LVD (Large Volume Detector)",
+    "place": "意大利·格兰萨索国家实验室",
+    "lat": 42.45,
+    "lon": 13.57,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "supernova"
+    ],
+    "tech": "液体闪烁体",
+    "note": "监测银河系恒星核心坍缩产生的中微子暴。",
+    "url": "https://neutrino-atlas.com/terms/lvd/",
+    "web": "",
+    "en": {
+      "place": "Hall A, Gran Sasso National Laboratory (LNGS), Italy",
+      "tech": "~1,000 t of liquid scintillator in 840 counters of 1.5 m³, each with three PMTs",
+      "note": "Watches continuously for the neutrino burst of a core-collapse supernova in the Milky Way."
+    }
+  },
+  {
+    "id": "macro",
+    "name": "MACRO",
+    "full": "MACRO",
+    "place": "意大利·格兰萨索",
+    "lat": 42.45,
+    "lon": 13.57,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "atmospheric"
+    ],
+    "tech": "多技术地下阵列",
+    "note": "研究上行缪子及其对应的大气中微子振荡。",
+    "url": "https://neutrino-atlas.com/terms/macro/",
+    "web": "",
+    "en": {
+      "place": "Hall B, Gran Sasso National Laboratory (LNGS), Italy",
+      "tech": "76.5 × 12 × 9.3 m modular detector: liquid-scintillator counters, limited-streamer tubes, track-etch layers and rock absorbers",
+      "note": "Searched for magnetic monopoles and measured upward-going muons from atmospheric neutrinos."
+    }
+  },
+  {
+    "id": "mainz",
+    "name": "Mainz",
+    "full": "Mainz Neutrino Mass Experiment",
+    "place": "德国·美因茨",
+    "lat": 49.99,
+    "lon": 8.23,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "decay"
+    ],
+    "tech": "氚 β 谱仪",
+    "note": "测量 β 能谱端点形状，直接约束电子中微子有效质量。",
+    "url": "https://neutrino-atlas.com/terms/mainz/",
+    "web": "",
+    "en": {
+      "place": "Johannes Gutenberg University, Mainz, Germany",
+      "tech": "Frozen tritium film + MAC-E filter",
+      "note": "Measured the tritium beta spectrum near its endpoint with a MAC-E filter to limit the neutrino mass."
+    }
+  },
+  {
+    "id": "majorana-demonstrator",
+    "name": "MAJORANA",
+    "full": "MAJORANA Demonstrator",
+    "place": "美国·南达科他州利德",
+    "lat": 44.35,
+    "lon": -103.75,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "decay"
+    ],
+    "tech": "富集高纯锗",
+    "note": "在锗-76 双贝塔衰变的能谱端点附近寻找无中微子信号。",
+    "url": "https://neutrino-atlas.com/terms/majorana-demonstrator/",
+    "web": "",
+    "en": {
+      "place": "SURF, Lead, South Dakota, USA",
+      "tech": "Enriched HPGe in electroformed-copper vacuum cryostats",
+      "note": "Searched for neutrinoless double-beta decay of ⁷⁶Ge and demonstrated the radiopurity needed for a tonne-scale experiment."
+    }
+  },
+  {
+    "id": "microboone",
+    "name": "MicroBooNE",
+    "full": "MicroBooNE",
+    "place": "美国·费米实验室",
+    "lat": 41.84,
+    "lon": -88.26,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "液氩时间投影室",
+    "note": "利用电离拓扑区分电子与光子，研究低能超额。",
+    "url": "https://neutrino-atlas.com/terms/microboone/",
+    "web": "https://microboone.fnal.gov/",
+    "en": {
+      "place": "Fermilab (BNB 470 m; NuMI off-axis), Illinois, USA",
+      "tech": "Liquid-argon TPC, ~85 t active (170 t total)",
+      "note": "Tested whether MiniBooNE's low-energy excess consists of electrons or photons, using liquid-argon imaging."
+    }
+  },
+  {
+    "id": "minerva",
+    "name": "MINERvA",
+    "full": "MINERvA",
+    "place": "美国·费米实验室",
+    "lat": 41.84,
+    "lon": -88.26,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "闪烁体跟踪器",
+    "note": "比较不同靶核上的中微子散射截面与核效应。",
+    "url": "https://neutrino-atlas.com/terms/minerva/",
+    "web": "",
+    "en": {
+      "place": "Fermilab (NuMI beam), Illinois, USA",
+      "tech": "Fine-grained scintillator tracker with nuclear targets",
+      "note": "Measured neutrino–nucleus cross sections and nuclear effects on several nuclei to reduce uncertainties in oscillation experiments."
+    }
+  },
+  {
+    "id": "miniboone",
+    "name": "MiniBooNE",
+    "full": "MiniBooNE",
+    "place": "美国·费米实验室",
+    "lat": 41.84,
+    "lon": -88.26,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "矿物油切伦科夫",
+    "note": "在费米实验室短基线束流中检验 LSND 异常。",
+    "url": "https://neutrino-atlas.com/terms/miniboone/",
+    "web": "",
+    "en": {
+      "place": "Fermilab (BNB), Illinois, USA (541 m)",
+      "tech": "Mineral-oil Cherenkov detector, 818 t",
+      "note": "Tested the LSND oscillation signal with a different beam, energy and detector at the same distance-to-energy ratio."
+    }
+  },
+  {
+    "id": "minos",
+    "name": "MINOS",
+    "full": "MINOS / MINOS+",
+    "place": "美国·苏丹矿井",
+    "lat": 47.82,
+    "lon": -92.24,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator",
+      "atmospheric"
+    ],
+    "tech": "磁化铁与闪烁体",
+    "note": "比较远近端的缪中微子和反中微子消失。图示远端。",
+    "url": "https://neutrino-atlas.com/terms/minos/",
+    "web": "",
+    "en": {
+      "place": "Fermilab → Soudan Underground Mine, Minnesota, USA (735 km)",
+      "tech": "Magnetised steel–scintillator tracking calorimeters",
+      "note": "Measured muon-neutrino and antineutrino disappearance over 735 km to determine the atmospheric mass splitting precisely."
+    }
+  },
+  {
+    "id": "modane",
+    "name": "LSM",
+    "full": "Laboratoire Souterrain de Modane (LSM)",
+    "place": "法国·莫达讷",
+    "lat": 45.18,
+    "lon": 6.68,
+    "kind": "lab",
+    "state": "running",
+    "src": [],
+    "tech": "地下实验室",
+    "note": "利用岩层削弱宇宙线本底，为稀有过程测量提供实验空间。",
+    "url": "https://neutrino-atlas.com/terms/modane/",
+    "web": "",
+    "en": {
+      "place": "Fréjus tunnel, Modane, Savoie, France",
+      "tech": "Road-tunnel laboratory, ~1700 m rock (~4800 m.w.e.)",
+      "note": "Provides a deep, low-background site for double-beta decay and dark-matter experiments such as NEMO-3, SuperNEMO and EDELWEISS."
+    }
+  },
+  {
+    "id": "na61-shine",
+    "name": "NA61/SHINE",
+    "full": "NA61/SHINE",
+    "place": "法国·CERN 北区 EHN1",
+    "lat": 46.23,
+    "lon": 6.05,
+    "kind": "auxiliary",
+    "state": "paused",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "强子谱仪",
+    "note": "测量靶中产生的强子，为中微子束流通量建模提供输入。",
+    "url": "https://neutrino-atlas.com/terms/na61-shine/",
+    "web": "",
+    "en": {
+      "place": "CERN SPS North Area, H2 beamline, Geneva",
+      "tech": "Large-acceptance TPC spectrometer with thin and replica neutrino-beam targets",
+      "note": "Measures hadron production in neutrino-beam targets to reduce flux uncertainties of accelerator neutrino experiments."
+    }
+  },
+  {
+    "id": "nemo-3",
+    "name": "NEMO-3",
+    "full": "NEMO-3 / SuperNEMO",
+    "place": "法国·莫达讷地下实验室（弗雷瑞斯隧道）",
+    "lat": 45.18,
+    "lon": 6.68,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "decay"
+    ],
+    "tech": "跟踪器与量能器",
+    "note": "同时重建双贝塔衰变中两条电子径迹与能量。",
+    "url": "https://neutrino-atlas.com/terms/nemo-3/",
+    "web": "",
+    "en": {
+      "place": "Laboratoire Souterrain de Modane, France",
+      "tech": "Source foils + tracker + calorimeter",
+      "note": "Reconstructs both electrons of double beta decay to measure two-neutrino half-lives and search for the neutrinoless mode."
+    }
+  },
+  {
+    "id": "nemo-telescope",
+    "name": "NEMO",
+    "full": "NEMO (Neutrino Mediterranean Observatory)",
+    "place": "意大利·西西里岛外海",
+    "lat": 36.27,
+    "lon": 16.1,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "astrophysical"
+    ],
+    "tech": "深海光学阵列",
+    "note": "探索地中海深海中微子望远镜的阵列结构与读出技术。",
+    "url": "https://neutrino-atlas.com/terms/nemo-telescope/",
+    "web": "",
+    "en": {
+      "place": "Off Capo Passero, Sicily, Italy (~3,500 m depth); test site off Catania (2,000 m)",
+      "tech": "Deep-sea tower prototypes with PMT optical modules",
+      "note": "Qualified a deep-sea site and tower technology for a cubic-kilometre Mediterranean neutrino telescope."
+    }
+  },
+  {
+    "id": "neos",
+    "name": "NEOS",
+    "full": "NEOS",
+    "place": "韩国·韩光核电站",
+    "lat": 35.41,
+    "lon": 126.42,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "reactor"
+    ],
+    "tech": "短基线闪烁探测器",
+    "note": "在反应堆附近通过能谱形状检验惰性中微子假说。",
+    "url": "https://neutrino-atlas.com/terms/neos/",
+    "web": "",
+    "en": {
+      "place": "Hanbit nuclear power plant unit 5, Yeonggwang, South Korea (about 24 m)",
+      "tech": "About 1 t Gd-loaded liquid scintillator, inverse beta decay, spectral comparison with Daya Bay",
+      "note": "Searched for sterile-neutrino oscillations in reactor antineutrino spectra at very short baseline."
+    }
+  },
+  {
+    "id": "nestor",
+    "name": "NESTOR",
+    "full": "NESTOR",
+    "place": "希腊·皮洛斯外海",
+    "lat": 36.7,
+    "lon": 21.4,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "astrophysical",
+      "atmospheric"
+    ],
+    "tech": "深海光学阵列",
+    "note": "探索地中海深海中微子望远镜的阵列结构与读出技术。",
+    "url": "https://neutrino-atlas.com/terms/nestor/",
+    "web": "",
+    "en": {
+      "place": "Ionian Sea off Pylos, Greece (~4,000 m depth)",
+      "tech": "Deep-sea tower of hexagonal floors with paired 15-inch PMTs",
+      "note": "Aimed to build a deep-sea neutrino telescope in the Ionian Sea; tested with a detector floor in 2003."
+    }
+  },
+  {
+    "id": "neutrino-4",
+    "name": "Neutrino-4",
+    "full": "Neutrino-4",
+    "place": "俄罗斯·季米特洛夫格勒",
+    "lat": 54.18,
+    "lon": 49.5,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "reactor"
+    ],
+    "tech": "短基线闪烁探测器",
+    "note": "在反应堆附近通过能谱形状检验惰性中微子假说。",
+    "url": "https://neutrino-atlas.com/terms/neutrino-4/",
+    "web": "",
+    "en": {
+      "place": "SM-3 research reactor, Dimitrovgrad, Russia (≈6–12 m)",
+      "tech": "Movable 1.8 m³ segmented liquid scintillator (50 sections, 0.1% Gd)",
+      "note": "Searches for eV-scale sterile-neutrino oscillations by measuring the reactor antineutrino rate versus distance."
+    }
+  },
+  {
+    "id": "nexo",
+    "name": "nEXO",
+    "full": "nEXO",
+    "place": "加拿大·萨德伯里（拟议）",
+    "lat": 46.47,
+    "lon": -81.19,
+    "kind": "concept",
+    "state": "planned",
+    "src": [
+      "decay"
+    ],
+    "tech": "液氙时间投影室",
+    "note": "通过电离与闪烁信号寻找氙-136 的无中微子双贝塔衰变。",
+    "url": "https://neutrino-atlas.com/terms/nexo/",
+    "web": "",
+    "en": {
+      "place": "SNOLAB, Canada (proposed)",
+      "tech": "5 t enriched liquid-xenon TPC",
+      "note": "Would search for neutrinoless double-beta decay of ¹³⁶Xe with half-life sensitivity around 10²⁸ years."
+    }
+  },
+  {
+    "id": "next",
+    "name": "NEXT",
+    "full": "NEXT",
+    "place": "西班牙·坎弗兰克地下实验室",
+    "lat": 42.76,
+    "lon": -0.52,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "decay"
+    ],
+    "tech": "高压氙气时间投影室",
+    "note": "重建双电子拓扑，寻找氙-136 的无中微子双贝塔衰变。",
+    "url": "https://neutrino-atlas.com/terms/next/",
+    "web": "https://next.ific.uv.es/",
+    "en": {
+      "place": "Laboratorio Subterráneo de Canfranc, Spain",
+      "tech": "High-pressure ¹³⁶Xe gas electroluminescent TPC",
+      "note": "Searches for neutrinoless double beta decay of ¹³⁶Xe using excellent energy resolution and two-electron track topology."
+    }
+  },
+  {
+    "id": "nomad",
+    "name": "NOMAD",
+    "full": "NOMAD (WA96)",
+    "place": "瑞法边境·CERN",
+    "lat": 46.23,
+    "lon": 6.05,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "漂移室与磁谱仪",
+    "note": "通过末态运动学寻找 τ 中微子出现信号。",
+    "url": "https://neutrino-atlas.com/terms/nomad/",
+    "web": "",
+    "en": {
+      "place": "CERN SPS West Area Neutrino Facility (WANF), Geneva, Switzerland",
+      "tech": "Drift-chamber tracker (~2.7 t) in a 0.4 T dipole magnet with TRD, preshower, electromagnetic and hadronic calorimetry; kinematic τ identification",
+      "note": "Searched for ν_µ → ν_τ oscillation by identifying tau decays from event kinematics."
+    }
+  },
+  {
+    "id": "nova",
+    "name": "NOvA",
+    "full": "NOvA",
+    "place": "美国·明尼苏达州阿什河（远端）；伊利诺伊州费米实验室（近端）",
+    "lat": 48.38,
+    "lon": -92.83,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "分段液体闪烁体",
+    "note": "沿离轴束流比较缪中微子消失与电子中微子出现。图示远端。",
+    "url": "https://neutrino-atlas.com/terms/nova/",
+    "web": "https://novaexperiment.fnal.gov/",
+    "en": {
+      "place": "Fermilab → Ash River, Minnesota, USA (810 km)",
+      "tech": "Segmented liquid-scintillator detectors (14 kt far, 0.3 kt near), 14 mrad off-axis",
+      "note": "Measures muon-neutrino disappearance and electron-neutrino appearance to study θ₂₃, the mass ordering and CP violation."
+    }
+  },
+  {
+    "id": "nucleus",
+    "name": "NUCLEUS",
+    "full": "NUCLEUS",
+    "place": "法国·舒兹核电站",
+    "lat": 50.09,
+    "lon": 4.79,
+    "kind": "detector",
+    "state": "construction",
+    "src": [
+      "reactor"
+    ],
+    "tech": "低温量热器",
+    "note": "寻找反应堆中微子相干散射产生的微弱核反冲。",
+    "url": "https://neutrino-atlas.com/terms/nucleus/",
+    "web": "",
+    "en": {
+      "place": "Chooz NPP Very Near Site, France (commissioned at TU Munich)",
+      "tech": "Gram-scale CaWO₄ and Al₂O₃ cryogenic calorimeters with TES readout, cryogenic and muon vetoes",
+      "note": "Aims to measure coherent elastic scattering of reactor antineutrinos using gram-scale calorimeters with eV-scale thresholds."
+    }
+  },
+  {
+    "id": "nugen",
+    "name": "νGeN",
+    "full": "νGeN",
+    "place": "俄罗斯·乌多姆利亚加里宁核电站3号机组",
+    "lat": 57.91,
+    "lon": 35.06,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "reactor"
+    ],
+    "tech": "高纯锗",
+    "note": "在反应堆附近寻找中微子相干弹性散射产生的核反冲。",
+    "url": "https://neutrino-atlas.com/terms/nugen/",
+    "web": "",
+    "en": {
+      "place": "Kalinin NPP, Udomlya, Russia (~11 m from core)",
+      "tech": "1.41 kg low-threshold HPGe point-contact detector on a movable platform",
+      "note": "Searches for coherent elastic scattering of reactor antineutrinos on germanium nuclei."
+    }
+  },
+  {
+    "id": "numi",
+    "name": "NuMI Beam",
+    "full": "NuMI Beam",
+    "place": "美国·费米实验室",
+    "lat": 41.84,
+    "lon": -88.26,
+    "kind": "beam",
+    "state": "running",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "加速器束流",
+    "note": "为多项振荡和散射实验提供中微子或反中微子束流。",
+    "url": "https://neutrino-atlas.com/terms/numi/",
+    "web": "https://www.fnal.gov/",
+    "en": {
+      "place": "Fermilab, Batavia, Illinois, USA",
+      "tech": "120 GeV proton beam, two magnetic horns, 675 m decay pipe",
+      "note": "Delivers an intense muon-neutrino or antineutrino beam to MINOS, MINERvA and NOvA for oscillation and cross-section studies."
+    }
+  },
+  {
+    "id": "nusex",
+    "name": "NUSEX",
+    "full": "NUSEX",
+    "place": "法国·莫达讷",
+    "lat": 45.18,
+    "lon": 6.68,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "atmospheric"
+    ],
+    "tech": "铁跟踪量能器",
+    "note": "研究大气中微子并寻找核子衰变。",
+    "url": "https://neutrino-atlas.com/terms/nusex/",
+    "web": "",
+    "en": {
+      "place": "Mont Blanc road tunnel laboratory, France/Italy",
+      "tech": "150 t iron tracking calorimeter with plastic streamer tubes",
+      "note": "Searched for nucleon decay and recorded contained atmospheric neutrino events."
+    }
+  },
+  {
+    "id": "nutev",
+    "name": "NuTeV",
+    "full": "NuTeV",
+    "place": "美国·费米实验室",
+    "lat": 41.84,
+    "lon": -88.26,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "铁与闪烁体量能器",
+    "note": "利用中性流和带电流反应的比率研究弱混合角。",
+    "url": "https://neutrino-atlas.com/terms/nutev/",
+    "web": "",
+    "en": {
+      "place": "Fermilab, Illinois, USA",
+      "tech": "Sign-selected beam; iron–scintillator tracking calorimeter",
+      "note": "Measured the weak mixing angle from the ratio of neutral- to charged-current scattering of separate neutrino and antineutrino beams."
+    }
+  },
+  {
+    "id": "opera",
+    "name": "OPERA",
+    "full": "OPERA",
+    "place": "意大利·格兰萨索",
+    "lat": 42.45,
+    "lon": 13.57,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "铅与核乳胶",
+    "note": "寻找从 CERN 飞至格兰萨索后出现的 τ 中微子。",
+    "url": "https://neutrino-atlas.com/terms/opera/",
+    "web": "",
+    "en": {
+      "place": "LNGS, Italy (CNGS beam from CERN, 730 km)",
+      "tech": "Lead–emulsion bricks + electronic trackers",
+      "note": "Searched for tau leptons in a muon-neutrino beam from CERN to observe ν_µ → ν_τ oscillation directly."
+    }
+  },
+  {
+    "id": "p-one",
+    "name": "P-ONE",
+    "full": "P-ONE (Pacific Ocean Neutrino Experiment)",
+    "place": "东北太平洋·卡斯卡迪亚海盆",
+    "lat": 47.8,
+    "lon": -127.7,
+    "kind": "detector",
+    "state": "construction",
+    "src": [
+      "astrophysical",
+      "atmospheric"
+    ],
+    "tech": "深海切伦科夫",
+    "note": "在东北太平洋的深海中探索高能天体中微子源。",
+    "url": "https://neutrino-atlas.com/terms/p-one/",
+    "web": "https://www.pacific-neutrino.org/",
+    "en": {
+      "place": "Cascadia Basin, north-east Pacific (~2.7 km depth), Ocean Networks Canada NEPTUNE observatory",
+      "tech": "1 km mooring lines of multi-PMT optical and calibration modules on an existing cabled ocean observatory",
+      "note": "Aims to build a cubic-kilometre-scale neutrino telescope in the Pacific to detect high-energy cosmic neutrinos."
+    }
+  },
+  {
+    "id": "palo-verde",
+    "name": "Palo Verde",
+    "full": "Palo Verde",
+    "place": "美国·帕洛维德",
+    "lat": 33.4,
+    "lon": -112.9,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "reactor"
+    ],
+    "tech": "液体闪烁体",
+    "note": "通过反应堆电子反中微子计数或能谱检验振荡。",
+    "url": "https://neutrino-atlas.com/terms/palo-verde/",
+    "web": "",
+    "en": {
+      "place": "Palo Verde Nuclear Generating Station, Arizona, USA (750 and 890 m)",
+      "tech": "11.3 t segmented Gd-loaded liquid scintillator (66 cells) at a shallow site (32 m w.e.)",
+      "note": "Searched for reactor antineutrino disappearance near 800 m at the atmospheric mass splitting."
+    }
+  },
+  {
+    "id": "pierre-auger",
+    "name": "Pierre Auger",
+    "full": "Pierre Auger Observatory (neutrino search)",
+    "place": "阿根廷·门多萨省马拉圭附近",
+    "lat": -35.2,
+    "lon": -69.3,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "astrophysical"
+    ],
+    "tech": "地表水箱与荧光望远镜",
+    "note": "借助大气簇射寻找掠地或大天顶角的超高能中微子。",
+    "url": "https://neutrino-atlas.com/terms/pierre-auger/",
+    "web": "https://www.auger.org/",
+    "en": {
+      "place": "Malargüe, Mendoza Province, Argentina",
+      "tech": "Water Cherenkov surface detectors + fluorescence telescopes; inclined-shower selection",
+      "note": "Studies ultra-high-energy cosmic rays and searches for neutrino-induced inclined air showers at EeV energies."
+    }
+  },
+  {
+    "id": "project-8",
+    "name": "Project 8",
+    "full": "Project 8",
+    "place": "美国·西雅图（研发地点之一）",
+    "lat": 47.7,
+    "lon": -122.3,
+    "kind": "detector",
+    "state": "unknown",
+    "src": [
+      "decay"
+    ],
+    "tech": "回旋辐射发射谱学",
+    "note": "通过电子在磁场中的辐射测量氚 β 谱端点。",
+    "url": "https://neutrino-atlas.com/terms/project-8/",
+    "web": "https://www.project8.org/",
+    "en": {
+      "place": "University of Washington, Seattle and partner institutes, USA",
+      "tech": "Cyclotron Radiation Emission Spectroscopy (CRES) of tritium",
+      "note": "Measures tritium beta-electron energies via cyclotron radiation, aiming at about 40 meV neutrino-mass sensitivity."
+    }
+  },
+  {
+    "id": "prospect",
+    "name": "PROSPECT",
+    "full": "PROSPECT",
+    "place": "美国·橡树岭",
+    "lat": 35.93,
+    "lon": -84.31,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "reactor"
+    ],
+    "tech": "短基线闪烁探测器",
+    "note": "在反应堆附近通过能谱形状检验惰性中微子假说。",
+    "url": "https://neutrino-atlas.com/terms/prospect/",
+    "web": "",
+    "en": {
+      "place": "High Flux Isotope Reactor, Oak Ridge, Tennessee, USA",
+      "tech": "⁶Li-doped segmented liquid scintillator, 7–9 m baseline",
+      "note": "Searched for eV-scale sterile-neutrino oscillations and measured the ²³⁵U antineutrino spectrum at a research reactor."
+    }
+  },
+  {
+    "id": "ptolemy",
+    "name": "PTOLEMY",
+    "full": "PTOLEMY",
+    "place": "意大利·格兰萨索",
+    "lat": 42.45,
+    "lon": 13.57,
+    "kind": "concept",
+    "state": "planned",
+    "src": [],
+    "tech": "氚俘获方案",
+    "note": "尝试以无阈值中微子俘获寻找宇宙遗迹中微子。",
+    "url": "https://neutrino-atlas.com/terms/ptolemy/",
+    "web": "",
+    "en": {
+      "place": "Demonstrator under development at LNGS, Italy; R&D at Princeton and in Europe",
+      "tech": "Tritium bound to graphene, electromagnetic filter with RF tagging and cryogenic microcalorimeters",
+      "note": "Would detect the cosmic neutrino background by capturing relic neutrinos on tritium and measuring electrons above the beta endpoint."
+    }
+  },
+  {
+    "id": "pueo",
+    "name": "PUEO",
+    "full": "PUEO",
+    "place": "南极洲·气球发放区示意",
+    "lat": -77.85,
+    "lon": 166.67,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "astrophysical"
+    ],
+    "tech": "高空气球射电",
+    "note": "在南极上空搜索超高能中微子引起的射电脉冲。",
+    "url": "https://neutrino-atlas.com/terms/pueo/",
+    "web": "",
+    "en": {
+      "place": "Long-duration balloon over Antarctica (launched near McMurdo Station)",
+      "tech": "Balloon-borne radio antenna array with interferometric phased-array trigger (Askaryan and air-shower detection)",
+      "note": "Searches from a balloon for radio pulses from ultra-high-energy neutrinos in the Antarctic ice."
+    }
+  },
+  {
+    "id": "reno",
+    "name": "RENO",
+    "full": "RENO",
+    "place": "韩国·韩光核电站",
+    "lat": 35.41,
+    "lon": 126.42,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "reactor"
+    ],
+    "tech": "掺钆液体闪烁体",
+    "note": "比较远近探测器中的反应堆反中微子信号，测量混合角 θ₁₃。",
+    "url": "https://neutrino-atlas.com/terms/reno/",
+    "web": "",
+    "en": {
+      "place": "Hanbit (Yonggwang) nuclear plant, South Korea",
+      "tech": "Two Gd-LS detectors (near/far)",
+      "note": "Compared reactor antineutrino rates at near and far detectors to measure θ₁₃ and the mass splitting."
+    }
+  },
+  {
+    "id": "rice",
+    "name": "RICE",
+    "full": "RICE (Radio Ice Cherenkov Experiment)",
+    "place": "南极点·阿蒙森–斯科特站",
+    "lat": -90.0,
+    "lon": 0.0,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "astrophysical"
+    ],
+    "tech": "极地射电阵列",
+    "note": "寻找超高能中微子在冰中引发的阿斯卡里安射电信号。",
+    "url": "https://neutrino-atlas.com/terms/rice/",
+    "web": "",
+    "en": {
+      "place": "South Pole, Antarctica (in AMANDA and dedicated boreholes)",
+      "tech": "In-ice broadband radio dipole antennas detecting Askaryan emission",
+      "note": "Searched for ultra-high-energy neutrinos through Askaryan radio pulses from showers in the ice."
+    }
+  },
+  {
+    "id": "ricochet",
+    "name": "Ricochet",
+    "full": "Ricochet",
+    "place": "法国·格勒诺布尔 ILL",
+    "lat": 45.21,
+    "lon": 5.69,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "reactor"
+    ],
+    "tech": "低温量热器",
+    "note": "寻找反应堆中微子相干散射产生的微弱核反冲。",
+    "url": "https://neutrino-atlas.com/terms/ricochet/",
+    "web": "",
+    "en": {
+      "place": "Institut Laue-Langevin (ILL), Grenoble, France (8.8 m from core)",
+      "tech": "Cryogenic Ge bolometers with heat and ionisation readout (CryoCube) and superconducting Zn detectors (Q-Array)",
+      "note": "Aims to measure coherent neutrino–nucleus scattering of reactor antineutrinos with cryogenic detectors below 100 eV threshold."
+    }
+  },
+  {
+    "id": "rno-g",
+    "name": "RNO-G",
+    "full": "RNO-G (Radio Neutrino Observatory Greenland)",
+    "place": "格陵兰·萨米特站",
+    "lat": 72.58,
+    "lon": -38.46,
+    "kind": "detector",
+    "state": "construction",
+    "src": [
+      "astrophysical"
+    ],
+    "tech": "极地射电阵列",
+    "note": "寻找超高能中微子在冰中引发的阿斯卡里安射电信号。",
+    "url": "https://neutrino-atlas.com/terms/rno-g/",
+    "web": "",
+    "en": {
+      "place": "Summit Station, Greenland ice sheet",
+      "tech": "Autonomous stations with deep in-ice and surface radio antennas and phased-array trigger (Askaryan detection)",
+      "note": "Searches for Askaryan radio pulses from ultra-high-energy neutrinos in the Greenland ice."
+    }
+  },
+  {
+    "id": "sage",
+    "name": "SAGE",
+    "full": "SAGE (Soviet–American Gallium Experiment)",
+    "place": "俄罗斯·巴克桑中微子天文台",
+    "lat": 43.27,
+    "lon": 42.69,
+    "kind": "detector",
+    "state": "unknown",
+    "src": [
+      "solar",
+      "radioactive-source"
+    ],
+    "tech": "镓放射化学法",
+    "note": "提取太阳电子中微子在镓靶中产生的锗原子。",
+    "url": "https://neutrino-atlas.com/terms/sage/",
+    "web": "",
+    "en": {
+      "place": "Baksan Neutrino Observatory, Russia",
+      "tech": "Radiochemical, ~50 t metallic gallium",
+      "note": "Counts germanium atoms made by solar neutrinos in gallium to measure the low-energy pp neutrino flux."
+    }
+  },
+  {
+    "id": "sbnd",
+    "name": "SBND",
+    "full": "SBND (Short-Baseline Near Detector)",
+    "place": "美国·费米实验室",
+    "lat": 41.84,
+    "lon": -88.26,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "液氩时间投影室",
+    "note": "在短基线近端测量束流组成及中微子与氩的相互作用。",
+    "url": "https://neutrino-atlas.com/terms/sbnd/",
+    "web": "https://sbn-nd.fnal.gov/",
+    "en": {
+      "place": "Fermilab (BNB, 110 m), Illinois, USA",
+      "tech": "Liquid-argon TPC, 112 t active",
+      "note": "Measures the unoscillated Booster beam for sterile-neutrino searches and records high-statistics neutrino–argon cross sections."
+    }
+  },
+  {
+    "id": "snews",
+    "name": "SNEWS",
+    "full": "SNEWS (SuperNova Early Warning System)",
+    "place": "全球预警网络",
+    "lat": null,
+    "lon": null,
+    "kind": "network",
+    "state": "running",
+    "src": [
+      "supernova"
+    ],
+    "tech": "全球联合预警网络",
+    "note": "比较不同探测器的爆发时间，寻找超新星中微子信号。无单一站址。",
+    "url": "https://neutrino-atlas.com/terms/snews/",
+    "web": "https://snews2.org/",
+    "en": {
+      "place": "Global network (coordinating servers in USA/Italy)",
+      "tech": "Coincidence of real-time burst triggers from multiple detectors",
+      "note": "Combines real-time burst triggers from several neutrino detectors to alert astronomers early to a galactic supernova."
+    }
+  },
+  {
+    "id": "sno",
+    "name": "SNO",
+    "full": "SNO (Sudbury Neutrino Observatory)",
+    "place": "加拿大·萨德伯里",
+    "lat": 46.47,
+    "lon": -81.19,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "solar",
+      "supernova"
+    ],
+    "tech": "重水切伦科夫",
+    "note": "对照只对电子味敏感与对所有活跃味敏感的反应，研究太阳中微子味转化。",
+    "url": "https://neutrino-atlas.com/terms/sno/",
+    "web": "https://sno.phy.queensu.ca/",
+    "en": {
+      "place": "Creighton Mine, Sudbury, Ontario, Canada (2070 m)",
+      "tech": "Heavy-water Cherenkov; CC, NC and ES channels",
+      "note": "Compared electron-neutrino-only and all-flavour reactions on heavy water to test whether solar neutrinos change flavour."
+    }
+  },
+  {
+    "id": "sno-plus",
+    "name": "SNO+",
+    "full": "SNO+",
+    "place": "加拿大·萨德伯里 SNOLAB",
+    "lat": 46.47,
+    "lon": -81.19,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "solar",
+      "reactor",
+      "geo",
+      "decay"
+    ],
+    "tech": "液体闪烁体",
+    "note": "利用原有重水探测器的容器，研究低能中微子与双贝塔衰变。",
+    "url": "https://neutrino-atlas.com/terms/sno-plus/",
+    "web": "https://snoplus.phy.queensu.ca/",
+    "en": {
+      "place": "SNOLAB, Sudbury, Canada",
+      "tech": "Liquid scintillator (LAB) in SNO acrylic vessel; Te loading planned",
+      "note": "Searches for neutrinoless double beta decay of ¹³⁰Te and studies solar, reactor and geoneutrinos."
+    }
+  },
+  {
+    "id": "snolab",
+    "name": "SNOLAB",
+    "full": "SNOLAB",
+    "place": "加拿大·萨德伯里",
+    "lat": 46.47,
+    "lon": -81.19,
+    "kind": "lab",
+    "state": "running",
+    "src": [],
+    "tech": "地下实验室",
+    "note": "利用岩层削弱宇宙线本底，为稀有过程测量提供实验空间。",
+    "url": "https://neutrino-atlas.com/terms/snolab/",
+    "web": "https://www.snolab.ca/",
+    "en": {
+      "place": "Vale Creighton Mine, Sudbury, Ontario, Canada",
+      "tech": "Mine laboratory, 2070 m (~6000 m.w.e.)",
+      "note": "Provides a deep, ultra-clean underground site for neutrino and dark-matter experiments such as SNO+."
+    }
+  },
+  {
+    "id": "sns",
+    "name": "SNS",
+    "full": "Spallation Neutron Source (SNS)",
+    "place": "美国·橡树岭",
+    "lat": 35.93,
+    "lon": -84.31,
+    "kind": "beam",
+    "state": "running",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "散裂中子源",
+    "note": "利用停下来的介子衰变，提供脉冲中微子源。",
+    "url": "https://neutrino-atlas.com/terms/sns/",
+    "web": "https://neutrons.ornl.gov/sns",
+    "en": {
+      "place": "Oak Ridge National Laboratory, Tennessee, USA",
+      "tech": "~1 GeV pulsed proton beam on mercury target",
+      "note": "A spallation neutron source whose stopped pions provide the world's most intense pulsed source of low-energy neutrinos."
+    }
+  },
+  {
+    "id": "solid",
+    "name": "SoLid",
+    "full": "SoLid",
+    "place": "比利时·莫尔",
+    "lat": 51.22,
+    "lon": 5.09,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "reactor"
+    ],
+    "tech": "短基线闪烁探测器",
+    "note": "在反应堆附近通过能谱形状检验惰性中微子假说。",
+    "url": "https://neutrino-atlas.com/terms/solid/",
+    "web": "",
+    "en": {
+      "place": "BR2 research reactor, SCK CEN, Mol, Belgium (6.3–8.9 m)",
+      "tech": "1.6 t of 12,800 PVT cubes with ⁶LiF:ZnS(Ag) neutron screens, read out by wavelength-shifting fibres and SiPMs",
+      "note": "Searched for sterile-neutrino oscillations at very short distances from a compact research reactor."
+    }
+  },
+  {
+    "id": "soudan-2",
+    "name": "Soudan 2",
+    "full": "Soudan 2",
+    "place": "美国·苏丹矿井",
+    "lat": 47.82,
+    "lon": -92.24,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "atmospheric"
+    ],
+    "tech": "铁跟踪量能器",
+    "note": "研究大气中微子并寻找核子衰变。",
+    "url": "https://neutrino-atlas.com/terms/soudan-2/",
+    "web": "",
+    "en": {
+      "place": "Soudan Underground Mine, Minnesota, USA (~2,100 m w.e.)",
+      "tech": "963 t fine-grained iron tracking calorimeter with drift tubes and an active veto shield",
+      "note": "Searched for proton decay and measured the flavour ratio of contained atmospheric neutrino events with an iron calorimeter."
+    }
+  },
+  {
+    "id": "soudan-lab",
+    "name": "Soudan Lab",
+    "full": "Soudan Underground Laboratory",
+    "place": "美国·苏丹矿井",
+    "lat": 47.82,
+    "lon": -92.24,
+    "kind": "lab",
+    "state": "completed",
+    "src": [],
+    "tech": "地下实验室",
+    "note": "利用岩层削弱宇宙线本底，为稀有过程测量提供实验空间。",
+    "url": "https://neutrino-atlas.com/terms/soudan-lab/",
+    "web": "",
+    "en": {
+      "place": "Soudan Underground Mine State Park, Tower, Minnesota, USA (~710 m)",
+      "tech": "Underground laboratory in a former iron mine",
+      "note": "Provided an underground site for proton-decay, neutrino and dark-matter experiments, including the MINOS far detector."
+    }
+  },
+  {
+    "id": "stereo",
+    "name": "STEREO",
+    "full": "STEREO",
+    "place": "法国·格勒诺布尔",
+    "lat": 45.21,
+    "lon": 5.69,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "reactor"
+    ],
+    "tech": "短基线闪烁探测器",
+    "note": "在反应堆附近通过能谱形状检验惰性中微子假说。",
+    "url": "https://neutrino-atlas.com/terms/stereo/",
+    "web": "",
+    "en": {
+      "place": "Institut Laue–Langevin, Grenoble, France",
+      "tech": "Segmented Gd-LS at 9–11 m from research reactor",
+      "note": "Compared reactor antineutrino spectra at several distances to test the sterile-neutrino explanation of the reactor anomaly."
+    }
+  },
+  {
+    "id": "super-kamiokande",
+    "name": "Super-K",
+    "full": "Super-Kamiokande",
+    "place": "日本·岐阜神冈",
+    "lat": 36.43,
+    "lon": 137.31,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "solar",
+      "atmospheric",
+      "accelerator",
+      "supernova"
+    ],
+    "tech": "水切伦科夫 · 50 kt",
+    "note": "通过水中光环辨认电子和缪子，研究大气、太阳及加速器中微子。也是 T2K 的远端。",
+    "url": "https://neutrino-atlas.com/terms/super-kamiokande/",
+    "web": "https://www-sk.icrr.u-tokyo.ac.jp/en/",
+    "en": {
+      "place": "Kamioka Observatory, Gifu, Japan (1000 m)",
+      "tech": "Water Cherenkov, 50 kt (22.5 kt fiducial), 11,146 20-inch PMTs; Gd-loaded since 2020",
+      "note": "Studies atmospheric, solar, beam and supernova neutrinos and searches for proton decay with a giant water Cherenkov detector."
+    }
+  },
+  {
+    "id": "supl",
+    "name": "SUPL",
+    "full": "Stawell Underground Physics Laboratory (SUPL)",
+    "place": "澳大利亚·斯托尔",
+    "lat": -37.06,
+    "lon": 142.77,
+    "kind": "lab",
+    "state": "running",
+    "src": [],
+    "tech": "地下实验室",
+    "note": "利用岩层削弱宇宙线本底，为稀有过程测量提供实验空间。",
+    "url": "https://neutrino-atlas.com/terms/supl/",
+    "web": "",
+    "en": {
+      "place": "Stawell gold mine, Victoria, Australia (~1,025 m)",
+      "tech": "Underground laboratory",
+      "note": "Provides the Southern Hemisphere's first deep underground laboratory for rare-event searches such as SABRE South."
+    }
+  },
+  {
+    "id": "surf",
+    "name": "SURF",
+    "full": "Sanford Underground Research Facility (SURF)",
+    "place": "美国·南达科他州利德",
+    "lat": 44.35,
+    "lon": -103.75,
+    "kind": "lab",
+    "state": "running",
+    "src": [],
+    "tech": "地下实验室",
+    "note": "利用岩层削弱宇宙线本底，为稀有过程测量提供实验空间。",
+    "url": "https://neutrino-atlas.com/terms/surf/",
+    "web": "https://www.sanfordlab.org/",
+    "en": {
+      "place": "Lead, South Dakota, USA",
+      "tech": "Mine laboratory, 4850-ft level (~1480 m, ~4300 m.w.e.)",
+      "note": "Hosts deep underground physics in the former Homestake mine, from dark matter and double-beta searches to the DUNE far detectors."
+    }
+  },
+  {
+    "id": "t2k",
+    "name": "T2K",
+    "full": "T2K",
+    "place": "日本·茨城东海村至岐阜神冈（远端）",
+    "lat": 36.43,
+    "lon": 137.31,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "accelerator"
+    ],
+    "tech": "离轴束流与水切伦科夫",
+    "note": "从东海村到神冈，比较中微子和反中微子的味转化。图示远端。",
+    "url": "https://neutrino-atlas.com/terms/t2k/",
+    "web": "https://t2k-experiment.org/",
+    "en": {
+      "place": "J-PARC (Tokai) → Super-Kamiokande, Japan (295 km)",
+      "tech": "Off-axis ν/ν̄ beam; ND280 near detector + Super-K",
+      "note": "Measures muon-neutrino and antineutrino oscillations over 295 km to determine mixing parameters and constrain CP violation."
+    }
+  },
+  {
+    "id": "texono",
+    "name": "TEXONO",
+    "full": "TEXONO",
+    "place": "中国台湾·新北万里国圣核电站（核二厂）",
+    "lat": 25.28,
+    "lon": 121.59,
+    "kind": "detector",
+    "state": "unknown",
+    "src": [
+      "reactor"
+    ],
+    "tech": "高纯锗等",
+    "note": "研究低能反应堆反中微子的相互作用及电磁性质。",
+    "url": "https://neutrino-atlas.com/terms/texono/",
+    "web": "",
+    "en": {
+      "place": "Kuo-Sheng Neutrino Laboratory, Kuo-Sheng nuclear power station, Taiwan (28 m)",
+      "tech": "High-purity germanium (including sub-keV point-contact) and CsI(Tl) crystal detectors",
+      "note": "Studies low-energy reactor antineutrino interactions, including the neutrino magnetic moment, electron scattering and coherent nuclear scattering."
+    }
+  },
+  {
+    "id": "theia",
+    "name": "Theia",
+    "full": "Theia",
+    "place": "美国·南达科他州利德（候选）",
+    "lat": 44.35,
+    "lon": -103.75,
+    "kind": "concept",
+    "state": "planned",
+    "src": [
+      "solar",
+      "geo",
+      "reactor",
+      "supernova",
+      "accelerator",
+      "decay"
+    ],
+    "tech": "水基液体闪烁体方案",
+    "note": "分离切伦科夫光和闪烁光，兼顾方向与能量重建。",
+    "url": "https://neutrino-atlas.com/terms/theia/",
+    "web": "",
+    "en": {
+      "place": "Proposed for the LBNF far site at SURF, South Dakota, USA (or another deep site)",
+      "tech": "25–100 kt water-based liquid scintillator with fast, high-coverage photodetection (PMTs, LAPPDs, dichroicons)",
+      "note": "Would separate Cherenkov and scintillation light to combine direction and precise energy in one large detector."
+    }
+  },
+  {
+    "id": "trident",
+    "name": "TRIDENT",
+    "full": "TRIDENT (Hailing)",
+    "place": "中国·南海海铃盆地（拟建阵列）",
+    "lat": 17.4,
+    "lon": 114.0,
+    "kind": "concept",
+    "state": "construction",
+    "src": [
+      "astrophysical"
+    ],
+    "tech": "深海切伦科夫阵列",
+    "note": "在南海深水中布设光学阵列，寻找高能天体中微子源。",
+    "url": "https://neutrino-atlas.com/terms/trident/",
+    "web": "",
+    "en": {
+      "place": "Hailing Basin, South China Sea",
+      "tech": "Deep-sea Cherenkov array",
+      "note": "Would locate high-energy astrophysical neutrino sources with sharper angular resolution than current telescopes."
+    }
+  },
+  {
+    "id": "troitsk",
+    "name": "Troitsk",
+    "full": "Troitsk nu-mass Experiment",
+    "place": "俄罗斯·特罗伊茨克",
+    "lat": 55.47,
+    "lon": 37.3,
+    "kind": "detector",
+    "state": "completed",
+    "src": [
+      "decay"
+    ],
+    "tech": "氚 β 谱仪",
+    "note": "测量 β 能谱端点形状，直接约束电子中微子有效质量。",
+    "url": "https://neutrino-atlas.com/terms/troitsk/",
+    "web": "",
+    "en": {
+      "place": "Institute for Nuclear Research, Troitsk (Moscow), Russia",
+      "tech": "Windowless gaseous tritium source + MAC-E filter",
+      "note": "Measured the tritium beta spectrum near its endpoint with a MAC-E filter to determine the neutrino mass."
+    }
+  },
+  {
+    "id": "watchman-ait",
+    "name": "WATCHMAN / AIT-NEO",
+    "full": "WATCHMAN / AIT-NEO",
+    "place": "英国·布尔比矿井",
+    "lat": 54.56,
+    "lon": -0.82,
+    "kind": "concept",
+    "state": "cancelled",
+    "src": [
+      "reactor"
+    ],
+    "tech": "掺钆水切伦科夫方案",
+    "note": "探索用水基探测器远距离测量反应堆反中微子。",
+    "url": "https://neutrino-atlas.com/terms/watchman-ait/",
+    "web": "",
+    "en": {
+      "place": "Boulby mine, North Yorkshire, UK (planned)",
+      "tech": "Kiloton-scale Gd-doped water Cherenkov detector, later also WbLS options",
+      "note": "Was to demonstrate remote monitoring of nuclear reactors about 25 km away through their antineutrinos."
+    }
+  },
+  {
+    "id": "yemilab",
+    "name": "Yemilab",
+    "full": "Yemilab",
+    "place": "韩国·旌善",
+    "lat": 37.18,
+    "lon": 128.66,
+    "kind": "lab",
+    "state": "running",
+    "src": [],
+    "tech": "地下实验室",
+    "note": "利用岩层削弱宇宙线本底，为稀有过程测量提供实验空间。",
+    "url": "https://neutrino-atlas.com/terms/yemilab/",
+    "web": "",
+    "en": {
+      "place": "Handuk iron mine, Jeongseon, Gangwon, South Korea (~1,000 m)",
+      "tech": "Underground laboratory",
+      "note": "Hosts Korean rare-event experiments such as AMoRE-II and COSINE-200 and a proposed liquid-scintillator neutrino detector."
+    }
+  },
+  {
+    "id": "tao",
+    "name": "TAO",
+    "full": "Taishan Antineutrino Observatory",
+    "place": "中国·广东江门台山核电站",
+    "lat": 21.91778,
+    "lon": 112.98194,
+    "kind": "detector",
+    "state": "running",
+    "src": [
+      "reactor"
+    ],
+    "tech": "低温液闪 · 硅光电倍增器",
+    "note": "在台山反应堆近旁测量反中微子能谱，为开平的 JUNO 提供近端参考。两台探测器分别设在台山和开平。",
+    "url": "https://arxiv.org/abs/2610.23331",
+    "siteId": "taishan",
+    "detectorId": "tao-cd",
+    "en": {
+      "place": "Taishan, Guangdong, China",
+      "tech": "Cold liquid scintillator with SiPM readout",
+      "note": "Measure the reactor antineutrino spectrum at short range as a reference for JUNO."
+    }
+  }
+]
