@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CalendarClock, CheckCircle2, Clock, Camera, Terminal, ArrowRight, Activity, Layers, ZoomIn } from 'lucide-react';
+import { CalendarClock, CheckCircle2, Clock, Camera, Terminal, ArrowRight, Activity, Layers, ZoomIn, FileText, ExternalLink } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { cshineTimeline } from '../data/timeline';
 import { galleryData } from '../data/gallery';
+import { publicationsData } from '../data/publications';
 import { CshineInteractiveScene } from '../components/three/CshineInteractiveScene';
 import { Ssd3DModel } from '../components/three/Ssd3DModel';
 import { LazyMount } from '../components/LazyMount';
@@ -14,6 +15,9 @@ export const CshinePage: React.FC = () => {
   const [zoomIdx, setZoomIdx] = useState<number | null>(null);
 
   const cshineGallery = galleryData.filter((g) => g.category === 'CSHINE');
+  const cshinePubs = publicationsData
+    .filter((p) => p.category === 'CSHINE')
+    .sort((a, b) => b.year - a.year);
   const zoomItems: ZoomableImageItem[] = cshineGallery.map((g) => ({
     id: g.id,
     src: g.src,
@@ -194,6 +198,40 @@ export const CshinePage: React.FC = () => {
           ))}
         </div>
       </section>
+
+      {/* 5. CSHINE Publications */}
+      {cshinePubs.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <FileText className="h-5 w-5 text-slate-500 dark:text-slate-400" />
+            <span>{t('CSHINE 相关发表论文', 'CSHINE Publications')}</span>
+          </h2>
+          <div className="rounded-2xl glass-panel divide-y divide-slate-200 dark:divide-slate-800">
+            {cshinePubs.map((pub) => (
+              <div key={pub.id} className="p-4 sm:p-5">
+                <div className="font-semibold text-slate-900 dark:text-white text-sm sm:text-base">
+                  {pub.title}
+                </div>
+                <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">{pub.authors}</div>
+                <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-600 dark:text-slate-300">
+                  <span>{pub.journal}</span>
+                  {pub.doi && (
+                    <a
+                      href={`https://doi.org/${pub.doi}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[11px] text-[#660874] dark:text-purple-300 hover:underline"
+                    >
+                      <span>DOI: {pub.doi}</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <ImageZoomModal
         items={zoomItems}
