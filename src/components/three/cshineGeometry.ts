@@ -467,7 +467,8 @@ export function buildCshineRig(): CshineRig {
   registerPart('gnw', gnwGroup, new THREE.Vector3(-4.8, 0.8, 1.8), new THREE.Vector3(-10.5, 0.35, 3.2), 0x10b981);
 
   // =========================================================
-  // 6. 4×4 HEGA HIGH-ENERGY GAMMA ARRAY (2 InstancedMeshes)
+  // 6. 4×4 HEGA HIGH-ENERGY GAMMA ARRAY (CsI(Tl) 7×7×25 cm³ + 3 Veto + Front Al Shield + Rear Pb)
+  //    Scale: 1 scene unit = 10 cm (local +Z faces target, -Z faces rear)
   // =========================================================
   const hegaGroup = new THREE.Group();
   const hegaAz = THREE.MathUtils.degToRad(62);
@@ -492,20 +493,43 @@ export function buildCshineRig(): CshineRig {
     metalness: 0.25,
   });
   const hegaVetoMat = new THREE.MeshPhysicalMaterial({
-    color: 0xfdba74,
-    emissive: 0xf97316,
-    emissiveIntensity: 0.1,
+    color: 0xf87171,
+    emissive: 0xdc2626,
+    emissiveIntensity: 0.12,
     transparent: true,
-    opacity: 0.38,
+    opacity: 0.42,
     roughness: 0.18,
-    metalness: 0.1,
+    metalness: 0.08,
     depthWrite: false,
   });
+  const hegaAlShieldMat = new THREE.MeshStandardMaterial({
+    color: 0xcbd5e1,
+    emissive: 0x475569,
+    emissiveIntensity: 0.06,
+    roughness: 0.38,
+    metalness: 0.65,
+  });
+  const hegaAlWinMat = new THREE.MeshPhysicalMaterial({
+    color: 0xe2e8f0,
+    transparent: true,
+    opacity: 0.16,
+    roughness: 0.15,
+    metalness: 0.4,
+    depthWrite: false,
+  });
+  const hegaPbMat = new THREE.MeshStandardMaterial({
+    color: 0x1e293b,
+    emissive: 0x0f172a,
+    emissiveIntensity: 0.06,
+    roughness: 0.62,
+    metalness: 0.72,
+  });
 
-  hegaGroup.add(new THREE.Mesh(new THREE.BoxGeometry(3.5, 3.5, 3.3), hegaFrameMat));
+  // 4×4 CsI(Tl) crystal block housing: 28.3 × 28.3 × 25.0 cm³ -> 2.86 × 2.86 × 2.50 units
+  hegaGroup.add(new THREE.Mesh(new THREE.BoxGeometry(2.86, 2.86, 2.5), hegaFrameMat));
 
-  const crysGeo = new THREE.BoxGeometry(0.7, 0.7, 0.35);
-  const hPmtGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.92, 12);
+  const crysGeo = new THREE.BoxGeometry(0.68, 0.68, 0.22);
+  const hPmtGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.82, 12);
   const crysInst = new THREE.InstancedMesh(crysGeo, hegaCrystalMat, 16);
   const hPmtInst = new THREE.InstancedMesh(hPmtGeo, nPmtMat, 16);
   const hegaBaseCol = new THREE.Color(0xf97316);
@@ -513,21 +537,21 @@ export function buildCshineRig(): CshineRig {
   let hIdx = 0;
   for (let r = 0; r < 4; r++) {
     for (let c = 0; c < 4; c++) {
-      const px = (c - 1.5) * 0.78;
-      const py = (r - 1.5) * 0.78;
-      dummy.position.set(px, py, 1.72);
+      const px = (c - 1.5) * 0.71;
+      const py = (r - 1.5) * 0.71;
+      dummy.position.set(px, py, 1.2);
       dummy.rotation.set(0, 0, 0);
       dummy.scale.set(1, 1, 1);
       dummy.updateMatrix();
       crysInst.setMatrixAt(hIdx, dummy.matrix);
       crysInst.setColorAt(hIdx, hegaBaseCol);
 
-      dummy.position.set(px, py, -2.1);
+      dummy.position.set(px, py, -1.68);
       dummy.rotation.set(Math.PI / 2, 0, 0);
       dummy.updateMatrix();
       hPmtInst.setMatrixAt(hIdx, dummy.matrix);
 
-      const worldP = new THREE.Vector3(px, py, 1.72).applyMatrix4(hegaGroup.matrixWorld);
+      const worldP = new THREE.Vector3(px, py, 1.2).applyMatrix4(hegaGroup.matrixWorld);
       hegaUnits.push({
         mesh: crysInst,
         instanceId: hIdx,
@@ -542,18 +566,43 @@ export function buildCshineRig(): CshineRig {
   hPmtInst.instanceMatrix.needsUpdate = true;
   hegaGroup.add(crysInst, hPmtInst);
 
-  // 4-side veto paddles
-  const vetoH = new THREE.BoxGeometry(3.85, 0.24, 3.7);
-  const vetoV = new THREE.BoxGeometry(0.24, 3.85, 3.7);
-  const vTop = new THREE.Mesh(vetoH, hegaVetoMat);
-  vTop.position.set(0, 1.98, 0.08);
-  const vBot = new THREE.Mesh(vetoH, hegaVetoMat);
-  vBot.position.set(0, -1.98, 0.08);
-  const vLeft = new THREE.Mesh(vetoV, hegaVetoMat);
-  vLeft.position.set(-1.98, 0, 0.08);
-  const vRight = new THREE.Mesh(vetoV, hegaVetoMat);
-  vRight.position.set(1.98, 0, 0.08);
-  hegaGroup.add(vTop, vBot, vLeft, vRight);
+  // 3-sided PVT plastic-scintillator anti-coincidence veto paddles (5 cm thick × 25 cm deep; bottom open)
+  //   Top (+Y): 34×5×25 cm³; Left/Right (±X): 5×21×25 cm³
+  const vetoTopGeo = new THREE.BoxGeometry(3.4, 0.5, 2.5);
+  const vetoSideGeo = new THREE.BoxGeometry(0.5, 2.1, 2.5);
+  const vTop = new THREE.Mesh(vetoTopGeo, hegaVetoMat);
+  vTop.position.set(0.355, 1.7, 0);
+  const vRight = new THREE.Mesh(vetoSideGeo, hegaVetoMat);
+  vRight.position.set(1.7, -0.355, 0);
+  const vLeft = new THREE.Mesh(vetoSideGeo, hegaVetoMat);
+  vLeft.position.set(-1.7, -0.61, 0);
+  hegaGroup.add(vTop, vLeft, vRight);
+
+  // Front Al collimator shield (40×40×1.5 cm³) with recessed 21×21 cm² thin (1 mm) Al window
+  const shieldShape = new THREE.Shape();
+  shieldShape.moveTo(-2.0, -2.0);
+  shieldShape.lineTo(2.0, -2.0);
+  shieldShape.lineTo(2.0, 2.0);
+  shieldShape.lineTo(-2.0, 2.0);
+  shieldShape.closePath();
+  const winHole = new THREE.Path();
+  winHole.moveTo(-1.05, -1.05);
+  winHole.lineTo(-1.05, 1.05);
+  winHole.lineTo(1.05, 1.05);
+  winHole.lineTo(1.05, -1.05);
+  winHole.closePath();
+  shieldShape.holes.push(winHole);
+  const frontShieldGeo = new THREE.ExtrudeGeometry(shieldShape, { depth: 0.15, bevelEnabled: false });
+  const frontShield = new THREE.Mesh(frontShieldGeo, hegaAlShieldMat);
+  frontShield.position.set(0, 0, 1.36);
+  const frontWin = new THREE.Mesh(new THREE.BoxGeometry(2.1, 2.1, 0.025), hegaAlWinMat);
+  frontWin.position.set(0, 0, 1.38);
+  hegaGroup.add(frontShield, frontWin);
+
+  // Rear 10 cm Pb backing block (28.3×28.3×10 cm³) behind rear PMTs
+  const rearPb = new THREE.Mesh(new THREE.BoxGeometry(2.86, 2.86, 1.0), hegaPbMat);
+  rearPb.position.set(0, 0, -2.65);
+  hegaGroup.add(rearPb);
 
   registerPart('hega', hegaGroup, new THREE.Vector3(5.2, 1.8, -1.8), new THREE.Vector3(0, 0, 0), 0xf97316);
 

@@ -79,13 +79,13 @@ export const CSHINE_SUBSYSTEMS: Record<SubsystemKey, SubsystemInfo> = {
     nameZh: '高能 γ 探测器阵列（HEGA · 4×4 CsI(Tl)）',
     nameEn: 'High-Energy Gamma Array (HEGA · 4×4 CsI(Tl))',
     specsZh:
-      '4×4 阵列的 CsI(Tl) 晶体（单元 6×6×20 cm³，横向覆盖 >2 倍莫里哀半径）+ 16 路后端 PMT，四面包裹 4 cm 厚塑料闪烁体反符合计数器。',
+      '15–16 块 CsI(Tl) 晶体阵列（单元 7×7×25 cm³，1 mm 间隙）+ 后端 PMT，上/左/右三面包围 5 cm 厚塑料闪烁体反符合计数器（顶 34×5×25 cm³、侧 5×21×25 cm³），配前铝屏蔽窗与后 10 cm 铅块。',
     specsEn:
-      '4×4 CsI(Tl) crystal matrix (6×6×20 cm³ each, >2 Molière radii transverse) with 16 PMTs, enclosed by 4 cm plastic-scintillator veto paddles on all four sides.',
+      '15–16 CsI(Tl) crystal matrix (7×7×25 cm³ each, 1 mm gap) with rear PMTs, surrounded on top/left/right by 5 cm PVT plastic-scintillator veto paddles (34×5×25 cm³ top, 5×21×25 cm³ sides), front windowed Al shield, and rear 10 cm Pb backing.',
     funcZh:
-      '全吸收测量 10–100 MeV 高能核反应韧致辐射 γ 光子，外围反符合层高效剔除宇宙线与带电粒子本底并拓展角分布测量能力。',
+      '全吸收测量 10–100 MeV 高能核反应韧致辐射 γ 光子，外围三面塑闪反符合层高效剔除宇宙线、带电粒子本底与侧向簇射泄漏。',
     funcEn:
-      'Measures full-energy deposition of 10–100 MeV bremsstrahlung gamma-rays while outer veto paddles reject cosmic rays and charged-particle background.',
+      'Measures full-energy deposition of 10–100 MeV bremsstrahlung gamma-rays while the 3-sided plastic veto paddles reject cosmic rays, charged-particle background, and lateral shower leakage.',
     physicsZh:
       '国际上独具特色的中能重离子韧致辐射 γ 探测装置，精密提取原子核内高动量尾（HMT）与核子短程关联（SRC）（PRR 2025 / PRC 2026）。',
     physicsEn:

@@ -53,8 +53,8 @@ export const CshineRootPage: React.FC = () => {
       icon: Layers,
       title: t('CSHINE+ 完整 TGeo 几何', 'CSHINE+ Full TGeo Geometry'),
       desc: t(
-        '内置 12 套 SSDT 望远镜（L1/L2 DSSD + 3×3 CsI）、4×4 LYSO γ 电磁量能器与 3×20（60 单元）塑闪中子阵列，全部通过零重叠检查。',
-        'Includes 12 SSDT telescopes (L1/L2 DSSD + 3x3 CsI), 4x4 LYSO gamma EMC, and 3x20 (60-unit) curved neutron walls with zero-overlap verification.'
+        '内置 12 套 SSDT 望远镜（L1/L2 DSSD + 3×3 CsI）、CsI(Tl) 高能 γ 电磁量能器（7×7×25 cm³）与 3 块塑闪反符合探测器、3×20（60 单元）塑闪中子阵列，全部通过零重叠检查。',
+        'Includes 12 SSDT telescopes (L1/L2 DSSD + 3x3 CsI), CsI(Tl) gamma EMC (7x7x25 cm³) with 3 plastic-scintillator veto paddles, and 3x20 (60-unit) curved neutron walls with zero-overlap verification.'
       ),
     },
     {
