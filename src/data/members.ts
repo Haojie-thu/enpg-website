@@ -120,6 +120,7 @@ export const membersData: Member[] = [
     focusEn: 'CEE: MWDC & TPC system R&D, detector calibration; STAR: data analysis',
     tags: ['CEE', 'STAR', 'MWDC', 'TPC'],
     projects: ['CEE', 'STAR'],
+    photo: './gallery/legacy/qinzhi.jpg',
     accentColor: 'from-indigo-500 to-purple-600',
   },
 
@@ -275,6 +276,7 @@ export const membersData: Member[] = [
     projects: ['CSHINE', 'SAMURAI'],
     currentPositionZh: '北京航空航天大学副教授',
     currentPositionEn: 'Associate Professor, Beihang University',
+    photo: './gallery/legacy/wangyj.jpg',
     accentColor: 'from-amber-500 to-orange-600',
   },
   {
@@ -331,6 +333,7 @@ export const membersData: Member[] = [
     projects: ['CEE'],
     currentPositionZh: '长江存储（已毕业硕士）',
     currentPositionEn: 'YMTC (M.S. Alumni)',
+    photo: './gallery/legacy/chengwenjing.jpg',
     accentColor: 'from-rose-500 to-pink-600',
   },
   {
@@ -343,6 +346,7 @@ export const membersData: Member[] = [
     focusEn: 'CSHINE heavy-ion reaction experiments & data analysis',
     tags: ['CSHINE'],
     projects: ['CSHINE'],
+    photo: './gallery/legacy/qinyuhao.jpg',
     currentPositionZh: '已毕业博士',
     currentPositionEn: 'Ph.D. Alumni',
     accentColor: 'from-indigo-500 to-blue-600',
@@ -357,6 +361,7 @@ export const membersData: Member[] = [
     focusEn: 'R&D of advanced spectrometers & detectors',
     tags: ['CSHINE', 'CEE'],
     projects: ['CSHINE', 'CEE'],
+    photo: './gallery/legacy/guodong.jpg',
     currentPositionZh: '已毕业博士',
     currentPositionEn: 'Ph.D. Alumni',
     accentColor: 'from-cyan-500 to-teal-600',
@@ -371,6 +376,7 @@ export const membersData: Member[] = [
     focusEn: 'Symmetry energy in low energy region',
     tags: ['CSHINE', 'EOS'],
     projects: ['CSHINE'],
+    photo: './gallery/legacy/dxy.jpg',
     currentPositionZh: '已毕业博士',
     currentPositionEn: 'Ph.D. Alumni',
     accentColor: 'from-fuchsia-500 to-purple-600',
@@ -385,6 +391,7 @@ export const membersData: Member[] = [
     focusEn: 'Heavy-ion nuclear reaction dynamics',
     tags: ['CSHINE'],
     projects: ['CSHINE'],
+    photo: './gallery/legacy/guanfh.jpg',
     currentPositionZh: '已毕业博士',
     currentPositionEn: 'Ph.D. Alumni',
     accentColor: 'from-emerald-500 to-green-600',
@@ -399,6 +406,7 @@ export const membersData: Member[] = [
     focusEn: 'Neck dynamics in fissions in HIC',
     tags: ['CSHINE'],
     projects: ['CSHINE'],
+    photo: './gallery/legacy/wuqh.jpg',
     currentPositionZh: '已毕业博士',
     currentPositionEn: 'Ph.D. Alumni',
     accentColor: 'from-blue-500 to-indigo-600',
@@ -415,6 +423,7 @@ export const membersData: Member[] = [
     projects: ['CSHINE'],
     currentPositionZh: '南京师范大学',
     currentPositionEn: 'Nanjing Normal University',
+    photo: './gallery/legacy/zhangyan.jpg',
     accentColor: 'from-pink-500 to-rose-600',
   },
   {
@@ -429,6 +438,7 @@ export const membersData: Member[] = [
     projects: ['CEE'],
     currentPositionZh: '中海油服（COSL）',
     currentPositionEn: 'China Oilfield Services Limited (COSL)',
+    photo: './gallery/legacy/lvliming.jpg',
     accentColor: 'from-sky-500 to-cyan-600',
   },
   {
@@ -443,6 +453,7 @@ export const membersData: Member[] = [
     projects: [],
     currentPositionZh: '中国散裂中子源（CSNS）',
     currentPositionEn: 'China Spallation Neutron Source (CSNS)',
+    photo: './gallery/legacy/yi_han.jpg',
     accentColor: 'from-orange-500 to-amber-600',
   },
   {
@@ -457,6 +468,7 @@ export const membersData: Member[] = [
     projects: [],
     currentPositionZh: '苏州大学',
     currentPositionEn: 'Soochow University',
+    photo: './gallery/legacy/wangrenzhong.png',
     accentColor: 'from-purple-500 to-indigo-600',
   },
   {
@@ -471,6 +483,7 @@ export const membersData: Member[] = [
     projects: ['STAR'],
     currentPositionZh: '中国工程物理研究院（九所）',
     currentPositionEn: 'CAEP',
+    photo: './gallery/legacy/yanweihua.png',
     accentColor: 'from-teal-500 to-cyan-600',
   },
   {
@@ -485,6 +498,7 @@ export const membersData: Member[] = [
     projects: [],
     currentPositionZh: '中国计量科学研究院',
     currentPositionEn: 'National Institute of Metrology, China',
+    photo: './gallery/legacy/zhangming.jpeg',
     accentColor: 'from-indigo-500 to-violet-600',
   },
 ];
