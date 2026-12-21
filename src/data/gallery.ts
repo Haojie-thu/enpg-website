@@ -72,26 +72,6 @@ export const galleryData: GalleryItem[] = [
     captionEn: 'Source: SJTU TRIDENT Collaboration. Official Penrose-tiling layout of vertical optical detector strings deployed at ~3500 m depth in the South China Sea.',
     date: '2023–2026',
   },
-  {
-    id: 'collab-hall',
-    src: './gallery/gallery-collab.svg',
-    category: 'Collaboration',
-    titleZh: '国际大科学装置合作架构（RIKEN SAMURAI & RHIC STAR）',
-    titleEn: 'International Collaborations Architecture (RIKEN SAMURAI & RHIC STAR)',
-    captionZh: '依托日本理化所 SAMURAI 超导谱仪与美国 BNL RHIC-STAR 开展高密对称能、中子皮与奇异粒子关联前沿合作。',
-    captionEn: 'Overview of ENPG collaborations at RIKEN SAMURAI/SπRIT and BNL RHIC-STAR probing nuclear EOS, neutron skin, and hyperon correlations.',
-    date: '2021–2026',
-  },
-  {
-    id: 'lab-workbench',
-    src: './gallery/gallery-lab.jpg',
-    category: 'Lab',
-    titleZh: '核物理探测器研发与标定实验室概念图',
-    titleEn: 'Nuclear Physics Detector R&D & Calibration Bench',
-    captionZh: '硅条探测器模块、闪烁晶体阵列、波形示波器与激光精密标定实验台示意图。',
-    captionEn: 'Detector R&D bench featuring silicon-strip modules, scintillation crystals, waveform diagnostics, and laser calibration.',
-    date: '2026',
-  },
   // Legacy People & Group Photos synced from info.phys.tsinghua.edu.cn/enpg/Members/
   {
     id: 'legacy-groupphoto2019',
