@@ -1,4 +1,4 @@
-export type PubCategory = 'CSHINE' | 'CEE' | 'Neutrino' | 'STAR' | 'SAMURAI' | 'Theory';
+export type PubCategory = 'CSHINE' | 'CEE' | 'Neutrino' | 'STAR' | 'SAMURAI' | 'Spectroscopy and Phenomenology';
 
 export interface Publication {
   id: number;
@@ -29,7 +29,7 @@ export const publicationsData: Publication[] = [
     title: 'Extended variable phase method for spin-1/2 correlation functions',
     authors: 'Renjie Zou*, Sheng Xiao, Zhi Qin and Zhigang Xiao',
     journal: 'Physical Review C 114, 014003 (2026)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PRC',
     doi: '10.1103/kxrh-dmyy',
 },
@@ -50,7 +50,7 @@ export const publicationsData: Publication[] = [
     title: 'Collective flows of clusters in the isotopic nuclear reactions with a kinetic approach',
     authors: 'Yuan-Qing Guo, Ban Zhang, Si-Min Chen, Hui-Gan Cheng, Ya-Peng Zhang, Zhi-Gang Xiao, Zhao-Qing Feng*',
     journal: 'Physics Letters B 879, 140633 (2026)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PLB',
     doi: '10.1016/j.physletb.2026.140633',
 },
@@ -143,7 +143,7 @@ export const publicationsData: Publication[] = [
     title: 'Unlocking the initial neutron density distribution from the two-pion HBT correlation function in heavy-ion collisions',
     authors: 'Pengcheng Li, Manzi Nan, Haojie Zhang, Junhuai Xu, Xilong Xiang, Yijie Wang, Yongjia Wang, Gaochan Yong, Tadaaki Isobe, Zhigang Xiao* and Qingfeng Li*',
     journal: 'Physics Letters B 870, 139963 (2025)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     highlight: true,
     badge: 'PLB',
     doi: '10.1016/j.physletb.2025.139963',
@@ -195,7 +195,7 @@ export const publicationsData: Publication[] = [
     title: 'Imaging Freeze-out Sources and Extracting Strong Interaction Parameters in Relativistic Heavy-Ion Collisions',
     authors: 'Junhuai Xu, Zhi Qin*, Renjie Zou, Dawei Si, Sheng Xiao, Baiting Tian, Yijie Wang*, and Zhigang Xiao*',
     journal: 'Chinese Physics Letters (Express Letter) 42, 031401 (2025)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'CPL Express',
     doi: '10.1088/0256-307x/42/3/031401',
 },
@@ -392,7 +392,7 @@ export const publicationsData: Publication[] = [
     title: 'New Experimental Limits on Exotic Spin-Spin-Velocity-Dependent Interactions By Using SmCo5 Spin Sources',
     authors: 'Wei Ji, Yao Chen, Changbo Fu, Ming Ding, Jiancheng Fang, Zhigang Xiao, Kai Wei, and Haiyang Yan',
     journal: 'Physical Review Letters 121, 261803 (2018)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PRL',
   },
   {
@@ -401,7 +401,7 @@ export const publicationsData: Publication[] = [
     title: 'Investigation of high spin states in 133Cs',
     authors: 'Q. Xu, Z.G. Xiao, S.J. Zhu, C. Qi, H. Jia, B. Qi, R.S.Wang, W.J. Cheng, Y. Zhang, H. Yi, L.M. Lv, Y.J. Wang, H.J. Li, Y. Huang, Z. Zhang, X.G.Wu, C.B. Li, Y. Zheng, Q.M. Chen, W.K. Zhou, and G.S. Li',
     journal: 'European Physical Journal A 54, 83 (2018)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'EPJA',
   },
   {
@@ -419,7 +419,7 @@ export const publicationsData: Publication[] = [
     title: 'Reinvestigation of s=+-i octupole bands in neutron-rich 141Xe',
     authors: 'Y. Huang, S. J. Zhu, J. H. Hamilton, Y. J. Chen, E. H. Wang, A. V. Ramayya, Z. G. Xiao, H. J. Li, Y. X. Luo, J. O. Rasmussen, G. M. Ter-Akopian and Yu Ts Oganessian',
     journal: 'J. Phys. G: Nucl. Part. Phys. 44, 095101 (2017)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'JPG',
   },
   {
@@ -446,7 +446,7 @@ export const publicationsData: Publication[] = [
     title: 'Reinvestigation of two-phonon gamma vibrational band in neutron-rich 114Pd',
     authors: 'Y. Huang, S. J. Zhu,J. H. Hamilton, A. V. Ramayya, E. H. Wang, Y. X. Liu,Y. Sun,J. K. Hwang,Z. G. Xiao, H. J. Li,Y. X. Luo,J. O. Rasmussen,G. M. Ter-Akopian,Yu. Ts. Oganessian',
     journal: 'International Journal of Modern Physics E 25, 1650064 (2016)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'IJMPE',
   },
   {
@@ -455,7 +455,7 @@ export const publicationsData: Publication[] = [
     title: 'Proposed s = ± 1 octupole bands in 140Xe',
     authors: 'Y. Huang, S. J. Zhu *, J. H. Hamilton, E. H. Wang, A. V. Ramayya, Z. G. Xiao, H. J. Li, Y. X. Luo, J. O. Rasmussen, G. M. Ter-Akopian, and Yu. Ts. Oganessian',
     journal: 'Physical Review C 93, 064321 (2016)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PRC',
   },
   {
@@ -464,7 +464,7 @@ export const publicationsData: Publication[] = [
     title: 'High-spin structures in the 129Xe nucleus',
     authors: 'Y. Huang, Z. G. Xiao*, S. J. Zhu, C. Qi, Q. Xu, W. J. Cheng, H. J. Li, L. M. Lyu, R. S. Wang, W. H. Yan, H. Yi, Y. Zhang, Q. M. Chen, C. Y. He, S. P. Hu, C. B. Li, H. W. Li, P. W. Luo, X. G. Wu, Y. H. Wu, Y. Zheng, and J. Zhong',
     journal: 'Physical Review C 93, 064315 (2016)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PRC',
   },
   {
@@ -482,7 +482,7 @@ export const publicationsData: Publication[] = [
     title: 'Evidence for Octupole Correlations in Multiple Chiral Doublet Bands',
     authors: 'C. Liu, S. Y. Wang, R. A. Bark, S. Q. Zhang, J. Meng, B. Qi, P. Jones, S. M. Wyngaardt, J. Zhao, C. Xu, S.-G. Zhou, S. Wang, D. P. Sun, L. Liu, Z. Q. Li, N. B. Zhang, H. Jia, X. Q. Li, H. Hua, Q. B. Chen, Z. G. Xiao, H. J. Li, L. H. Zhu, T. D. Bucher, T. Dinoko, J. Easton, K. Juhász, A. Kamblawe, E. Khaleel, N. Khumalo, E. A. Lawrie, J. J. Lawrie, S. N. T. Majola, S. M. Mullins, S. Murray, J.Ndayishimye, D. Negi, S. P. Noncolela, S. S. Ntshangase, B. M. Nyakó, J. N. Orce, P. Papka, J. F. Sharpey-Schafer, O. Shirinda, P. Sithole, M. A. Stankiewicz, M. Wiedeking',
     journal: 'Physical Review Letters 116,112501 (2016)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PRL',
   },
   {
@@ -491,7 +491,7 @@ export const publicationsData: Publication[] = [
     title: 'Lifetime measurements in 166Re: Collective versus magnetic rotation',
     authors: 'H. J. Li, * B. Cederwall, M. Doncel, J. Peng, Q. B. Chen, S. Q. Zhang, P. W. Zhao, J. Meng, T. Bäck, U. Jakobsson, K. Auranen, S. Bönig, M. Drummond, T. Grahn, P. Greenlees, A. Herzan, D. T. Joss, R. Julin, S. Juutinen, J. Konki, T. Kröll, M. Leino, C. McPeake, D. O’Donnell, R. D. Page, J. Pakarinen, J. Partanen, P. Peura, P. Rahkila, P. Ruotsalainen, M. Sandzelius, J. Sarén, B. Sayğı, C. Scholey, J. Sorri, S. Stolze, M. J. Taylor, A. Thornthwaite, J. Uusitalo, and Z. G. Xiao',
     journal: 'Physical Review C 93, 034309 (2016)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PRC',
   },
   {
@@ -509,7 +509,7 @@ export const publicationsData: Publication[] = [
     title: 'Dynamic isovector reorientation of deuteron as a probe to nuclear symmetry energy',
     authors: 'Li Ou, Zhigang Xiao*, Han Yi, Ning Wang, Min Liu and Junlong Tian',
     journal: 'Physical Review Letters, 115, 212501 (2015)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     highlight: true,
     badge: 'PRL',
     doi: '10.1103/PhysRevLett.115.212501',
@@ -520,7 +520,7 @@ export const publicationsData: Publication[] = [
     title: 'Recoil-decay tagging spectroscopy of 162W',
     authors: 'H. J. Li*, B. Cederwall, T. Baeck, C. Qi, M. Doncel, U. Jakobsson, K. Auranen, S. Boenig, M. C. Drummond, T. Grahn, P. Greenlees, A. Herzan, R. Julin, S. Juutinen, J. Konki, T. Kroell, M. Leino, C. McPeake, D. O’Donnell, R. D. Page, J. Pakarinen, J. Partanen, P. Peura, P. Rahkila, P. Ruotsalainen, M. Sandzelius, J. Saren, B. Sayg, C. Scholey, J. Sorri, S. Stolze, M. J. Taylor, A. Thornthwaite, J. Uusitalo, and Z. G. Xiao',
     journal: 'Physical Review C 92, 014326 (2015)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PRC',
   },
   {
@@ -529,7 +529,7 @@ export const publicationsData: Publication[] = [
     title: 'First identification of rotational band structures in 166Re',
     authors: 'H. J. Li*, M. Doncel, M. Patial, B. Cederwall, T. Baeck, U. Jakobsson, K. Auranen, S. Boenig, M. Drummond, T. Grahn, P. Greenlees, A. Herzan, D. T. Joss, R. Julin, S. Juutinen, J. Konki, T. Kroell, M. Leino, C. McPeake, D. O’Donnell, R. D. Page, J. Pakarinen, J. Partanen, P. Peura, P. Rahkila, P. Ruotsalainen, M. Sandzelius, J. Saren, B. Sayg, C. Scholey, J. Sorri, S. Stolze, M. J. Taylor, A. Thornthwaite, J. Uusitalo, and Z. G. Xiao',
     journal: 'Physical Review C 92, 014310 (2015)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PRC',
   },
   {
@@ -538,7 +538,7 @@ export const publicationsData: Publication[] = [
     title: 'Reinvestigation of the collective band structures in odd-odd 138Pm nucleus',
     authors: 'H.J. Li, Z.G. Xiao*, S.J. Zhu, C. Qi, E.Y. Yeoh, Z. Zhang, R.S. Wang, H. Yi, W.H. Yan, Q. Xu, X.G. Wu, C.Y. He, Y. Zheng, G.S. Li, C.B. Li, H.W. Li, J.J. Liu, S.P. Hu, J.L. Wang, and S.H. Yao',
     journal: 'Eur. Phys. J. A (2015) 51: 60',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'EPJA',
   },
   {
@@ -547,7 +547,7 @@ export const publicationsData: Publication[] = [
     title: 'Collective band structures in the 99Tc nucleus',
     authors: 'H. J. Li, Z. G. Xiao*, S. J. Zhu, M. Patial, C. Qi, B. Cederwall, Z. Zhang, R. S. Wang, H. Yi, W. H. Yan, W. J. Cheng, Y. Huang, L. M. Lyu, Y. Zhang, X. G. Wu, C. Y. He, Y. Zheng, G. S. Li, C. B. Li, H. W. Li, J. J. Liu, P. W. Luo, S. P. Hu, J. L. Wang, and Y. H. Wu',
     journal: 'Physical Review C, 91, 054314 (2015)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PRC',
   },
   {
@@ -565,7 +565,7 @@ export const publicationsData: Publication[] = [
     title: 'Reinvestigation of high spin states and proposed octupole correlations in 147Ce',
     authors: 'H. J. Li, S. J. Zhu, J. H. Hamilton, E. H. Wang, A. V. Ramayya, Y. J. Chen, J. K. Hwang, J. Ranger, S. H. Liu, Z. G. Xiao, Y. Huang, Z. Zhang, Y. X. Luo, J. O. Rasmussen, I. Y. Lee, G. M. TerAkopian, Yu. Ts. Oganessian and W. C. Ma',
     journal: 'Phys. Rev. C 90, 047303 (2014)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PRC',
   },
   {
@@ -583,7 +583,7 @@ export const publicationsData: Publication[] = [
     title: 'Resolution of chiral conundrum in 106Ag : Doppler shift lifetime investigation',
     authors: 'E.O. Lieder, R.M. Lieder, R.A. Bark et al.',
     journal: 'Phys. Rev. Lett. 112, 202502 2014',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PRL',
   },
   {
@@ -601,7 +601,7 @@ export const publicationsData: Publication[] = [
     title: 'Probing nuclear symmetry energy at high densities using pion, kaon, eta and photon productions in heavy-ion collisions',
     authors: 'Zhi-Gang Xiao, Gao-Chan Yong, Lie-Wen Chen, Bao-An Li, Ming Zhang, Guo-Qing Xiao and Nu Xu',
     journal: 'Eur. Phys. J. A (2014) 50: 37',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'EPJA',
   },
   {
@@ -610,7 +610,7 @@ export const publicationsData: Publication[] = [
     title: 'Prototype studies on the nondestructive online burnup determinationfor the modular pebble bed reactors',
     authors: 'Wei-Hua Yan, Li-Guo Zhang, Zhao Zhang, Yan Zhang, Zhi-Gang Xiao*',
     journal: 'Nuclear Engineering and Design 267 (2014) 172-179',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'NED',
   },
   {
@@ -619,7 +619,7 @@ export const publicationsData: Publication[] = [
     title: 'Identification of multi-phonon gamma-vibrational bands in odd-Z 105Nb',
     authors: 'H. J. Li, S. J. Zhu*, J. H. Hamilton et al.',
     journal: 'Phys. Rev. C 88, 054311 (2013)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PRC',
   },
   {
@@ -628,7 +628,7 @@ export const publicationsData: Publication[] = [
     title: 'Monte Carlo studies on the burnup measurement for the high temperature gas cooling reactor',
     authors: 'YAN Wei-Hua,ZHANG Li-Guo,ZHANG Yan, ZHANG Zhao, XIAO Zhi-Gang',
     journal: 'Chinese Physics C Vol. 37, No. 11 (2013) 116201',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'CPC',
   },
   {
@@ -637,7 +637,7 @@ export const publicationsData: Publication[] = [
     title: 'Multiphonon γ-vibrational bands in the γ-soft nucleus 138Nd',
     authors: 'H.J. Li, Z.G. Xiao, S.J. Zhu et al.',
     journal: 'Physical Review C87(2013) 057303',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PRC',
   },
   {
@@ -646,7 +646,7 @@ export const publicationsData: Publication[] = [
     title: 'Feasibility studies on the burnup measurement of fuel pebbles with HPGe gamma spectrometer',
     authors: 'Weihua Yan, Liguo Zhang, Zhao Zhang, Zhigang Xiao*',
     journal: 'Nuclear Instruments and Methodsin Physics Research A712(2013)130-136',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'NIMA',
   },
   {
@@ -655,7 +655,7 @@ export const publicationsData: Publication[] = [
     title: 'Identification of a new side-band and proposed octupole correlations in very neutron-rich 152Ce',
     authors: 'H. J. Li, S. J. Zhu, J. H. Hamilton, A. V. Ramayya, J. K. Hwang, Z. G. Xiao et al.',
     journal: 'PHYSICAL REVIEW C 86, 067302 (2012)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PRC',
   },
   {
@@ -673,7 +673,7 @@ export const publicationsData: Publication[] = [
     title: 'High-spin structures in the 139Pr nucleus',
     authors: 'E. Y. Yeoh, S. J. Zhu*, J. G. Wang, Z. G. Xiao, M. Zhang,W. H. Yan et al.',
     journal: 'PHYSICAL REVIEW C 85, 064322 (2012)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PRC',
   },
   {
@@ -682,7 +682,7 @@ export const publicationsData: Publication[] = [
     title: 'Conditioning the spectrometer for activity measurement at very high background',
     authors: 'YAN Wei-Hua, ZHANG Li-Guo, ZHANG Zhao, XIAO Zhi-Gang*',
     journal: 'CPC(HEP & NP), 2012, 36(11): 1082-1088',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'CPC',
   },
   {
@@ -691,7 +691,7 @@ export const publicationsData: Publication[] = [
     title: 'Observation of high-spin oblate band structures in 141Pm',
     authors: 'L. Gu, S. J. Zhu,* J. G. Wang, E. Y. Yeoh, Z. G. Xiao et al.',
     journal: 'Phys. Rev. C 83, 064303 (2011)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PRC',
   },
   {
@@ -700,7 +700,7 @@ export const publicationsData: Publication[] = [
     title: 'High-spin structure and multiphonon γ vibrations in very neutron-rich 114Ru',
     authors: 'E. Y. Yeoh, S. J. Zhu*, J. H. Hamilton, K. Li, A. V. Ramayya et al.',
     journal: 'Phys. Rev. C 83, 054317 (2011)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PRC',
   },
   {
@@ -709,7 +709,7 @@ export const publicationsData: Publication[] = [
     title: 'Transverse spin structure of the nucleon through target single-spin asymmetry in semi-inclusive deep-inelastic (e,e\'\\pi\\pm) reaction at Jefferson Lab',
     authors: 'H. Gao, L. Gamberg, J.-P. Chen, X. Qian et al.',
     journal: 'Eur. Phys. J. Plus (2011) 126: 2',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'EPJ Plus',
   },
   {
@@ -718,7 +718,7 @@ export const publicationsData: Publication[] = [
     title: 'High-spin states and collective band structures in the odd-odd 140Pm nucleus',
     authors: 'J G Wang,S J Zhu,L Gu,Z G Xiao et al.',
     journal: 'J.Phys.G:Nucl.Part.Phys.37(2010) 125107(15pp)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'JPG',
   },
   {
@@ -727,7 +727,7 @@ export const publicationsData: Publication[] = [
     title: 'Tracing isospin with the π⁻/π⁺ ratio in central heavy ion collisions',
     authors: 'Zhang Ming, Z.G. Xiao, Shengjiang Zhu',
     journal: 'Phys. Rev. C 82,044602(2010)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PRC',
   },
   {
@@ -745,7 +745,7 @@ export const publicationsData: Publication[] = [
     title: 'System size and beam energy effects on probing the high-density behavior of nuclear symmetry energy with pion ratio',
     authors: 'Ming Zhang, Z.G. Xiao, Bao-An Li et al. ,',
     journal: 'Nuclear Physics A 834 (2010) 567c-570c',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'NPA',
   },
   {
@@ -754,7 +754,7 @@ export const publicationsData: Publication[] = [
     title: 'Recent Progress in Constraining the Equation of State of Dense Neutron-Rich Nuclear Matter with Heavy-Ion Reactions',
     authors: 'Bao-An Li, Lie-Wen Chen, De-Hua Wen, Zhigang Xiao et al.',
     journal: 'Nuclear Physics A 834 (2010) 567c-570c',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'NPA',
   },
   {
@@ -763,7 +763,7 @@ export const publicationsData: Publication[] = [
     title: 'Systematic studies of the pi - /pi + ratio with the same neutron/proton ratio but different masses',
     authors: 'Zhang Ming, Zhigang Xiao, Shengjiang Zhu',
     journal: 'Phys. Rev. C 80, 034616 (2009)',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PRC',
   },
   {
@@ -772,7 +772,7 @@ export const publicationsData: Publication[] = [
     title: 'Circumstantial Evidence for a Soft Nuclear Symmetry Energy at Suprasaturation Densities',
     authors: 'Zhigang Xiao, Bao-An Li Lie-Wen Chen, Gao-Chan Yong, Ming Zhang',
     journal: 'Phys. Rev. Lett. 102 (2009) 062502',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     highlight: true,
     badge: 'PRL',
     doi: '10.1103/PhysRevLett.102.062502',
@@ -792,7 +792,7 @@ export const publicationsData: Publication[] = [
     title: 'Identification of one phonon and two phonon γ vibrational bands in odd-Z 103Nb nucleus',
     authors: 'Jian-Guo Wang, Sheng-Jiang Zhu, J. H. Hamilton, A. V. Ramaya, J.K. Hwang et al.',
     journal: 'Phys. Lett. B675 (2009) 420',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PLB',
   },
   {
@@ -801,7 +801,7 @@ export const publicationsData: Publication[] = [
     title: 'Radial flow and its correlation to nuclear stopping in relativistic heavy ion collisions',
     authors: 'F.Fu, Z.G.Xiao, G.M.Jin, Z.Feng, N.Yao, H.S.Xu., X.Y.Zhang',
     journal: 'Phys. Lett. B 666 (2008) 359',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'PLB',
   },
   {
@@ -846,7 +846,7 @@ export const publicationsData: Publication[] = [
     title: 'Experimental probe to the isospin-dependent properties of hot nuclei in reactions 30MeV/u 40Ar + 112,124Sn at 30MeV/u',
     authors: 'XIAO Zhigang, WU Heyu, WEI Zhiyong, JIN Genming,WANG Hongwei et al.',
     journal: 'Chin. Phys. Lett. 18(2001), 1037',
-    category: 'Theory',
+    category: 'Spectroscopy and Phenomenology',
     badge: 'CPL',
   },
 ];

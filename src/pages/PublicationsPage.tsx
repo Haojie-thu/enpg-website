@@ -16,7 +16,7 @@ export const PublicationsPage: React.FC = () => {
     'Neutrino',
     'SAMURAI',
     'STAR',
-    'Theory',
+    'Spectroscopy and Phenomenology',
   ];
 
   const filtered = useMemo(() => {
