@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { useApp } from '../context/AppContext';
 
 interface AnimatedEnpgLogoProps {
   className?: string;
@@ -64,6 +65,8 @@ export const AnimatedEnpgLogo: React.FC<AnimatedEnpgLogoProps> = ({
   className = 'w-full',
   interactive = true,
 }) => {
+  const { theme } = useApp();
+  const isLight = theme === 'light';
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const triggerRef = useRef<(() => void) | null>(null);
 
@@ -72,6 +75,21 @@ export const AnimatedEnpgLogo: React.FC<AnimatedEnpgLogoProps> = ({
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+
+    const paletteBeam = isLight ? 'rgba(2, 132, 199,' : 'rgba(56, 189, 248,';
+    const paletteHeadCore = isLight ? '#0369a1' : '#ffffff';
+    const paletteTarget = isLight ? 'rgba(220, 38, 38,' : 'rgba(248, 113, 113,';
+    const palettePurpleRing = isLight ? 'rgba(147, 51, 234,' : 'rgba(192, 132, 252,';
+    const paletteGreenRing = isLight ? 'rgba(22, 163, 74,' : 'rgba(74, 222, 128,';
+    const paletteTracks = isLight
+      ? ['#16a34a', '#c026d3', '#0284c7', '#9333ea', '#059669']
+      : ['#4ade80', '#e879f9', '#38bdf8', '#f0abfc', '#86efac'];
+    const paletteRays = isLight
+      ? ['#0284c7', '#c026d3', '#16a34a']
+      : ['#38bdf8', '#e879f9', '#4ade80'];
+    const detColors = isLight
+      ? ['#c026d3', '#dc2626', '#16a34a', '#c026d3', '#16a34a', '#dc2626', '#c026d3']
+      : ANCHORS.detectorColors;
 
     let rafId = 0;
     let lastTime = performance.now();
@@ -101,20 +119,19 @@ export const AnimatedEnpgLogo: React.FC<AnimatedEnpgLogoProps> = ({
         y: ANCHORS.beamY,
         r: 0.006,
         maxR: 0.048,
-        color: 'rgba(248, 113, 113,',
+        color: paletteTarget,
         life: 0,
         maxLife: 0.55,
       });
 
       // Forward secondary particles traversing the 7 detector modules
-      const rayColors = ['#38bdf8', '#e879f9', '#4ade80'];
       for (let i = 0; i < 3; i++) {
         secondaryRays.push({
           x: ANCHORS.targetX + 0.008,
           y: ANCHORS.beamY + (i - 1) * 0.006,
           vx: 0.32 + i * 0.04,
           vy: (i - 1) * 0.018,
-          color: rayColors[i],
+          color: paletteRays[i],
           life: 0,
           maxLife: 0.95,
         });
@@ -129,7 +146,7 @@ export const AnimatedEnpgLogo: React.FC<AnimatedEnpgLogoProps> = ({
           y,
           r: 0.005,
           maxR: 0.095,
-          color: 'rgba(192, 132, 252,',
+          color: palettePurpleRing,
           life: 0,
           maxLife: 0.85,
         },
@@ -138,13 +155,12 @@ export const AnimatedEnpgLogo: React.FC<AnimatedEnpgLogoProps> = ({
           y,
           r: 0.004,
           maxR: 0.062,
-          color: 'rgba(74, 222, 128,',
+          color: paletteGreenRing,
           life: 0,
           maxLife: 0.65,
         }
       );
 
-      const palette = ['#4ade80', '#e879f9', '#38bdf8', '#f0abfc', '#86efac'];
       const count = 14;
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
@@ -155,7 +171,7 @@ export const AnimatedEnpgLogo: React.FC<AnimatedEnpgLogoProps> = ({
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed * 1.45,
           curve: (Math.random() - 0.5) * 2.2,
-          color: palette[i % palette.length],
+          color: paletteTracks[i % paletteTracks.length],
           life: 0,
           maxLife: 0.65 + Math.random() * 0.45,
           history: [{ x, y }],
@@ -267,9 +283,9 @@ export const AnimatedEnpgLogo: React.FC<AnimatedEnpgLogoProps> = ({
         const tailLen = w * 0.055;
 
         const trail = ctx.createLinearGradient(px - tailLen, py, px, py);
-        trail.addColorStop(0, 'rgba(56,189,248,0)');
-        trail.addColorStop(0.65, 'rgba(56,189,248,0.65)');
-        trail.addColorStop(1, 'rgba(255,255,255,0.95)');
+        trail.addColorStop(0, `${paletteBeam}0)`);
+        trail.addColorStop(0.65, `${paletteBeam}0.75)`);
+        trail.addColorStop(1, paletteHeadCore);
         ctx.strokeStyle = trail;
         ctx.lineWidth = Math.max(2, h * 0.008);
         ctx.lineCap = 'round';
@@ -279,9 +295,9 @@ export const AnimatedEnpgLogo: React.FC<AnimatedEnpgLogoProps> = ({
         ctx.stroke();
 
         const head = ctx.createRadialGradient(px, py, 0, px, py, w * 0.015);
-        head.addColorStop(0, '#ffffff');
-        head.addColorStop(0.35, 'rgba(56,189,248,0.9)');
-        head.addColorStop(1, 'rgba(56,189,248,0)');
+        head.addColorStop(0, paletteHeadCore);
+        head.addColorStop(0.35, `${paletteBeam}0.9)`);
+        head.addColorStop(1, `${paletteBeam}0)`);
         ctx.fillStyle = head;
         ctx.beginPath();
         ctx.arc(px, py, w * 0.015, 0, Math.PI * 2);
@@ -348,9 +364,9 @@ export const AnimatedEnpgLogo: React.FC<AnimatedEnpgLogoProps> = ({
           const bw = w * 0.014;
           const bh = h * ANCHORS.detectorHalfH * 2;
           ctx.save();
-          ctx.globalAlpha = alpha * 0.55;
-          ctx.fillStyle = ANCHORS.detectorColors[idx];
-          ctx.shadowColor = ANCHORS.detectorColors[idx];
+          ctx.globalAlpha = alpha * (isLight ? 0.42 : 0.55);
+          ctx.fillStyle = detColors[idx];
+          ctx.shadowColor = detColors[idx];
           ctx.shadowBlur = w * 0.015;
           ctx.fillRect(cx - bw / 2, cy - bh / 2, bw, bh);
           ctx.restore();
@@ -409,7 +425,7 @@ export const AnimatedEnpgLogo: React.FC<AnimatedEnpgLogoProps> = ({
         ctx.stroke();
 
         // Tiny bright particle tip
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = isLight ? tr.color : '#ffffff';
         ctx.beginPath();
         ctx.arc(tr.x * w, tr.y * h, Math.max(1.3, w * 0.0022), 0, Math.PI * 2);
         ctx.fill();
@@ -425,24 +441,26 @@ export const AnimatedEnpgLogo: React.FC<AnimatedEnpgLogoProps> = ({
       cancelAnimationFrame(rafId);
       ro.disconnect();
     };
-  }, []);
+  }, [isLight]);
 
   return (
     <div
       onClick={interactive ? () => triggerRef.current?.() : undefined}
       title={interactive ? '点击触发高能束流打靶与双核对撞 / Click to trigger beam impact & collision' : undefined}
-      className={`relative aspect-video overflow-hidden rounded-xl bg-[#070d1b] select-none ${
-        interactive ? 'cursor-pointer' : ''
-      } ${className}`}
+      className={`relative aspect-video overflow-hidden rounded-xl select-none transition-colors ${
+        isLight ? 'bg-transparent' : 'bg-[#070d1b]'
+      } ${interactive ? 'cursor-pointer' : ''} ${className}`}
     >
       <img
-        src="./logo-enpg-hd.jpg"
+        src={isLight ? './logo-enpg-light.png' : './logo-enpg-hd.jpg'}
         alt="ENPG — Experimental Nuclear Physics Group, Tsinghua University"
         className="h-full w-full object-contain pointer-events-none"
       />
       <canvas
         ref={canvasRef}
-        className="pointer-events-none absolute inset-0 h-full w-full mix-blend-screen"
+        className={`pointer-events-none absolute inset-0 h-full w-full ${
+          isLight ? '' : 'mix-blend-screen'
+        }`}
       />
     </div>
   );

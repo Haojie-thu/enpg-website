@@ -1,4 +1,5 @@
 import React from 'react';
+import { useApp } from '../context/AppContext';
 
 interface EnpgLogoProps {
   className?: string;
@@ -8,11 +9,14 @@ interface EnpgLogoProps {
 export const EnpgLogo: React.FC<EnpgLogoProps> = ({
   className = 'h-10 w-auto',
 }) => {
+  const { theme } = useApp();
+  const isLight = theme === 'light';
+
   return (
     <img
-      src="./logo-enpg-hd.jpg"
+      src={isLight ? './logo-enpg-light.png' : './logo-enpg-hd.jpg'}
       alt="ENPG — Experimental Nuclear Physics Group, Tsinghua University"
-      className={`${className} rounded-md object-cover select-none`}
+      className={`${className} ${isLight ? 'object-contain' : 'rounded-md object-cover'} select-none`}
     />
   );
 };

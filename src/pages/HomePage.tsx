@@ -150,7 +150,7 @@ export const HomePage: React.FC = () => {
           <div className="lg:col-span-5">
             <div className="rounded-2xl glass-panel p-6 space-y-5">
               <div className="w-full">
-                <AnimatedEnpgLogo className="w-full shadow-sm border border-slate-200/70 dark:border-slate-800" />
+                <AnimatedEnpgLogo className="w-full" />
               </div>
 
               <div className="border-t border-slate-200 dark:border-slate-800 pt-4 flex flex-wrap items-center justify-center gap-3">
