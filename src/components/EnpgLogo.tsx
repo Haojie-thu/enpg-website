@@ -10,9 +10,9 @@ export const EnpgLogo: React.FC<EnpgLogoProps> = ({
 }) => {
   return (
     <img
-      src="./logo-enpg-tech.svg"
+      src="./logo-enpg-hd.jpg"
       alt="ENPG — Experimental Nuclear Physics Group, Tsinghua University"
-      className={`${className} select-none`}
+      className={`${className} rounded-md object-cover select-none`}
     />
   );
 };

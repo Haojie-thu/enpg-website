@@ -19,12 +19,13 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { advisorData } from '../data/advisor';
+import { AnimatedEnpgLogo } from '../components/AnimatedEnpgLogo';
 import { publicationsData } from '../data/publications';
 import { galleryData } from '../data/gallery';
 import { newsData } from '../data/news';
 
 export const HomePage: React.FC = () => {
-  const { lang, theme, t } = useApp();
+  const { lang, t } = useApp();
 
   const mainModules = [
     {
@@ -148,15 +149,8 @@ export const HomePage: React.FC = () => {
           {/* Clean Single-Layer Emblem + Tsinghua Affiliation Block */}
           <div className="lg:col-span-5">
             <div className="rounded-2xl glass-panel p-6 space-y-5">
-              <div className="flex h-48 sm:h-52 w-full items-center justify-center py-2">
-                <img
-                  src={theme === 'dark' ? './logo-enpg-hd.png' : './logo-enpg-tech.svg'}
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).src = './logo-enpg-tech.svg';
-                  }}
-                  alt="ENPG Emblem"
-                  className="h-full w-full object-contain rounded-lg"
-                />
+              <div className="w-full">
+                <AnimatedEnpgLogo className="w-full shadow-sm border border-slate-200/70 dark:border-slate-800" />
               </div>
 
               <div className="border-t border-slate-200 dark:border-slate-800 pt-4 flex flex-wrap items-center justify-center gap-3">
