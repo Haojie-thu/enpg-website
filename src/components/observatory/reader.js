@@ -1,5 +1,5 @@
 import nuDossiers from './dossiers.json';
-export function createReader({ shell, layer, card, root, signal, t }) {
+export function createReader({ shell, layer, card, root, signal, t, safe, link }) {
   const skin = document.createElement('style');
   skin.textContent = `
  #nu-sheet .principles .rx-head{position:relative;padding-right:66px;min-height:25px;line-height:25px}
@@ -66,7 +66,76 @@ export function createReader({ shell, layer, card, root, signal, t }) {
       button.setAttribute('aria-expanded', String(open));
     }
   }
+  let onClose;
+  function closePapers() {
+    if (!onClose) return;
+    onClose();
+    onClose = null;
+    pane.querySelector('input')?.remove();
+    body.replaceChildren(copy);
+    pane.querySelector('small').textContent = '反应通道';
+    body.setAttribute('aria-label', '反应通道详细说明');
+    delete pane.dataset.papers;
+    close();
+  }
+  function showPapers(button, tag, items, done, keep) {
+    const pos = keep ? body.scrollTop : 0;
+    delete pane.dataset.id;
+    origin = button;
+    onClose = done;
+    current = '';
+    pane.dataset.papers = '';
+    pane.hidden = false;
+    title.textContent = tag;
+    body.setAttribute('aria-label', t('标签论文', 'Papers'));
+    const input = pane.querySelector('input') || document.createElement('input');
+    input.type = 'search';
+    input.className = 'pub-search';
+    input.placeholder = t('搜索中英文标题或 arXiv 号', 'Search titles or arXiv IDs');
+    input.setAttribute('aria-label', t('搜索论文', 'Search papers'));
+    if (!input.isConnected) body.before(input);
+    function draw() {
+      const term = input.value.trim().toLowerCase(),
+        rows = items.filter(
+          (p) =>
+            !term ||
+            [p.title, p.title_zh, p.doi, p.arxiv, p.arxiv && `arXiv:${p.arxiv}`, p.id].some((x) =>
+              String(x || '')
+                .toLowerCase()
+                .includes(term),
+            ),
+        );
+      pane.querySelector('.rx-title small').textContent = t(
+        rows.length + ' 篇',
+        rows.length + ' papers',
+      );
+      body.innerHTML =
+        rows
+          .map((p) => {
+            const id = String(p.arxiv || p.id || ''),
+              doi = String(p.doi || '')
+                .trim()
+                .replace(/^(?:doi:\s*|https?:\/\/(?:dx\.)?doi\.org\/)/i, '');
+            const ref = /^10\.\d{4,9}\/\S+$/i.test(doi)
+              ? link(
+                  'https://doi.org/' + doi.split('/').map(encodeURIComponent).join('/'),
+                  safe(doi),
+                )
+              : /^(?:\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(v\d+)?$/i.test(id)
+                ? link('https://arxiv.org/abs/' + id, 'arXiv:' + safe(id))
+                : safe(id);
+            return `<article>${p.title_zh ? `<strong lang="zh">${safe(p.title_zh)}</strong>` : ''}${p.title ? `<span lang="en">${safe(p.title)}</span>` : ''}<small>${ref}</small></article>`;
+          })
+          .join('') || t('没有匹配的论文', 'No matching papers');
+      place();
+      body.scrollTop = 0;
+    }
+    input.oninput = draw;
+    draw();
+    body.scrollTop = pos;
+  }
   function close() {
+    if (onClose) return closePapers();
     const focused = pane.contains(root.activeElement);
     pane.hidden = true;
     drag = null;
@@ -105,6 +174,7 @@ export function createReader({ shell, layer, card, root, signal, t }) {
   }
   body.onpointerdown = (e) => {
     if (
+      e.target.closest('a') ||
       e.pointerType !== 'mouse' ||
       e.button ||
       e.shiftKey ||
@@ -131,6 +201,8 @@ export function createReader({ shell, layer, card, root, signal, t }) {
   watch.observe(card);
   window.addEventListener('resize', place, { signal });
   return {
+    showPapers,
+    closePapers,
     bind,
     close,
     dispose() {

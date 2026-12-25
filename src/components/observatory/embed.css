@@ -160,3 +160,152 @@
     padding: 2px;
   }
 }
+#shell .station[data-page='2'] #nu-sheet {
+  touch-action: pan-y;
+}
+#shell .station[data-page='2'] #nu-sheet a {
+  -webkit-user-drag: none;
+}
+#card .pub-stats {
+  display: block;
+  margin-top: 8px;
+}
+#shell .pub-search {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 32px;
+  border-radius: 16px;
+  border: 1px solid var(--rule);
+  background: var(--tint);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 13px;
+  user-select: text;
+}
+#shell .pub-search:focus {
+  outline: 1px solid var(--water);
+}
+#shell #nu-rx .pub-search {
+  width: calc(100% - 32px);
+  margin: 10px 16px 0;
+  flex: none;
+}
+#card .pub-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 12px 0;
+  font-size: 13px;
+  color: var(--soft);
+}
+#card .nu-pubs small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--soft);
+}
+#shell .pub-cloud button {
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: left;
+  border-radius: 18px;
+  padding: 6px 11px;
+  color: var(--tag);
+  background: color-mix(in srgb, var(--tag) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tag) 26%, transparent);
+}
+#shell .pub-cloud button:is(:hover, [aria-pressed='true']) {
+  border-color: var(--tag);
+  background: color-mix(in srgb, var(--tag) 22%, transparent);
+}
+#shell #nu-rx[data-papers] {
+  height: 100%;
+}
+#nu-rx article {
+  padding: 10px 0;
+  line-height: 1.5;
+}
+#nu-rx article + article {
+  border-top: 1px solid var(--rule);
+}
+#card .nu-scroll:has(.nu-pubs) {
+  overflow: clip;
+  touch-action: none;
+  padding-block: 6px;
+}
+#card #nu-sheet:has(.nu-pubs),
+#card .nu-pubs {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: clip;
+}
+#card .nu-pubs > .nu-caption {
+  margin: 0 0 4px;
+  flex: none;
+}
+#card .nu-pubs > .pub-search,
+#card .nu-pubs > .pub-stats {
+  flex: none;
+}
+#card .nu-pubs .pub-cloud {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: clip;
+  align-content: flex-start;
+  gap: 6px 7px;
+  margin: 7px 0 0;
+  padding: 0;
+  user-select: none;
+}
+#shell #card .pub-cloud button {
+  box-sizing: border-box;
+  flex: none;
+  height: 32px;
+  min-height: 0;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 0 10px;
+  line-height: 1.2;
+  min-width: 0;
+}
+#card .pub-cloud button span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#card .pub-cloud button small {
+  flex: none;
+}
+#nu-rx[data-papers] article > * {
+  display: block;
+  overflow-wrap: anywhere;
+}
+#nu-rx article strong {
+  font-family: 'Microsoft YaHei', sans-serif;
+}
+#nu-rx article span {
+  font:
+    15px/1.5 Georgia,
+    serif;
+}
+#nu-rx article a {
+  color: var(--water);
+}
+#nu-rx article a:hover {
+  text-decoration: underline;
+}
+#nu-rx article a:after {
+  content: '↗';
+  vertical-align: super;
+  font-size: 0.75em;
+}
