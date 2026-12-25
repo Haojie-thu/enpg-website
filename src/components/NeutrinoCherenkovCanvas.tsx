@@ -1,5 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Sparkles, Radio } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
 import { useApp } from '../context/AppContext';
 import { FullscreenButton } from './FullscreenButton';
 
@@ -26,7 +25,6 @@ export const NeutrinoCherenkovCanvas: React.FC = () => {
   const { t } = useApp();
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [hud, setHud] = useState({ energy: '14.8 GeV', zenith: '118.4°', hits: 18 });
   const triggerRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
@@ -103,7 +101,6 @@ export const NeutrinoCherenkovCanvas: React.FC = () => {
       speed: 390, // px/sec
       coneHalfAngle: 0.42, // Cherenkov angle ~41 deg in water (projected)
       length: 760,
-      hitCount: 0,
     };
 
     const hitPalette = ['#38bdf8', '#22d3ee', '#a855f7', '#f472b6', '#fbbf24'];
@@ -122,16 +119,10 @@ export const NeutrinoCherenkovCanvas: React.FC = () => {
         speed: W * 0.46,
         coneHalfAngle: 0.36,
         length: W * 0.85,
-        hitCount: 0,
       };
       doms.forEach((d) => {
         d.hitTime = -1;
         d.hitIntensity = 0;
-      });
-      setHud({
-        energy: `${(6.5 + Math.random() * 38).toFixed(1)} GeV`,
-        zenith: `${(92 + Math.random() * 68).toFixed(1)}°`,
-        hits: 0,
       });
     };
 
@@ -315,7 +306,6 @@ export const NeutrinoCherenkovCanvas: React.FC = () => {
         ctx.fill();
 
         // Check DOM illumination by Cherenkov cone
-        let newHits = 0;
         for (const d of doms) {
           if (d.hitTime < 0) {
             const dx = d.x - evt.vx;
@@ -327,13 +317,8 @@ export const NeutrinoCherenkovCanvas: React.FC = () => {
               d.hitIntensity = 1;
               const colIdx = Math.min(hitPalette.length - 1, Math.floor((proj / evt.length) * hitPalette.length));
               d.hitColor = hitPalette[colIdx];
-              newHits++;
             }
           }
-        }
-        if (newHits > 0) {
-          evt.hitCount += newHits;
-          setHud((prev) => ({ ...prev, hits: evt.hitCount }));
         }
 
         if (tPost > 4.0) {
@@ -402,43 +387,17 @@ export const NeutrinoCherenkovCanvas: React.FC = () => {
   }, []);
 
   return (
-    <div ref={containerRef} className="rounded-2xl glass-panel overflow-hidden bg-white dark:bg-[#040812] flex flex-col">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-4 py-3 bg-slate-50 dark:bg-slate-900">
-        <div className="flex items-center gap-2 text-xs font-mono text-slate-700 dark:text-slate-300">
-          <Radio className="h-4 w-4 text-slate-500 dark:text-slate-400" />
-          <span>
-            {t(
-              '深海中微子切伦科夫光锥实时动态模拟（点击画布触发新事例）',
-              'Live Deep-Sea Neutrino Cherenkov Cone Simulation (Click canvas for new event)'
-            )}
-          </span>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => triggerRef.current?.()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#660874] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#52065e] transition"
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>{t('发射中微子事例', 'Fire Neutrino Event')}</span>
-          </button>
-          <FullscreenButton targetRef={containerRef} />
-        </div>
-      </div>
-
-      <div className="relative w-full h-[380px] sm:h-[430px] cursor-pointer" onClick={() => triggerRef.current?.()}>
+    <div ref={containerRef} className="relative h-[380px] sm:h-[430px] w-full overflow-hidden rounded-2xl bg-[#040812] fullscreen:h-screen fullscreen:rounded-none">
+      <button
+        type="button"
+        className="block h-full w-full cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-cyan-400"
+        aria-label={t('触发新的切伦科夫光锥演示', 'Trigger a new Cherenkov event')}
+        onClick={() => triggerRef.current?.()}
+      >
         <canvas ref={canvasRef} className="block h-full w-full" />
-
-        {/* Data HUD Overlay */}
-        <div className="pointer-events-none absolute top-3 left-3 rounded-lg bg-slate-950/90 border border-slate-700 px-3 py-2 text-[11px] font-mono text-slate-200 space-y-0.5">
-          <div className="text-cyan-300 font-semibold">DEEP-SEA ARRAY · -3500 m</div>
-          <div>E_ν ≈ {hud.energy} · θ_zenith ≈ {hud.zenith}</div>
-          <div>DOM Triggered: <span className="text-amber-300 font-bold">{hud.hits}</span></div>
-        </div>
-
-        <div className="pointer-events-none absolute bottom-3 right-3 rounded-lg bg-slate-950/90 border border-slate-800 px-2.5 py-1 text-[10px] font-mono text-slate-300">
-          {t('颜色编码：青 → 紫 → 金 表示切伦科夫光子到达时间序列', 'Color coding: Cyan → Purple → Gold = Cherenkov Photon Arrival Time')}
-        </div>
+      </button>
+      <div className="absolute right-3 top-3 [&_button_span]:hidden!">
+        <FullscreenButton targetRef={containerRef} />
       </div>
     </div>
   );
