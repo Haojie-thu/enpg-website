@@ -43,6 +43,15 @@ export const galleryData: GalleryItem[] = [
     date: '2025',
   },
   {
+    id: 'cee-apparatus-photo',
+    src: './gallery/cee-apparatus-photo.jpg',
+    category: 'CEE',
+    titleZh: 'CEE 实验装置实景',
+    titleEn: 'CEE Experimental Apparatus',
+    captionZh: 'CEE 实验装置现场照片，展示探测器、支撑结构及配套电子学机柜。来源：课题组成员提供。',
+    captionEn: 'On-site photograph of the CEE experimental apparatus, showing detectors, support structures, and associated electronics racks. Source: provided by a group member.',
+  },
+  {
     id: 'cee-spectrometer-3d',
     src: './gallery/cee-official-1.png',
     category: 'CEE',
