@@ -558,7 +558,10 @@ export function startAtlas(layer, bitmap, lang) {
       { signal },
     );
   }
+  let disposeCloud;
   function stopDemo() {
+    disposeCloud?.();
+    disposeCloud = null;
     demo?.dispose();
     demo = null;
   }
@@ -649,10 +652,11 @@ export function startAtlas(layer, bitmap, lang) {
       ? [
           t('概况', 'Overview'),
           t('新闻', 'News (ZH)'),
+          t('论文', 'Papers'),
           t('构造与原理', 'Principles (ZH)'),
           t('探测演示', 'Demo (ZH)'),
         ]
-      : [t('概况', 'Overview'), t('新闻', 'News (ZH)')];
+      : [t('概况', 'Overview'), t('新闻', 'News (ZH)'), t('论文', 'Papers')];
     if (hasTabs) station.classList.add('current-project');
     station.innerHTML = `<div class="dossier">${detail(a)}${hasTabs ? `<div class="dot-tabs" role="tablist" aria-label="${t('实验资料', 'Experiment')}">${names.map((name, i) => `<button role="tab" id="nu-tab-${i}" aria-controls="nu-sheet" title="${name}" aria-label="${name}" data-nu-page="${i}"><i></i></button>`).join('')}</div>` : ''}</div><div class="nu-scroll" tabindex="0" role="region" aria-label="${t('实验资料正文', 'Experiment details')}"><div hidden id="refError" role="alert">无法打开链接</div><div id="nu-sheet" ${hasTabs ? 'role="tabpanel"' : ''}></div></div>`;
     const scroller = $('.nu-scroll'),
@@ -723,13 +727,26 @@ export function startAtlas(layer, bitmap, lang) {
           ? overview(a)
           : index === 1
             ? projectNews(a)
-            : index === 2
+            : index === 3
               ? deepPrinciples[a.id]()
               : '';
-      if (index === 2 && hasDeep) reader.bind(sheet, a);
+      if (index === 2) {
+        sheet.lang = lang;
+        sheet.textContent = t('正在加载论文…', 'Loading papers…');
+        import('./papers.js')
+          .then(({ paperCloud }) => {
+            if (!closed && station.isConnected && version === revision)
+              disposeCloud = paperCloud(sheet, a, reader, t);
+          })
+          .catch(() => {
+            if (version === revision)
+              sheet.textContent = t('论文加载失败，请切页重试。', 'Switch tabs to retry loading papers.');
+          });
+      }
+      if (index === 3 && hasDeep) reader.bind(sheet, a);
       if (!hasTabs && !index) sheet.prepend(...meta);
 
-      if (index === 3 && hasDeep) {
+      if (index === 4 && hasDeep) {
         sheet.textContent = t('正在加载演示…', 'Loading demo…');
         import('./demos.js')
           .then(({ deepDemos }) => {
@@ -2161,7 +2178,7 @@ export function startAtlas(layer, bitmap, lang) {
   };
   const events = new AbortController(),
     signal = events.signal;
-  const reader = createReader({ shell, layer, card, root, signal, t });
+  const reader = createReader({ shell, layer, card, root, signal, t, safe, link });
   const viewer = createViewer({ root, card, signal, t });
   function palette() {
     mode = 0;
