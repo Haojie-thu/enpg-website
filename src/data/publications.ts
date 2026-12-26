@@ -25,6 +25,16 @@ export const publicationsData: Publication[] = [
     doi: '10.7693/wl20260808',
   },
   {
+    id: 2004,
+    year: 2026,
+    title: '追逐原子核反应最初的那束光 (Chasing the First Flash of Light in Nuclear Reactions)',
+    authors: '许俊怀, 肖志刚 (Jun-Huai Xu, Zhi-Gang Xiao)',
+    journal: '物理与工程 (Physics and Engineering) 46(5), 17–21 (2026)',
+    category: 'Popular Science',
+    badge: '物理与工程',
+    doi: '10.27024/j.wlygc.2026.06.29.is',
+  },
+  {
     id: 2002,
     year: 2020,
     title: '重离子碰撞中同位旋自由度输运和对称能约束 (Transport of Isospin Degree of Freedom in Heavy Ion Reactions and the Constraint of Symmetry Energy)',
@@ -43,6 +53,15 @@ export const publicationsData: Publication[] = [
     category: 'Popular Science',
     badge: '物理',
     doi: '10.7693/wl20200301',
+  },
+  {
+    id: 2005,
+    year: 2018,
+    title: '探秘看不见的核子世界 (Exploring the Invisible World of Nucleons)',
+    authors: '肖志刚 (Zhigang Xiao)',
+    journal: '科技纵览 (IEEE Spectrum Chinese Edition), 2018年8月, 60–62',
+    category: 'Popular Science',
+    badge: 'IEEE 科技纵览',
   },
 
   // 2026
