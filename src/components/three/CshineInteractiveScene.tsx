@@ -462,7 +462,7 @@ export const CshineInteractiveScene: React.FC = () => {
   return (
     <div
       ref={containerRef}
-      className="rounded-2xl glass-panel overflow-hidden bg-white dark:bg-[#070d1b] flex flex-col"
+      className="enpg-3d-stage rounded-2xl glass-panel overflow-hidden bg-white dark:bg-[#070d1b] flex flex-col"
     >
       {/* Unified Header Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-4 py-3 bg-slate-50 dark:bg-slate-900">
@@ -555,13 +555,13 @@ export const CshineInteractiveScene: React.FC = () => {
       </div>
 
       {/* Main Split: 3D Canvas + Live Subsystem Inspector */}
-      <div className="grid grid-cols-1 lg:grid-cols-12">
+      <div className="enpg-3d-grid grid grid-cols-1 lg:grid-cols-12 flex-1 min-h-0">
         <div
-          className="lg:col-span-8 relative"
+          className="enpg-3d-viewport lg:col-span-8 relative"
           onMouseEnter={() => setIsHoveredCanvas(true)}
           onMouseLeave={() => setIsHoveredCanvas(false)}
         >
-          <div ref={mountRef} className="h-[480px] sm:h-[520px] w-full cursor-grab active:cursor-grabbing" />
+          <div ref={mountRef} className="enpg-3d-canvas h-[480px] sm:h-[520px] w-full cursor-grab active:cursor-grabbing" />
           <div className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-slate-950/88 px-2.5 py-1 text-[11px] font-mono text-slate-200 border border-slate-800">
             {mode === 'simulation'
               ? readout
@@ -572,7 +572,7 @@ export const CshineInteractiveScene: React.FC = () => {
         </div>
 
         {/* Right Detail Panel */}
-        <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between bg-white dark:bg-slate-950">
+        <div className="enpg-3d-panel lg:col-span-4 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between bg-white dark:bg-slate-950">
           <div className="space-y-4">
             <div className="flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: info.color }} />

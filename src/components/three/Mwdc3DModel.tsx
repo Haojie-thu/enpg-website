@@ -384,7 +384,7 @@ export const Mwdc3DModel: React.FC = () => {
   const meta = MWDC_LAYERS[activeLayer];
 
   return (
-    <div ref={containerRef} className="rounded-2xl glass-panel overflow-hidden bg-white dark:bg-[#070d1b] flex flex-col">
+    <div ref={containerRef} className="enpg-3d-stage rounded-2xl glass-panel overflow-hidden bg-white dark:bg-[#070d1b] flex flex-col">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-4 py-3 bg-slate-50 dark:bg-slate-900">
         <div className="flex items-center gap-2 text-xs font-mono text-slate-600 dark:text-slate-300">
           <Layers className="h-4 w-4 text-slate-500 dark:text-slate-400" />
@@ -408,15 +408,15 @@ export const Mwdc3DModel: React.FC = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12">
-        <div className="lg:col-span-8 relative">
-          <div ref={mountRef} className="h-[430px] w-full cursor-grab active:cursor-grabbing" />
+      <div className="enpg-3d-grid grid grid-cols-1 lg:grid-cols-12 flex-1 min-h-0">
+        <div className="enpg-3d-viewport lg:col-span-8 relative">
+          <div ref={mountRef} className="enpg-3d-canvas h-[430px] w-full cursor-grab active:cursor-grabbing" />
           <div className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-slate-950/90 border border-slate-800 px-2.5 py-1 text-[11px] font-mono text-amber-300">
             {t('黄色斜线：带电粒子径迹穿透 X/U/V 丝面 · 红色通道：中央避束区', 'Yellow: Charged track crossing X/U/V planes · Red: Beam-avoidance hole')}
           </div>
         </div>
 
-        <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between bg-white dark:bg-slate-950">
+        <div className="enpg-3d-panel lg:col-span-4 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between bg-white dark:bg-slate-950">
           <div className="space-y-4">
             <div className="flex items-center gap-2">
               <span

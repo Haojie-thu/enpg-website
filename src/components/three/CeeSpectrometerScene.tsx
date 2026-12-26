@@ -592,7 +592,7 @@ export const CeeSpectrometerScene: React.FC = () => {
   const currentMeta = CEE_SUBSYSTEMS.find((s) => s.key === activeSub) ?? null;
 
   return (
-    <div ref={containerRef} className="rounded-2xl glass-panel overflow-hidden bg-white dark:bg-[#070d1b] flex flex-col">
+    <div ref={containerRef} className="enpg-3d-stage rounded-2xl glass-panel overflow-hidden bg-white dark:bg-[#070d1b] flex flex-col">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-4 py-3 bg-slate-50 dark:bg-slate-900">
         <div className="flex items-center gap-2 text-xs font-mono text-slate-700 dark:text-slate-300">
           <Sparkles className="h-4 w-4 text-slate-500 dark:text-slate-400" />
@@ -643,9 +643,9 @@ export const CeeSpectrometerScene: React.FC = () => {
       </div>
 
       {/* 3D Canvas + Right Subsystem Hover-Highlight Selector Panel */}
-      <div className="grid grid-cols-1 lg:grid-cols-12">
-        <div className="lg:col-span-8 xl:col-span-9 relative">
-          <div ref={mountRef} className="h-[480px] w-full cursor-grab active:cursor-grabbing" />
+      <div className="enpg-3d-grid grid grid-cols-1 lg:grid-cols-12 flex-1 min-h-0">
+        <div className="enpg-3d-viewport lg:col-span-8 xl:col-span-9 relative">
+          <div ref={mountRef} className="enpg-3d-canvas h-[480px] w-full cursor-grab active:cursor-grabbing" />
           {currentMeta && (
             <div className="pointer-events-none absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-md rounded-xl bg-slate-950/92 border border-slate-700 p-3 text-xs text-slate-200">
               <div className="flex items-center gap-2 font-bold text-white">
@@ -661,7 +661,7 @@ export const CeeSpectrometerScene: React.FC = () => {
         </div>
 
         {/* Right Subsystem Interactive Buttons */}
-        <div className="lg:col-span-4 xl:col-span-3 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between bg-white dark:bg-slate-950">
+        <div className="enpg-3d-panel lg:col-span-4 xl:col-span-3 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between bg-white dark:bg-slate-950">
           <div>
             <div className="flex items-center justify-between mb-3">
               <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">
