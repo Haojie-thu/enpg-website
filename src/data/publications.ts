@@ -1,4 +1,4 @@
-export type PubCategory = 'CSHINE' | 'CEE' | 'Neutrino' | 'STAR' | 'SAMURAI' | 'Spectroscopy and Phenomenology';
+export type PubCategory = 'CSHINE' | 'CEE' | 'Neutrino' | 'STAR' | 'SAMURAI' | 'Spectroscopy and Phenomenology' | 'Popular Science';
 
 export interface Publication {
   id: number;
@@ -13,6 +13,38 @@ export interface Publication {
 }
 
 export const publicationsData: Publication[] = [
+  // Popular Science / Outreach
+  {
+    id: 2001,
+    year: 2026,
+    title: '没有透镜的显微镜：飞米显微技术的概念与应用 (A microscope without lenses: concepts and applications of femtoscopy)',
+    authors: '许俊怀, 肖志刚 (Jun-Huai Xu, Zhi-Gang Xiao)',
+    journal: '物理 (Physics) 55(8), 583–590 (2026) · 清华大学物理系建系百年专题',
+    category: 'Popular Science',
+    badge: '物理',
+    doi: '10.7693/wl20260808',
+  },
+  {
+    id: 2002,
+    year: 2020,
+    title: '重离子碰撞中同位旋自由度输运和对称能约束 (Transport of Isospin Degree of Freedom in Heavy Ion Reactions and the Constraint of Symmetry Energy)',
+    authors: '肖志刚 (Zhigang Xiao)',
+    journal: '原子核物理评论 (Nuclear Physics Review) 37(3), 249–259 (2020)',
+    category: 'Popular Science',
+    badge: '原子核物理评论',
+    doi: '10.11804/NuclPhysRev.37.2019CNPC63',
+  },
+  {
+    id: 2003,
+    year: 2020,
+    title: '重离子核反应与核物质状态方程 (Heavy ion reactions and equation of state of nuclear matter)',
+    authors: '肖志刚 (Zhi-Gang Xiao)',
+    journal: '物理 (Physics) 49(3), 137–144 (2020)',
+    category: 'Popular Science',
+    badge: '物理',
+    doi: '10.7693/wl20200301',
+  },
+
   // 2026
   {
     id: 79,

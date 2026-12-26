@@ -17,7 +17,14 @@ export const PublicationsPage: React.FC = () => {
     'SAMURAI',
     'STAR',
     'Spectroscopy and Phenomenology',
+    'Popular Science',
   ];
+
+  const getCategoryLabel = (c: 'ALL' | PubCategory) => {
+    if (c === 'ALL') return t('全部', 'All');
+    if (c === 'Popular Science') return t('科普文章', 'Popular Science');
+    return c;
+  };
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -72,7 +79,7 @@ export const PublicationsPage: React.FC = () => {
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
               }`}
             >
-              {c === 'ALL' ? t('全部', 'All') : c}
+              {getCategoryLabel(c)}
             </button>
           ))}
         </div>
@@ -96,7 +103,7 @@ export const PublicationsPage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-2 mb-2">
               <span className="font-mono text-xs text-slate-400">#{pub.id}</span>
               <span className="rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-mono font-semibold text-slate-700 dark:text-slate-300">
-                {pub.category}
+                {getCategoryLabel(pub.category)}
               </span>
               {pub.badge && (
                 <span className="rounded bg-[#660874]/10 dark:bg-purple-500/15 px-2 py-0.5 text-[11px] font-mono font-semibold text-[#660874] dark:text-purple-300">
