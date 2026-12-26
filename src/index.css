@@ -62,39 +62,34 @@
 }
 
 /* Fullscreen optimization for 3D detector schematics (CSHINE, SSDT, CEE, MWDC) */
-.enpg-3d-stage:fullscreen,
-.enpg-3d-stage:-webkit-full-screen {
-  width: 100vw;
-  height: 100vh;
+.enpg-3d-stage[data-fullscreen='true'] {
+  width: 100vw !important;
+  height: 100vh !important;
   border-radius: 0 !important;
-  display: flex;
-  flex-direction: column;
+  display: flex !important;
+  flex-direction: column !important;
 }
 
-.enpg-3d-stage:fullscreen .enpg-3d-grid,
-.enpg-3d-stage:-webkit-full-screen .enpg-3d-grid {
-  flex: 1 1 0%;
-  min-height: 0;
-  height: 100%;
-}
-
-.enpg-3d-stage:fullscreen .enpg-3d-viewport,
-.enpg-3d-stage:-webkit-full-screen .enpg-3d-viewport {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
-}
-
-.enpg-3d-stage:fullscreen .enpg-3d-canvas,
-.enpg-3d-stage:-webkit-full-screen .enpg-3d-canvas {
-  flex: 1 1 0%;
+.enpg-3d-stage[data-fullscreen='true'] .enpg-3d-grid {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
   height: 100% !important;
-  min-height: 0;
 }
 
-.enpg-3d-stage:fullscreen .enpg-3d-panel,
-.enpg-3d-stage:-webkit-full-screen .enpg-3d-panel {
-  height: 100%;
-  overflow-y: auto;
+.enpg-3d-stage[data-fullscreen='true'] .enpg-3d-viewport {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+.enpg-3d-stage[data-fullscreen='true'] .enpg-3d-canvas {
+  flex: 1 1 0% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+.enpg-3d-stage[data-fullscreen='true'] .enpg-3d-panel {
+  height: 100% !important;
+  overflow-y: auto !important;
 }

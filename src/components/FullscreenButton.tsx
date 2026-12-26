@@ -12,7 +12,13 @@ export const FullscreenButton: React.FC<FullscreenButtonProps> = ({ targetRef })
 
   useEffect(() => {
     const onFsChange = () => {
-      setIsFs(Boolean(document.fullscreenElement));
+      const el = targetRef.current;
+      const active = Boolean(document.fullscreenElement && (!el || document.fullscreenElement === el));
+      setIsFs(active);
+      if (el) {
+        if (active) el.setAttribute('data-fullscreen', 'true');
+        else el.removeAttribute('data-fullscreen');
+      }
       // Trigger Three.js / Canvas resize smoothly (twice to cover fullscreen transition settling)
       setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
       setTimeout(() => window.dispatchEvent(new Event('resize')), 240);
@@ -22,8 +28,9 @@ export const FullscreenButton: React.FC<FullscreenButtonProps> = ({ targetRef })
     return () => {
       document.removeEventListener('fullscreenchange', onFsChange);
       document.removeEventListener('webkitfullscreenchange', onFsChange);
+      targetRef.current?.removeAttribute('data-fullscreen');
     };
-  }, []);
+  }, [targetRef]);
 
   const toggle = async () => {
     const el = targetRef.current;

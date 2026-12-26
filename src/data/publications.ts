@@ -12,7 +12,7 @@ export interface Publication {
   doi?: string;
 }
 
-export const publicationsData: Publication[] = [
+const rawPublicationsData: Publication[] = [
   // Popular Science / Outreach
   {
     id: 2001,
@@ -900,4 +900,8 @@ export const publicationsData: Publication[] = [
     category: 'Spectroscopy and Phenomenology',
     badge: 'CPL',
   },
-].sort((a, b) => b.year - a.year);
+];
+
+export const publicationsData: Publication[] = [...rawPublicationsData].sort(
+  (a, b) => b.year - a.year
+);
