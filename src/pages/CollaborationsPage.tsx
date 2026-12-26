@@ -6,8 +6,12 @@ import { GlobalCollaborationMap } from '../components/GlobalCollaborationMap';
 
 export const CollaborationsPage: React.FC = () => {
   const { t } = useApp();
-  const samuraiPubs = publicationsData.filter((p) => p.category === 'SAMURAI');
-  const starPubs = publicationsData.filter((p) => p.category === 'STAR');
+  const samuraiPubs = publicationsData
+    .filter((p) => p.category === 'SAMURAI')
+    .sort((a, b) => b.year - a.year);
+  const starPubs = publicationsData
+    .filter((p) => p.category === 'STAR')
+    .sort((a, b) => b.year - a.year);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">

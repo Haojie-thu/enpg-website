@@ -28,16 +28,18 @@ export const PublicationsPage: React.FC = () => {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return publicationsData.filter((p) => {
-      if (category !== 'ALL' && p.category !== category) return false;
-      if (!q) return true;
-      return (
-        p.title.toLowerCase().includes(q) ||
-        p.authors.toLowerCase().includes(q) ||
-        p.journal.toLowerCase().includes(q) ||
-        String(p.year).includes(q)
-      );
-    });
+    return publicationsData
+      .filter((p) => {
+        if (category !== 'ALL' && p.category !== category) return false;
+        if (!q) return true;
+        return (
+          p.title.toLowerCase().includes(q) ||
+          p.authors.toLowerCase().includes(q) ||
+          p.journal.toLowerCase().includes(q) ||
+          String(p.year).includes(q)
+        );
+      })
+      .sort((a, b) => b.year - a.year);
   }, [category, query]);
 
   return (

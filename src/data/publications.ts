@@ -900,4 +900,4 @@ export const publicationsData: Publication[] = [
     category: 'Spectroscopy and Phenomenology',
     badge: 'CPL',
   },
-];
+].sort((a, b) => b.year - a.year);

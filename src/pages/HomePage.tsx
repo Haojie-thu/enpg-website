@@ -97,7 +97,10 @@ export const HomePage: React.FC = () => {
     },
   ];
 
-  const featuredPubs = publicationsData.filter((p) => p.highlight).slice(0, 4);
+  const featuredPubs = publicationsData
+    .filter((p) => p.highlight)
+    .sort((a, b) => b.year - a.year)
+    .slice(0, 4);
 
   return (
     <div className="relative">

@@ -8,7 +8,9 @@ import { NeutrinoCherenkovCanvas } from '../components/NeutrinoCherenkovCanvas';
 
 export const NeutrinoPage: React.FC = () => {
   const { t } = useApp();
-  const neutrinoPubs = publicationsData.filter((p) => p.category === 'Neutrino');
+  const neutrinoPubs = publicationsData
+    .filter((p) => p.category === 'Neutrino')
+    .sort((a, b) => b.year - a.year);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
